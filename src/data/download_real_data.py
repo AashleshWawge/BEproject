@@ -1,0 +1,79 @@
+import yfinance as yf
+import pandas as pd
+import numpy as np
+import os
+
+def calculate_technical_indicators(df):
+    """
+    Calculates essential technical indicators required by the architecture:
+    - 50-day Simple Moving Average (SMA)
+    - Relative Strength Index (RSI)
+    - Moving Average Convergence Divergence (MACD)
+    """
+    # 50-day SMA
+    df['SMA_50'] = df['Close'].rolling(window=50).mean()
+    
+    # RSI (14-day)
+    delta = df['Close'].diff()
+    gain = (delta.where(delta > 0, 0)).rolling(window=14).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
+    rs = gain / loss
+    df['RSI_14'] = 100 - (100 / (1 + rs))
+    
+    # MACD
+    exp1 = df['Close'].ewm(span=12, adjust=False).mean()
+    exp2 = df['Close'].ewm(span=26, adjust=False).mean()
+    df['MACD'] = exp1 - exp2
+    df['Signal_Line'] = df['MACD'].ewm(span=9, adjust=False).mean()
+    
+    return df
+
+def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2020-01-01", end_date="2024-01-01"):
+    print(f"Fetching data for {ticker_symbol} from {start_date} to {end_date}...")
+    
+    # 1. Fetch OHLCV Data
+    ticker = yf.Ticker(ticker_symbol)
+    df = ticker.history(start=start_date, end=end_date)
+    
+    if df.empty:
+        print("No data fetched. Check ticker symbol or dates.")
+        return None
+        
+    df = df[['Open', 'High', 'Low', 'Close', 'Volume']]
+    
+    # 2. Add Technical Indicators
+    print("Calculating technical indicators...")
+    df = calculate_technical_indicators(df)
+    
+    # Drop rows with NaN values created by rolling windows (e.g. first 50 days for SMA)
+    df.dropna(inplace=True)
+    
+    # 3. Create dummy regime labels for demonstration (since real regime needs a pre-trained labeler)
+    # Simple rule-based regime: Bull if Close > SMA_50, Bear if < SMA_50
+    df['Regime'] = np.where(df['Close'] > df['SMA_50'], 2, 0) # 2=Bull, 0=Bear, missing sideways for simplicity
+    
+    # 4. Save to CSV
+    os.makedirs('data/raw', exist_ok=True)
+    filepath = f"data/raw/{ticker_symbol}_historical.csv"
+    df.to_csv(filepath)
+    print(f"Saved {len(df)} days of historical price data to {filepath}")
+    
+    # 5. Fetch Basic Fundamentals
+    print("\nFetching latest fundamentals (Note: yfinance only provides current snapshot for most fundamentals, not historical time series):")
+    info = ticker.info
+    fundamentals = {
+        'Market Cap': info.get('marketCap', 'N/A'),
+        'Trailing P/E': info.get('trailingPE', 'N/A'),
+        'Forward P/E': info.get('forwardPE', 'N/A'),
+        'Debt to Equity': info.get('debtToEquity', 'N/A'),
+        'Return on Equity': info.get('returnOnEquity', 'N/A'),
+        'Sector': info.get('sector', 'N/A')
+    }
+    
+    for key, val in fundamentals.items():
+        print(f"{key}: {val}")
+        
+    return df
+
+if __name__ == "__main__":
+    fetch_yfinance_data(ticker_symbol="AAPL", start_date="2020-01-01", end_date="2024-01-01")

@@ -10,19 +10,26 @@ from src.models.hybrid_model import RegimeAwareHybridModel
 from src.data.real_data import get_real_dataloaders
 
 def train_model(model, train_loader, val_loader, epochs=10, lr=1e-3, device='cuda' if torch.cuda.is_available() else 'cpu'):
-    print(f"Training on {device}...")
+    print(f"Training on {device} with learning rate {lr}...")
     model = model.to(device)
 
-    # ── Compute class weights from training labels to fix class imbalance ──────
-    # Without this the model learns to always predict 'Neutral' (majority class)
-    all_labels = torch.cat([b['labels'] for b in train_loader])
-    class_counts = torch.bincount(all_labels, minlength=3).float()
-    class_weights = (class_counts.sum() / (3 * class_counts)).to(device)
-    print(f"Class weights — Down:{class_weights[0]:.2f} | Neutral:{class_weights[1]:.2f} | Up:{class_weights[2]:.2f}")
+    # Class imbalance handling: Explicit inverse-frequency weights
+    print("Calculating strict academic class weights to force all 3 predictions...")
+    all_labels = []
+    for batch in train_loader:
+        all_labels.extend(batch['labels'].numpy())
+    
+    import numpy as np
+    class_counts = np.bincount(all_labels)
+    total_samples = sum(class_counts)
+    
+    # Calculate weights: total / count
+    weights = [total_samples / c if c > 0 else 1.0 for c in class_counts]
+    weights_tensor = torch.tensor(weights, dtype=torch.float32).to(device)
 
     # Loss functions
-    criterion_price  = nn.CrossEntropyLoss(weight=class_weights)   # weighted
-    criterion_regime = nn.CrossEntropyLoss()                        # unweighted
+    criterion_price  = nn.CrossEntropyLoss(weight=weights_tensor)   
+    criterion_regime = nn.CrossEntropyLoss()                        
 
     optimizer = optim.Adam(model.parameters(), lr=lr)
 
@@ -117,10 +124,10 @@ if __name__ == "__main__":
 
     # Instantiate Model
     print("Initializing Model...")
-    # Phase 1: tcn_input_size=9 (OHLCV + SMA_50 + RSI_14 + MACD + Signal_Line)
+    # Phase 1: tcn_input_size=13 (OHLCV + SMA_50 + RSI_14 + MACD + Signal_Line + BB_upper + BB_lower + ATR + SPY_Return)
     # Phase 2: num_num_feats=5, cat_dims=[(12,4)] — 5 fundamentals, 1 sector (12 classes, embed=4)
     model = RegimeAwareHybridModel(
-        tcn_input_size=9, tcn_channels=[16, 32, 64], tcn_output_size=64,
+        tcn_input_size=13, tcn_channels=[16, 32, 64], tcn_output_size=64,
         num_num_feats=5, cat_dims=[(12, 4)],
         fund_hidden_dim=32, fund_output_dim=32,
         freeze_bert=True
@@ -137,8 +144,8 @@ if __name__ == "__main__":
     )
     
     # Train
-    print("Starting Training Loop (10 epochs, class-weighted loss)...")
-    trained_model = train_model(model, train_loader, val_loader, epochs=10)
+    print("Starting Training Loop (30 epochs, strict explicit class weights)...")
+    trained_model = train_model(model, train_loader, val_loader, epochs=30)
     
     print("Saving Model...")
     os.makedirs('checkpoints', exist_ok=True)

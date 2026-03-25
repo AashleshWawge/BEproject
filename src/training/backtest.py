@@ -43,10 +43,10 @@ TRAIN_END_DATE  = '2023-01-01'   # exclusive upper bound for training data
 def load_model():
     """Load the trained model from checkpoint."""
     model = RegimeAwareHybridModel(
-        tcn_input_size=9, tcn_channels=[16, 32, 64], tcn_output_size=64,
+        tcn_input_size=13, tcn_channels=[16, 32, 64], tcn_output_size=64,
         num_num_feats=5, cat_dims=[(12, 4)],
         fund_hidden_dim=32, fund_output_dim=32,
-        freeze_bert=True
+        freeze_bert=False
     ).to(DEVICE)
 
     if not os.path.exists(CHECKPOINT_PATH):
@@ -201,6 +201,11 @@ def plot_cumulative_returns(true_labels, pred_labels,
     position = np.where(pred_labels == 2, 1,     # Long on Up
                np.where(pred_labels == 0, -1, 0)) # Short on Down, flat on Neutral
     strategy_returns = position * backtest_returns
+
+    # Apply Stop-Loss
+    # If the bot makes a bad trade (e.g. going short but the stock rockets up),
+    # it gets stopped out at a maximum -2.0% loss for the day.
+    strategy_returns = np.clip(strategy_returns, a_min=-0.02, a_max=None)
 
     # Cumulative returns
     cum_strategy = (1 + strategy_returns).cumprod()

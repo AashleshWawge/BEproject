@@ -26,9 +26,23 @@ def calculate_technical_indicators(df):
     df['MACD'] = exp1 - exp2
     df['Signal_Line'] = df['MACD'].ewm(span=9, adjust=False).mean()
     
+    # Bollinger Bands (20-day SMA, 2 standard deviations)
+    bb_sma = df['Close'].rolling(window=20).mean()
+    bb_std = df['Close'].rolling(window=20).std()
+    df['BB_upper'] = bb_sma + (bb_std * 2)
+    df['BB_lower'] = bb_sma - (bb_std * 2)
+    
+    # Average True Range (ATR)
+    high_low = df['High'] - df['Low']
+    high_close = np.abs(df['High'] - df['Close'].shift())
+    low_close = np.abs(df['Low'] - df['Close'].shift())
+    ranges = pd.concat([high_low, high_close, low_close], axis=1)
+    true_range = np.max(ranges, axis=1)
+    df['ATR'] = true_range.rolling(14).mean()
+    
     return df
 
-def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2020-01-01", end_date="2024-01-01"):
+def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date="2024-01-01"):
     print(f"Fetching data for {ticker_symbol} from {start_date} to {end_date}...")
     
     # 1. Fetch OHLCV Data
@@ -40,6 +54,17 @@ def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2020-01-01", end_date=
         return None
         
     df = df[['Open', 'High', 'Low', 'Close', 'Volume']]
+    
+    # 1.5 Fetch SPY (Macro Market Data)
+    print("Fetching SPY (S&P 500) data for macro market awareness...")
+    spy_ticker = yf.Ticker("SPY")
+    spy_df = spy_ticker.history(start=start_date, end=end_date)
+    if not spy_df.empty:
+        df['SPY_Return'] = spy_df['Close'].pct_change()
+        # Fill the first NaN row with 0
+        df['SPY_Return'] = df['SPY_Return'].fillna(0)
+    else:
+        df['SPY_Return'] = 0.0
     
     # 2. Add Technical Indicators
     print("Calculating technical indicators...")
@@ -76,4 +101,4 @@ def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2020-01-01", end_date=
     return df
 
 if __name__ == "__main__":
-    fetch_yfinance_data(ticker_symbol="AAPL", start_date="2020-01-01", end_date="2024-01-01")
+    fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date="2024-01-01")

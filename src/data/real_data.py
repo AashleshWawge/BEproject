@@ -51,7 +51,7 @@ class RealFinancialDataset(Dataset):
         fundamentals_path: str = "data/raw/AAPL_fundamentals.json",
         sentiment_path: str = "data/raw/AAPL_sentiment.csv",
         seq_len: int = 30,
-        label_threshold: float = 0.01,
+        label_threshold: float = 0.003,
     ):
         super().__init__()
         self.seq_len = seq_len
@@ -61,7 +61,8 @@ class RealFinancialDataset(Dataset):
         df.sort_index(inplace=True)
 
         price_feature_cols = ['Open', 'High', 'Low', 'Close', 'Volume',
-                               'SMA_50', 'RSI_14', 'MACD', 'Signal_Line']
+                               'SMA_50', 'RSI_14', 'MACD', 'Signal_Line',
+                               'BB_upper', 'BB_lower', 'ATR', 'SPY_Return']
         price_feature_cols = [c for c in price_feature_cols if c in df.columns]
 
         df[price_feature_cols] = df[price_feature_cols].ffill()
@@ -230,9 +231,18 @@ def get_real_dataloaders(
     train_size = int(n * train_split)
     val_size   = n - train_size
 
-    train_ds, val_ds = torch.utils.data.random_split(dataset, [train_size, val_size])
+    # Time-series split (no look-ahead bias)
+    train_ds = torch.utils.data.Subset(dataset, range(0, train_size))
+    val_ds   = torch.utils.data.Subset(dataset, range(train_size, n))
 
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True,  collate_fn=real_collate_fn)
-    val_loader   = DataLoader(val_ds,   batch_size=batch_size, shuffle=False, collate_fn=real_collate_fn)
+    # Calculate weights for training dataset to address class imbalance
+    train_labels = [dataset.labels[i] for i in train_ds.indices]
+    class_counts = np.bincount(train_labels, minlength=3)
+    train_dataset = torch.utils.data.Subset(dataset, range(0, train_size))
+    val_dataset   = torch.utils.data.Subset(dataset, range(train_size, n))
+
+    # Create DataLoaders (Standard robust shuffle instead of WeightedSampler)
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, drop_last=True, collate_fn=real_collate_fn)
+    val_loader   = DataLoader(val_dataset,   batch_size=batch_size, shuffle=False, drop_last=True, collate_fn=real_collate_fn)
 
     return train_loader, val_loader

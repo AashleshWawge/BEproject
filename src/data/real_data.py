@@ -95,13 +95,22 @@ class RealFinancialDataset(Dataset):
         self.regimes         = []
 
         n = len(df)
+        
+        all_rets = []
+        for i in range(seq_len, n - 1):
+            ret = (close_prices[i + 1] - close_prices[i]) / (close_prices[i] + 1e-8)
+            all_rets.append(ret)
+            
+        lower_bound = np.percentile(all_rets, 33.33)
+        upper_bound = np.percentile(all_rets, 66.66)
+        print(f"[RealFinancialDataset] Balanced Dynamic Thresholds: Down < {lower_bound:.4%}, Up > {upper_bound:.4%}")
         for i in range(seq_len, n - 1):
             window = price_array[i - seq_len: i]
             sma_at_t = sma_array[i]
 
             # Next-day return → label
             ret = (close_prices[i + 1] - close_prices[i]) / (close_prices[i] + 1e-8)
-            lbl = 2 if ret > label_threshold else (0 if ret < -label_threshold else 1)
+            lbl = 2 if ret > upper_bound else (0 if ret <= lower_bound else 1)
 
             # Sentiment: find most recent headline on or before date i
             current_date = dates[i]

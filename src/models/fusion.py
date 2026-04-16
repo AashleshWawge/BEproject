@@ -14,6 +14,11 @@ class DynamicAttentionFusion(nn.Module):
         self.proj_sentiment = nn.Linear(sentiment_dim, hidden_dim)
         self.proj_fundamentals = nn.Linear(fundamentals_dim, hidden_dim)
         
+        # Layer Normalization to ensure all modalities operate on the same numerical scale
+        self.ln_tcn = nn.LayerNorm(hidden_dim)
+        self.ln_sent = nn.LayerNorm(hidden_dim)
+        self.ln_fund = nn.LayerNorm(hidden_dim)
+        
         self.hidden_dim = hidden_dim
         
         # Attention scoring layers conditioned on regime
@@ -36,10 +41,10 @@ class DynamicAttentionFusion(nn.Module):
         """
         batch_size = tcn_embed.size(0)
         
-        # 1. Project to common hidden space
-        h_tcn = self.proj_tcn(tcn_embed) # (B, H)
-        h_sent = self.proj_sentiment(sentiment_embed) # (B, H)
-        h_fund = self.proj_fundamentals(fundamentals_embed) # (B, H)
+        # 1. Project to common hidden space and normalize
+        h_tcn = self.ln_tcn(self.proj_tcn(tcn_embed)) # (B, H)
+        h_sent = self.ln_sent(self.proj_sentiment(sentiment_embed)) # (B, H)
+        h_fund = self.ln_fund(self.proj_fundamentals(fundamentals_embed)) # (B, H)
         
         # 2. Get Softmax probabilities of regime for conditioning
         # Using softmax to use probabilities instead of raw logits
@@ -54,8 +59,9 @@ class DynamicAttentionFusion(nn.Module):
         # Stack scores: (B, 3)
         scores = torch.cat([score_tcn, score_sent, score_fund], dim=1)
         
-        # Softmax over modalities
-        attn_weights = F.softmax(scores, dim=1) # (B, 3)
+        # Softmax over modalities with Temperature scaling to prevent 0.000 collapse
+        temperature = 2.0
+        attn_weights = F.softmax(scores / temperature, dim=1) # (B, 3)
         
         # Extract individual weights: (B, 1)
         alpha_tcn = attn_weights[:, 0:1]

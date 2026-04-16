@@ -1,49 +1,1028 @@
 date,headline
-2020-01-06,Apple shares hit all-time high as iPhone demand surpasses expectations
-2020-02-04,Apple stock jumps after strong quarterly earnings beat Wall Street estimates
-2020-03-16,Apple closes all stores outside China amid coronavirus pandemic fears
-2020-03-23,Apple stock falls sharply as global markets hit pandemic lows
-2020-04-30,"Apple reports strong Q2 2020 earnings, beats revenue estimates despite COVID-19"
-2020-06-22,"Apple announces transition to Apple Silicon, dropping Intel chips"
-2020-07-30,Apple reports record-breaking Q3 earnings driven by services and wearables growth
-2020-08-19,Apple becomes first US company to reach $2 trillion market cap
-2020-09-15,"Apple unveils new Apple Watch, iPad, and subscription services"
-2020-09-17,Apple shares drop after iPhone 12 launch event disappoints investors
-2020-10-13,Apple iPhone 12 5G launch triggers analyst upgrades
-2020-10-29,Apple Q4 earnings beat estimates despite iPhone revenue miss
-2020-11-10,Apple unveils first Mac with Apple Silicon M1 chip
-2020-12-31,"Apple stock ends year up 80 percent, one of best performers in Dow"
-2021-01-27,Apple beats Q1 estimates with record iPhone sales
-2021-02-16,Apple shares rise amid reports of electric car development plans
-2021-04-28,Apple reports stunning Q2 2021 results with record revenue across all categories
-2021-06-07,"Apple unveils iOS 15, new privacy features at WWDC 2021"
-2021-07-27,Apple Q3 2021 earnings surge on strong iPhone and services growth
-2021-09-14,"Apple unveils iPhone 13 series, analysts cautious on incremental upgrades"
-2021-10-28,Apple Q4 earnings miss revenue estimates due to supply chain constraints
-2021-11-19,Apple warns holiday quarter revenue could take $6 billion hit from chip shortage
-2021-12-20,Apple shares recover as analyst says supply chains improving into 2022
-2022-01-03,Apple becomes first company to reach $3 trillion market capitalization
-2022-01-27,"Apple Q1 2022 revenue hits record $123.9 billion, beats all estimates"
-2022-03-08,"Apple announces new iPhone SE, Mac Studio at Peek Performance event"
-2022-04-28,Apple Q2 2022 earnings beat estimates despite supply chain warnings
-2022-05-05,Apple falls with Nasdaq amid rising interest rate fears and tech selloff
-2022-06-06,Apple unveils iOS 16 and new MacBook Pro at WWDC 2022
-2022-07-28,"Apple Q3 2022 results beat expectations, company skips formal guidance"
-2022-08-15,Warren Buffett-led Berkshire Hathaway increases Apple stake to $125 billion
-2022-09-07,Apple launches iPhone 14 with crash detection and satellite emergency SOS
-2022-10-27,Apple Q4 2022 earnings slightly miss revenue estimates citing FX headwinds
-2022-11-06,Apple warns of lower iPhone 14 Pro supply due to China COVID disruptions
-2022-12-07,Apple shares fall as factory shutdowns threaten record holiday season
-2023-01-05,Apple shares drop to lowest since mid-2021 amid broader tech selloff
-2023-02-02,"Apple Q1 2023 revenue declines for first time since 2019, beats estimates"
-2023-03-08,Apple launches new MacBook Pro and Mac mini with M2 chip
-2023-04-13,Apple shares hit 52-week high as Wall Street grows cautious on rally
-2023-05-04,"Apple Q2 2023 results beat expectations, shares surge after-hours"
-2023-06-05,"Apple unveils Vision Pro mixed reality headset at $3,499 starting price"
-2023-07-06,Apple joins Microsoft in exclusive $3 trillion valuation club
-2023-08-03,"Apple Q3 2023 revenue falls for third straight quarter, beats cautious estimates"
-2023-09-12,"Apple iPhone 15 features USB-C, Action Button and improved cameras"
-2023-10-26,"Apple Q4 2023 results beat estimates, China revenue stronger than feared"
-2023-11-02,Apple shares dip as analysts question holiday demand for iPhone 15
-2023-12-15,"Apple shares near all-time high, boosting market cap to $3 trillion"
-2024-01-20,Apple dips as Morgan Stanley warns on weaker iPhone demand in China
+2020-10-07,"Facebook, Amazon, Apple, Google Stamping Out Rivals, Stifling Innovation, House Antitrust Investigation Concludes"
+2020-10-09,Stock Wars: Apple Vs. Microsoft
+2021-01-06,Apple's New Patents Indicate Macs Will Be Able To Wirelessly Charge iPhones
+2021-06-09,Apple Podcasts to Launch In-app Subscriptions Globally On June 15: Report
+2021-07-09,Apple Podcasts Executive Moves Over To Netflix
+2021-07-21,The Dow Jones Industrial Average Turns 125
+2021-07-26,2021 Russell Index Reconstitution Results
+2021-08-03,How Much Is Lebron James Actually Worth?
+2021-08-12,IBM Launches First PC 41 Years Ago Today: What's Happened Since?
+2021-08-18,"AMD Stock Pulls Back Into Bullish Pattern, Options Traders Bet On Bull Run"
+2021-08-19,10 Information Technology Stocks With Unusual Options Alerts In Today's Session
+2021-08-20,Fortnite Maker Epic Games-Google Battle Gets Murkier With Latest Revelations
+2021-08-21,Here's How Much A Steve Jobs Autographed Apple II Manual Just Sold For
+2021-08-23,10 Information Technology Stocks With Unusual Options Alerts In Today's Session
+2021-08-24,These Are The Top 5G Funds
+2021-08-25,Penn National And Ulta Beauty Lead The S&P 500 Higher Wednesday
+2021-08-26,"Apple Maintains Numero Uno In Smartwatch, Loses Market Share: Counterpoint Research"
+2021-08-27,Affirm Shares Soar On News Of Amazon Partnership
+2021-08-28,"This Artsy E-Commerce Company Has A Better 1-Year Return Than Disney, Apple, Amazon And Microsoft"
+2021-08-29,Here Is What Apple CEO Tim Cook Plans To Do Before Stepping Down
+2021-08-30,Apple Watch Series 7 Said To Feature Bigger Screens And Flat Sides
+2021-08-31,Which Big Tech Player Was The Biggest Lobbying Spender In Europe?
+2021-09-01,Facebook's Latest Move To Win User Time From TikTok
+2021-09-02,A Look At Apple's Latest Disruption: WSJ
+2021-09-03,10 Information Technology Stocks With Unusual Options Alerts In Today's Session
+2021-09-04,Why Cupertino Could Get Its Act Together With Its 'Apple Car' Project
+2021-09-05,Disney's 'Shang-Chi and the Legend of the Ten Rings' Hauls In $71.4M At Weekend Box Office
+2021-09-06,"5 Largest US M&A Deals In Q2: Railways, Health Care, REITS And More"
+2021-09-07,What This Analyst Says Investors Can Expect From Apple's 'California Streaming' Event
+2021-09-08,"This Smart Monitor Company Has Outperformed Apple, Google And Amazon Over The Last 5 Years"
+2021-09-09,Key Takeaways From Facebook's Smart Glass Launch
+2021-09-10,'Fast Money Halftime Report' Picks For September 10
+2021-09-11,Apple Issues A Warning On iPhone Camera Performance
+2021-09-12,What To Expect From Apple's 'California Streaming' Event
+2021-09-13,"New Cannabis Products From Jay-Z's MONOGRAM, Caliva And Curaleaf's Select"
+2021-09-14,A Look At Apple's Chart After Big September Event
+2021-09-15,Walgreens And Microsoft Lead The Dow Jones
+2021-09-16,FTC's Key Takeaways On BigTech Acquisitions
+2021-09-17,Apple And Microsoft Lead The Dow Jones Lower
+2021-09-18,Indian Watchdog Finds Google Abused Android Dominance: Reports
+2021-09-19,"EXCLUSIVE: Rally Rd. Founder On Video Games, Apple Assets And Growth For Fractional Investing"
+2021-09-20,Apple And Disney Lead The Dow Jones Lower
+2021-09-21,How Is Apple's China Risk-Reward Scenario Playing Out?
+2021-09-22,Is Apple's Long-Rumored AR Headset Coming In 2022?
+2021-09-23,Apple Threatens Facebook With Ban Over Instagram Human Trafficking Ads: Report
+2021-09-24,Huawei Sees Colossal Decline In Smartphone Revenue
+2021-09-25,"U.S. Move To End Huawei Saga Helps China Ties, China Welcomes Huawei Executive Home"
+2021-09-26,"How Apple, Microsoft and Nvidia Stocks Are Reversing Course And What To Watch For"
+2021-09-27,What The Debt Ceiling And Fed Tapering Could Mean For Interest Rate Markets
+2021-09-28,Troubling Tuesday: Second Selloff in Seven Sessions Comes as Tech Gets Hit by Yield Climb
+2021-09-29,"Facebook Launches TikTok Like Feature Reels For iOS, Android Users In US"
+2021-09-30,"Exploit In Apple Pay, Visa's 'Express Transit' Feature Can Allow Fraudsters To Steal Money From Locked iPhones, Say Researchers"
+2021-10-01,"Apple, Microsoft, Disney And Amazon Lobby Against Climate Bill: Report"
+2021-10-02,"Benzinga's Bulls And Bears Of The Week: Apple, Boeing, Moderna, Robinhood And More"
+2021-10-03,"Images Of Apple Watch Series 7 Posted On Social Media, Then Deleted"
+2021-10-04,What Are The Investors Doing With Apple
+2021-10-05,What Are The Investors Doing With Apple
+2021-10-06,Apple Vulnerable To EU Antitrust Action - Read Why
+2021-10-07,3 Upcoming Catalysts That Could Lift Zynga's Stock
+2021-10-08,"With U.S. Credit Default No Longer a Likely Threat, Eyes Turn Back Toward the Fed"
+2021-10-09,"Barron's Latest Picks And Pans Include Apple, Facebook, Pfizer, Prudential And More"
+2021-10-10,'No Time To Die' Tops Box Office With $56M: Why 007 Underperformed
+2021-10-11,Google Leaks These Pixel 6 Features Ahead Of Launch
+2021-10-12,"Google Follows In Apple's Footsteps, Countersues 'Fortnite' Creator Epic Games, Alleges Breach Of Contract"
+2021-10-13,Which Apple Chip Suppliers Will Face The Biggest Impact From iPhone Production Cuts?
+2021-10-14,"Apple Blows Away Rival Smartphone Vendors In Operating Profit, Revenue: Report"
+2021-10-15,'The new Apple Watch Series 7 diagnostic dock is wireless' -Apple Insider Report
+2021-10-16,"Elon Musk Now Worth More Than Warren Buffett And Bill Gates Combined Thanks To Strong Tesla, SpaceX Valuations"
+2021-10-17,Top 10 WallStreetBets Mentions on Sunday
+2021-10-18,Bipartisan Group Of US Senators Formally Launch Antitrust Bill Aimed At Stopping Big Tech From Favoring Its Own Products On Platforms
+2021-10-19,JP Morgan Becomes Second Firm To Cut Apple iPhone Sales Targets
+2021-10-20,Why This Apple Analyst Expects Clear Upside To Q4 Street Numbers Across The Board
+2021-10-21,"Making SPACs Great Again? Trump Stock DWAC Surges 356%, Shines Attention On Out-Of-Favor Sector"
+2021-10-22,'Apple appears to no longer be offering 6% Daily Cash on Apple Store purchases' -9 To 5 Mac
+2021-10-23,Epic Games Opposes Apple's Effort To Pause Antitrust Trial Orders
+2021-10-25,"Facebook's Apps Used To Groom 5,000 UK Children: Report"
+2021-10-26,Facebook Analysts Break Down Q3 Earnings: 'Big Investments For A Big Vision'
+2021-10-27,EU Opens Investigation Into Nvidia's Acquisition Of Arm
+2021-10-28,"Analyst Says Apple's Supply Chain That Crashed The iPhone Party Is 'Transitory,' Views Sell-Off As 'Golden Buying Opportunity'"
+2021-10-29,"Cannabis Movers & Shakers: Acreage, MedMen, Halo Collective, Fire & Flower, Cronos Group, Perfect Union"
+2021-10-30,4 Stocks That Could Already Be Winning From Facebook's Name Change To Meta
+2021-10-31,'Dune' Tops Anemic Weekend Box Office With $15.5M
+2021-11-01,"Crypto.com Becomes Top Google Play App In The US (And The Ad With Matt Damon Probably Helped, Too)"
+2021-11-02,"This Cryptocurrency App Is Ranked Higher Than Twitter, Google Chrome And Uber In Apple's App Store"
+2021-11-03,Benzinga News Integrates Into Crypto.com's Newsfeed
+2021-11-04,Is Apple The Most Overpriced Tech Stock Right Now? Dan Niles Weighs In
+2021-11-05,"PreMarket Prep Plus: Why Sean Udall Is Buying DraftKings, Apple"
+2021-11-06,"Buffett's Berkshire Hathaway's Cash Pile Tops Record With $149.2B, Sold Net $2B Of Stock In Third Quarter"
+2021-11-07,Replacing A Broken Screen On An Apple iPhone 13 Will Be More Complicated And Costly Than Previous Models
+2021-11-08,"Google Parent Alphabet Crosses $2T Mark, Sharing Podium With Apple, Microsoft"
+2021-11-09,"Apple Names J&J Chair, CEO Alex Gorsky To Co.'s Board"
+2021-11-10,"Netflix Games Launch: First 5 Games Might Underwhelm, But 'League of Legends' Is Coming"
+2021-11-11,"Amazon, Apple, Meta Stocks Consolidate In This Key Pattern: What Traders Need To Know"
+2021-11-12,"'Apple quietly buying app ads that funnel users to the App Store, developers claim' -Apple Insider Report"
+2021-11-13,Here's How Much Apple Has To Pay Store Workers For Harsher Security Checks
+2021-11-14,"Apple Working On Privacy Glasses For iPhones That Will Block Others From Peeping Into Your Screen, Here's How"
+2021-11-15,Apple Car Concept Resemble Tesla's Cybertruck
+2021-11-16,Why This Apple Analyst Is Predicting A Record Holiday Sales Pace For iPhones Despite Chip Crunch
+2021-11-17,EU Lawmakers Agree On Rules To Target Big Tech; Brussels Plans To Introduce Curbs On Companies Including Apple And Google Next Year
+2021-11-18,"Velodyne Lidar Shares Spike Higher On Report Apple Has Reached Key Milestone In Development Of Car. BZ NOTE: Velodyne's Sensors Were Used In Apple's Test Of Self-Driving Vehicles In 2019, Were Not Confirmed As Supplier"
+2021-11-19,"CORRECTION: Velodyne Lidar Is Not Confirmed As A Current Apple Supplier; BZ NOTE: Co. Sensors Had Been Used In Apple Self-Driving Test Vehicles In 2019; Since Then, Apple Has Not Listed Velodyne Lidar As A Supplier"
+2021-11-20,"EV Week In Review: Musk Tapers Stake Sale, Apple Car Chatter Resurfaces, XPeng Unveils New SUV, Rivian, Lucid Caught Up In Irrational Exuberance And More"
+2021-11-21,"Apple Tells Employees They Have Right To Talk About Wages, Working Conditions"
+2021-11-22,Is This The Lidar Company Apple Will Use For Apple Car?
+2021-11-23,"This Iconic Footwear Maker Passes Coinbase, Starbucks And Target In Apple App Store Ahead Of The Holidays"
+2021-11-24,"Stocks Mark New Session Highs Mins. Before Close; S&P 500 Futures Mark New Session High At 4,700.75; Apple Shares Up 0.3%, Briefly Touch Over $162 Level"
+2021-11-25,Is It Time To Short High-Growth Stocks Amid Rising Treasury Yields?
+2021-11-26,'Report Claims Apple's First AR Headset Will Arrive Late Next Year With Mac-Level Processing Power' -Gizmodo Report
+2021-11-27,"Apple's Computerized Glasses Will Run On Mac Chips, Launch At The End of 2022"
+2021-11-29,The Jacket Steve Jobs Wore While Giving Middle Finger To IBM Logo Can Be Bought For $7.50 A Share
+2021-11-30,Moderna And Pfizer Share Top Prize In Popular Science's 'Best Of What's New' Awards
+2021-12-01,LeBron James Now Owns Part Of The Pittsburgh Penguins
+2021-12-02,Buying CBD Products With Cryptocurrencies Now Possible Via OLB Groups' New Acquisition
+2021-12-03,"Apple App Store Analysis: Snapchat Passes Amazon, Facebook"
+2021-12-05,Here's What Apple May Have In Store For You In 2022
+2021-12-06,Apple Analyst: Cupertino's Stock Is Attractive Versus Other Mega Caps Despite Valuation
+2021-12-07,Apple App Store Analysis: Bumble Vs. Match Group's Tinder
+2021-12-08,"Fintech Focus For December 9, 2021"
+2021-12-09,Full List Of CNBC Investing Club Portfolio (List In Body Of Headline) BZ NOTE: These Stocks Have Seen Volume As They Are Mentioned On Program
+2021-12-10,"'Severe flaw in Java library impacts iCloud, Amazon, Steam, and more' -Apple Insider Report"
+2021-12-11,"Benzinga's Bulls And Bears Of The Past Week: Ford, Rivian Automotive, PepsiCo, Apple, DraftKings And More"
+2021-12-12,Will Apple Hit $3 Trillion Market Cap This Week?
+2021-12-13,'Apple faces probe over whether it retaliated against whistleblower' -Recent FT Report
+2021-12-14,Apple To $200? Investing In Metaverse? Gene Munster And Todd Gordon Will Discuss On Benzinga Live
+2021-12-15,Minecraft Hits 1 Trillion Views On YouTube: How The Game Has Maintained Its User Base
+2021-12-16,"Overstock Analyst Cuts Price Target, Predicts Soft Q4 Numbers"
+2021-12-17,"9 Semiconductor Themes For 2022: Automotive Chip Shortage, Strong Cloud Demand, AI/ML Powering Metaverse And More"
+2021-12-20,What Are Whales Doing With Apple
+2021-12-21,"Disney Chair Discusses Exit Plans, Strategic Acquisitions"
+2021-12-22,"Top 10 WallStreetBets Mentions for December 22, 2021 Since Market Open: TSLA, NVDA, GME, AMD, BABA, AAPL, PFE, AMC, PLTR, DTE"
+2021-12-23,'Spotify's HiFi may be delayed to 2022 as Apple Music users enjoy Lossless for free' -9to5Mac
+2021-12-26,"Apple Hires Away Meta's Key Augmented Reality Employee, Ramping Up Efforts For AR Headset Release: Report"
+2021-12-27,Apple Closes New York City Stores To Shoppers After COVID Spike
+2021-12-28,"Read Why Michael Farr Sees Apple, Disney, Visa As Top Picks For 2022"
+2021-12-29,Analysis: The Hits And Misses Of The 2021 Movie Year
+2021-12-30,'South Korea Asks App Stores to Abolish 'Play-To-Earn' Crypto Games' -Gizmodo Report
+2021-12-31,'India antitrust regulator launches probe into Apple App Store payments' -Apple Insider Report
+2022-01-01,Apple Vs. Facebook: How The Race For The Metaverse Space Is Shaping Up
+2022-01-02,"Top 10 Most Searched Tickers On Benzinga Pro In 2021: Tesla, Apple, AMC, GameStop And More"
+2022-01-03,Apple Becomes First Company To Top $3 Trillion Market Cap; Analyst Says Rally Has Further Legs
+2022-01-04,'China rolls out digital yuan wallet app for iPhone and Android' -Apple Insider Report
+2022-01-05,"What Investors Should Know About Amazon, Sony And John Deere's Latest Push Into The Electric Vehicle Sector"
+2022-01-06,"'Apple Testing Multiple Foldable iPhone Prototypes, But Has Concerns Over Display Technology and Market -Mac Rumors Reports"
+2022-01-07,From Batman To Scorsese: 10 Highly Anticipated Movies For 2022 And What It Means For 9 Stocks
+2022-01-08,Warren Buffett Moves Up The Top 10 Billionaires List As Berkshire Hathaway Hits All-Time Highs
+2022-01-09,"How Apple Can Disrupt The Financial Management Sector And Give Robinhood, PayPal A Run For Their Money"
+2022-01-10,'Report: Apple in 'serious talks' to broadcast Major League Baseball games starting next season' -9to5 Mac Report
+2022-01-11,"Steve Jobs Told Zynga In-App Purchases Were 'Stupid.' 15 Years Later, The 'FarmVille' Creator Lands Biggest Video Game Deal Ever"
+2022-01-12,Watching Chip Stocks; Traders Circulate Rumors Microsoft Hires Apple Engineer To Design Own Server Chips
+2022-01-13,"Apple App Store Analysis: AT&T's HBO Max Passes Netflix, Disney+"
+2022-01-14,Epic Sidesteps Apple To Reenter iOS Devices Through Nvidia's Cloud Gaming Service; Analysts Say Move Isn't 'Viable Business Alternative'
+2022-01-15,Why Apple's Delay In Launching A Much-Awaited AR/VR Headset Makes Sense: Analyst
+2022-01-16,Apple To Require Proof Of COVID Booster Shot For Store And Corporate Employees
+2022-01-17,"Passwords are increasingly complex, but password creation and management does not have to be"
+2022-01-18,"This Storage Unit Stock Has A Better 1-Year Return Than Microsoft, Apple, Starbucks And Moderna"
+2022-01-19,"It's the Earnings, Stupid - Part 2"
+2022-01-20,How To Invest Like Warren Buffett: 3 Simple Rules
+2022-01-21,Bears Grab Ahold Of Amazon Stock As Market Falls Into Turmoil: What's Next?
+2022-01-22,"Barron's Latest Picks And Pans: Netflix, IBM, Rivian, Apple And More"
+2022-01-23,Apple Car Project Loses Another Key Executive: Analyst Says 2022 'Make-Or-Break' Year For EV Ambitions
+2022-01-24,Shares of several companies in the broader technology sector are trading lower on a continued market sell-off.
+2022-01-25,"Apple shares were trading lower amid a rise in Treasury yields, which has pressured growth stock valuations. Concerns over Fed tapering going into 2022 have continued to drive a market selloff in January."
+2022-01-26,Why Stephanie Link Says These Two Growth Stocks Are A Better Bet Than Microsoft
+2022-01-27,Apple Shares At $167.37 As Conference Call Ends
+2022-01-28,Mid-Afternoon Market Update: Gold Records Lowest Finish In Over Six Weeks; Clearfield Shares Gain On Upbeat Results
+2022-01-29,"Top 10 Stock Market Moving Headlines From Last Week: Apple, Tesla, Microsoft Earnings, Ackman Buys Netflix, Bitcoin News And More"
+2022-01-30,Top Ten Billionaires Have Lost Nearly $150 Billion In 2022: Who Lost The Most And The Single Gainer
+2022-01-31,"This Fintech Is Getting Teens Into Investing, But Parents Can Still Keep A Close Eye"
+2022-02-01,"Top 10 WallStreetBets Mentions for Tuesday February 1, 2022 Since 4:00 PM ET Close:  AMD, PYPL, GOOGL, GOOG, MTCH, NVDA, SBUX, AMZN, AAPL, GME"
+2022-02-02,"Meta Platforms (Facebook) Q4 Earnings Takeaways: Big EPS Miss, Revenue Beat, New Ticker"
+2022-02-03,Are Qualcomm Shares Headed To $230? Why Jim Lebenthal Says It's 'Absolutely A Buy'
+2022-02-04,'Apple reportedly plans to reveal the first iPhone SE with 5G in March' - The Verge
+2022-02-05,"Top 10 Stock Market Moving Headlines From Last Week: Alphabet, Amazon, Meta, Snap, Spotify Earnings And More"
+2022-02-06,Why This Apple Expert Thinks App Store Can Survive Legislative And Regulatory Challenges
+2022-02-07,7 Of The Best Nasdaq Stocks to Buy On The Dip
+2022-02-08,Apple And 3 Other Stocks Sold By Insiders
+2022-02-09,What Is 'realityOS' And What Does It Mean For Apple Investors?
+2022-02-10,"Move Over Oprah, Apple Has Its Own Book Club: Here Are The Details"
+2022-02-11,Why This Activist Peloton Investor Wants The Company Put Up For Sale
+2022-02-12,"Top 10 Stock Market Moving Headlines From Last Week: Peloton Transition, Disney Earnings, Crypto Ads, SpaceX Event And More"
+2022-02-13,Why Apple's Business Model Won't Work For Peloton And How The Fitness Company Can Turnaround Its Business
+2022-02-14,Fisker Teases A New Launch In a Cryptic Tweet: Here's What Investors Are Guessing
+2022-02-15,Why This Apple Analyst Predicts Another 'Record Year' From Cupertino
+2022-02-16,Nvidia Aims To Transform The Auto Industry: Why Jim Cramer Is Telling Competitors To Pay Attention
+2022-02-17,Looking At Apple's Recent Whale Trades
+2022-02-18,World Of Women NFT Collection Gets Media Deal With Reese Witherspoon's Hello Sunshine: Here Are The Details
+2022-02-19,"Benzinga Bulls And Bears Of The Past Week: Xpeng, Disney, Apple, Meta, Tesla, Nvidia And More"
+2022-02-20,Apple Reportedly Gears For Multiple Mac Launch Events;  'Silicon Transition Will Shift Into High Gear In 2022'
+2022-02-21,"Apple, AMD, Tesla Stocks Confirm This Key Trend: Here's How Bulls, Bears Can Trade It"
+2022-02-22,New Peloton Lanebreak Similar To Video Game: Is It More Than Meets The Eye?
+2022-02-23,"Why Apple, Microsoft, Amazon And Tesla Shares Are Falling Today"
+2022-02-24,10 Information Technology Stocks With Whale Alerts In Today's Session
+2022-02-25,Did Meta Platforms Abandon OS Development For Its VR/AR Devices?
+2022-02-26,Top 10 Stock Holdings Of Berkshire Hathaway And Warren Buffett
+2022-02-27,Norwegian Sovereign Wealth Fund To Vote Against Apple's Executive Pay Plan
+2022-02-28,"Chart Wars: Between Apple And Microsoft, Which Tech Stock Offers Better Risk-Reward?"
+2022-03-01,Wish You Could Have Invested In Fidget Toys A Year Ago? This Startup's High-Tech Gadget May Be Your Second Chance
+2022-03-02,The Companies Pulling Their Business From Russia After The Ukraine Invasion
+2022-03-03,"Why Apple, Microsoft And Other Big Buyback Stocks Are Crushing The S&P 500's Returns"
+2022-03-04,"Dogecoin Wallet Released For iOS, DOGE Co-Creator Confirms"
+2022-03-05,"Benzinga Bulls And Bears Of The Past Week: Shopify, Palantir, Apple, Meta, Twitter, Johnson & Johnson, American Express And More"
+2022-03-06,What Apple Is Hinting At With Its March 8 Event's 'Peek Performance' Tagline
+2022-03-07,This Is What Whales Are Betting On Apple
+2022-03-08,"Apple's 'Peek Performance' Reveals: iPhone SE, Versatile iPad Air, Powerful Chip, Mac Studio, MLB And More"
+2022-03-09,DraftKings CEO Jason Robins Has A Warning For Those Selling The Stock
+2022-03-10,This Startup Is Creating The World's First Mind-Controlled Prosthetic Arm - Last Call To Invest
+2022-03-11,What Was Your First? Find Out What Warren Buffett's And Ray Dalio's First Stocks Were — Plus The Zinger Nation Tells All
+2022-03-12,"Barron's Latest Picks And Pans: Apple, Dollar Tree, Amazon, Meta, Didi And More"
+2022-03-13,Norway's Central Bank Reduced Exposure To Apple While Buying Up Nvidia
+2022-03-14,PreMarket Prep Stock Of The Day: Berkshire Hathaway Rallies In Turbulent Market
+2022-03-15,"Apple Analyst: Apple Car Team Dissolved For Now, With Quick Reorganization Critical To Meet 2025 Deadline"
+2022-03-16,Tesla Said To Halt Production In China For 2 Days Amid COVID-19 Outbreak
+2022-03-17,"Top 10 WallStreetBets Mentions for Thursday, March 17, 2022 After-Hours: GME, AMC, TSLA, AMZN, AAPL, BBBY, AMD, FDX, ZIM, STNE; More than Half of Wall Street Bets Mentions After Hours Were About GameStop, Following Their Earnings Report"
+2022-03-18,"Brazil Supreme Court Justice Orders Apple, Google In Brazil To Implement Technology Capable Of Blocking Use Of Telegram"
+2022-03-19,Here's How Much You Would Have Made Owning Apple Stock In The Last 10 Years
+2022-03-20,"The State Of Streaming In 2022: The Search For New Content, New Revenue On Netflix, Disney+ And More"
+2022-03-21,"Top News In Fintech And Beyond For March 22, 2022"
+2022-03-22,Here's How Alibaba's Buyback Boost Could Win Back Investors In China's Internet Sector
+2022-03-23,"From Pharmacist To Successful Cannabis Exec, Jason Wild Of TerrAscend: Meet Our Keynote Speakers"
+2022-03-24,"Top WallStreetBets Mentions for Thursday March 24, 2022 After-Hours TLRY, GME, NIO, SNDL, NVDA, AMC, TSLA, AAPL, AMD, ACB"
+2022-03-25,The New 'Return On Character' ETF Doesn't Include Musk Or Zuckerberg: Who Made The Cut?
+2022-03-26,"This Steel Company Has A Better 1-Year Return Than Tesla, Lucid, Apple, Microsoft, Bitcoin Cash And Ethereum"
+2022-03-27,"These Are The Top 10 Stocks Held On Robinhood: Where Do Apple, Tesla, AMC And Sundial Rank?"
+2022-03-28,"Top News In Fintech And Beyond For March 29, 2022"
+2022-03-29,Apple Stock Extends Winning Streak To 11 Sessions: Does The Rally Have More Legs?
+2022-03-30,Truth Social App Downloads Dropping: Will It Hurt The Trump SPAC Price?
+2022-03-31,"34 Public Companies That Made Time's 100 Most Influential For 2022: AMC, Disney, Ford And More"
+2022-04-01,Apple TV+ Brings Back Charlie Brown For Earth Day Special
+2022-04-02,Why Some Apple Workers Are Threatening To Quit Over A Policy That Takes Effect On April 11
+2022-04-03,"This Marijuana Stock Has Beaten Apple, Twilio, Netflix And Bank of America"
+2022-04-04,Apple Option Alert: May 20 $190 Calls Sweep (16) near the Ask: 500 @ $2.101 vs 29821 OI; Earnings 4/28 After Close Ref=$178.04
+2022-04-05,Apple App Store Analysis: This Streaming App Passed Disney+ And Netflix Over The Weekend Thanks To Wrestlemania
+2022-04-06,Apple's AirTag Facilitates Stalking: Police Report Analysis Shows
+2022-04-07,"Google In 1996, Apple In 2010: What Does The 14-Year Investment Thesis Mean For Crypto In 2024?"
+2022-04-08,Block Nears Launch Of New iPad System With Tap-To-Pay Reader
+2022-04-09,Top 10 Most Valuable MLB Teams And 2 Stocks To Watch
+2022-04-10,Here's What to Expect When Apple's WWDC Kicks Off On June 6
+2022-04-11,"These Are The Most Popular Streaming Apps For Millennials (And No, Netflix Isn't No. 1)"
+2022-04-12,Did Donald Trump-Affiliated SPAC Stock Spike On Fox News Joining Truth Social?
+2022-04-13,Apple Shares Tick Lower On Volume Spike Amid Bloomberg Report Of MacBook Shipment Delays; BZ NOTE: DigiTimes Earlier Wednesday Reported On Slow Down In Orders For MacBooks Amid Lockdown Extensions
+2022-04-14,Can Apple Overcome Weak Demand For iPhone SE And Supply Disruptions For Its Other Products?
+2022-04-15,"If You Invested $1,000 In Tesla, Apple, Microsoft And Other Top Stocks 5 Years Ago, Here's How Much You'd Have Now"
+2022-04-16,"Benzinga Bulls And Bears Of The Week: Disney, Tesla, Twitter, Apple, Alibaba And This Crypto Expected to Shoot 3200% Higher"
+2022-04-17,Apple Store Workers At Grand Central Terminal In NYC Take Steps To Unionize
+2022-04-18,10 Information Technology Stocks With Whale Alerts In Today's Session
+2022-04-19,Could South Africa's 'Savage Beauty' Be Netflix's Next International Hit? How Important Is Growth In Africa For Streamer?
+2022-04-20,"EXCLUSIVE From Bitcoin 2022: How To Increase Liquidity, Efficiency In Cryptocurrency Markets"
+2022-04-21,10 Information Technology Stocks Whale Activity In Today's Session
+2022-04-22,Apple Whale Trades Spotted
+2022-04-23,"Benzinga Bulls And Bears Of The Week: Tesla, Netflix, BlackRock, Roblox And A Company With Ties To Donald Trump"
+2022-04-24,Apple Supplier Foxconn Suspended Production at Two Factories in Eastern City of Kunshan
+2022-04-25,"Top WallStreetBets Mentions for Monday April 25, 2022 After-Hours: TWTR, GME, TSLA, MSFT,  GOOGL, AMD	, AAPL, GOOG, NFLX, AMC"
+2022-04-26,"Top WallStreetBets Mentions for Tuesday April 26, 2022 After-Hours: MSFT, GOOG, TSLA, GOOGL, GME, HOOD, AAPL, TWTR, AMD, NVDA"
+2022-04-27,"Top WallStreetBets Mentions for Wednesday April 27, 2022 After-Hours: TDOC, AAPL, AMZN, PYPL, TSLA, ARKK, GME, QCOM, FB, AMD"
+2022-04-28,Video Games To The Rescue? Netflix To Have 50 Games By End Of 2022 For Subscribers
+2022-04-29,"Top WallStreetBets Mentions for Friday April 29, 2022 After-Hours: TSLA, AMZN, GME, HOOD, AAPL, AMD, DTE, BABA, AMC, TDOC"
+2022-04-30,This Celebrity Has Owned Berkshire Hathaway Shares For 25 Years And Claims He Is Related To Warren Buffett
+2022-05-01,Why Apple Should Consider Building Its Own Assembly Supply Chain
+2022-05-02,NYSE Or NASDAQ? Here's Why Stocks Get Listed
+2022-05-03,You Can Now Stream Apple Music On Roku Devices
+2022-05-04,10 Of The Highest Volume Options Contracts On Wednesday
+2022-05-05,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, May 5, 2022 (Via Swaggy Stocks)"
+2022-05-06,10 Of The Highest Volume Options Contracts On Friday
+2022-05-07,"If You Bought Your Mom $100 In Apple, Microsoft And Tesla Stock For Mother's Day Last Year, Here's How Much She'd Have Now"
+2022-05-08,Why Apple's Next Antitrust Battle Is Likely to Be Over Payments
+2022-05-09,"Be Ready: New AirPods Pro, Fresh Colors For AirPods Max Could Be Coming This Fall"
+2022-05-10,Biographer: Elon Musk Has 'Always Been Fascinated' By Twitter; Writing Book Like 'Drinking From A Fire Hose'
+2022-05-11,'JP Richards Resigns Post As Apple's Head Of Film Marketing Strategy'  -Deadline Article
+2022-05-12,"Top WallStreetBets Mentions for Thursday May 12, 2022 After-Hours: HOOD, AFRM, GME, TSLA, DTE, AAPL, COIN, AMC, ARKK, AMZN"
+2022-05-13,"Top WallStreetBets Mentions for Friday May 13, 2022 Since 9:30 AM ET Open GME, TSLA, TWTR, AMC, AMD, DTE, AAPL, SOFI, HOOD, NVDA"
+2022-05-14,EXCLUSIVE: Crypto Is The Best Performing Asset 10 Years Running; Nic Chahine At Benzinga 2022 FinTwit Conference
+2022-05-15,Acquiring This EV Maker Could Help Turn Apple's Car Visions Into Reality
+2022-05-16,Michael Burry Is Betting Against Apple: Here's The Size Of 'The Big Short' Investor's Stake
+2022-05-17,"EXCLUSIVE: Safe-T Group Is Seeing 'Endless' Demand For Its Mobile Cybersecurity, Privacy Solution"
+2022-05-18,"Top WallStreetBets Mentions for Wednesday May 18, 2022 After-Hours: TSLA, CSCO, GME, TGT, KSS, BBWI, TJX, COST, 	AMD, AAPL"
+2022-05-19,How Are The FAANG Stocks Doing? Checking In
+2022-05-20,Mystery Solved! The Top 9 Bestselling Products In History
+2022-05-21,Apple Analyst Hints At Imminent Launch Of Next Iteration Of This Key Product
+2022-05-22,The Final Call: Apple Along With This EV Maker Have Further Downside
+2022-05-23,"Top 15 Trending Stocks On WallStreetBets As Of Monday May 23, 2022 (Via Swaggy Stocks)"
+2022-05-24,BofA Lists Reasons For Its Bullishness On Apple
+2022-05-25,10 Of The Highest Volume Options Contracts On Wednesday
+2022-05-26,7 Stocks Most Likely To Be Impacted By iPhone 14 Delays
+2022-05-27,"Top WallStreetBets Mentions for Friday May 27, 2022 Since 9:30 AM ET Open: GME, TSLA, AMC, AAPL, AMD, AMZN, NVDA, DTE, GOOGL, ACB"
+2022-05-28,"Elon Musk Says Tesla Could Be Most Valuable Company; Here's How Much $1,000 Today Would Become If It Passes Apple"
+2022-05-29,Bigger Than The iPhone? Apple Trademark Filing Hints Augmented Reality Around The Corner
+2022-05-30,"If You Have These Models Of iPhone, iOS 16 Won't Be Supported"
+2022-05-31,10 Of The Highest Volume Options Contracts On Tuesday
+2022-06-01,"Top WallStreetBets Mentions for Wednesday June 1, 2022 After-Hours: GME, CHWY, AMZN, TSLA, AMC, AAPL, JPM, GOOG, MDB, PLTR"
+2022-06-02,'Rumor that Apple will launch a web search engine pops up again' -Apple Insider Report
+2022-06-03,Metaverse Index And ETFs: The Latest Financial Innovations Making Investment In NFTs More Secure
+2022-06-04,Searches For iPod Spike On eBay After Discontinuation
+2022-06-05,"Apple Analyst Says MacBook Air Shipments Will Hit 6-7 Million Units In 2H22, But This Has To Happen First"
+2022-06-06,iPod Touch Now Fully Removed From Apple's Website Worldwide After Being Discontinue
+2022-06-07,"Top News In Fintech And Beyond For June 8, 2022"
+2022-06-08,Why This Wedbush Analyst Says PayPal Is A Better Payments Play Than Block
+2022-06-09,"10 Of The Highest Volume Options Contracts Thursday: Tesla, Apple, And More"
+2022-06-10,"Top WallStreetBets Mentions for Friday June 10, 2022 Since 9:30 AM ET Open: GME, TSLA, AMZN, DTE, AMD, AAPL, XOM, NVDA, DOCU, AMC"
+2022-06-11,Dutch Dating App Can Now Offer More Payment Options From Apple App Store
+2022-06-12,"Top WallStreetBets Mentions This Weekend: GME, TSLA, AMC, XOM, AAPL, AMZN, BABA, DTE, META, COIN"
+2022-06-13,One Of Apple's Biggest Streaming Hits Could Be Ending: What Investors Should Know
+2022-06-14,Apple Ramps Up Sports Content With Major League Soccer Deal: What Investors And Sports Fans Should Know
+2022-06-15,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, June 15, 2022 (Via Swaggy Stocks)"
+2022-06-16,"Top WallStreetBets Mentions for Thursday June 16, 2022 After-Hours: GME, TSLA, UVXY, AMC, PEI, ADBE, BABA, AAPL, AMZN, REV"
+2022-06-17,10 Information Technology Stocks With Whale Alerts In Today's Session
+2022-06-19,This Apple Accessory Is Set To See Volume Growth Of 75%; Analyst Says Cupertino Could Develop Second-Gen Version
+2022-06-20,"Top WallStreetBets Mentions This Weekend: TSLA, AMC, MSTR, AAPL, CORN, ARKK, BBBY, COIN, AMD"
+2022-06-21,Apple's New MacOS Ventura And The End Of The Intel Era: Here's All We Know
+2022-06-22,Apple Patents A Notebook Unlike Anything We've Seen Before
+2022-06-23,"The Crisis At Disney: Part 3, Does Disney Still Have A Competitive Edge?"
+2022-06-24,"The Companies Paying For Abortion Travel: Tesla, Zillow And Many More"
+2022-06-25,"Roe Vs. Wade Ruling: Elon Musk Among Tight-Lipped Executives, But These CEO Are Taking A Stance"
+2022-06-26,"Top Wall Street Bets Mentions This Weekend: GME, AMC, TSLA, UVXY, JPM, WISH, AMD, AAPL, EWI, MSFT"
+2022-06-27,"Top Wall Street Bets Mentions for Monday June 27, 2022 After-Hours: NKE, HOOD, TSLA, AMC, GME, PLTR, AAPL, EVFM, NFLX, FXH"
+2022-06-28,'FCC commissioner calls for Apple & Google to ban TikTok' -Apple Insider Report
+2022-06-29,"Top Wall Street Bets Mentions for Wednesday June 29, 2022 After-Hours: GME, BBBY, TSLA, AMD, CCL, AMC, AAPL, INTC, SOFI, TWTR"
+2022-06-30,"Which Mega-Cap Tech Stock Would You Buy First: Microsoft, Apple Or Amazon?"
+2022-07-01,"Top 15 Trending Stocks On WallStreetBets As Of Friday, July 1, 2022 (Via Swaggy Stocks)"
+2022-07-02,"Barron's Latest Picks And Pans: Boeing, Apple, Micron And This Struggling Home-Goods Retailer"
+2022-07-03,Why Apple's iPhone 14 Won't Have an Upgraded Chip
+2022-07-05,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, July 5, 2022 (Via Swaggy Stocks)"
+2022-07-06,"Apple Plans Extreme Sports Watch With Larger Screen, Metal Case"
+2022-07-07,"Top Wall Street Bets Mentions for Thursday July 7th, 2022 After-Hours: GME, AMC, TSLA, TWTR, BBBY, UPST, UVXY, AMD, LEVI, AAPL"
+2022-07-08,Apple CEO Tim Cook Rides In A Rivian Electric Pickup Truck: Here's What We Know
+2022-07-10,Apple Watch To Get A Pro Version Just Like iPhone Pro Models; Set To Go 'Toe-To-Toe' With Samsung
+2022-07-11,"Top Wall Street Bets Mentions for Monday July 11, 2022 After-Hours: GME, TSLA, UVXY, AMC, TWTR, PEP, DIS, AAPL, VTI, VERU"
+2022-07-12,"Ten Stocks Trending on Discord for Tuesday July 12, 2022: TSLA, GOEV, RHE, NIO, GPS, AAPL, MSFT, NVDA, AMZN, HSTO"
+2022-07-13,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, July 13, 2022 (Via Swaggy Stocks)"
+2022-07-14,What The Imminent Alphabet Stock Split Means For Investors
+2022-07-15,"Ten Stocks Trending on Discord for Friday July 15, 2022: AMD, TSLA, AMZN, TWTR, AAPL, MSFT, TBLT, QCOM, NFLX, FWBI"
+2022-07-16,TikTok Takes This Step Amid Increased Scrutiny Over Misuse Of US User Data
+2022-07-17,"Top Wall Street Bets Mentions This Weekend: NVDA, TSLA, AAPL, AMD, NFLX, TWTR, INTC, META, GOOG, BAC"
+2022-07-18,"Ten Stocks Trending on Discord for for Monday July 18, 2022: AMZN, TSLA, AAPL, NVDA, AMD, XELA, IBM, GOOG, TWTR, COIN"
+2022-07-19,Steven Spielberg Shot A Music Video On An iPhone For This Musician
+2022-07-20,"'When You're Doing Good Work, It Travels': Herb Founder and CEO Matt Gray Shares What He Used To Scale The Cannabis Company"
+2022-07-21,"Streaming Wars: Netflix Vs. Disney, Paramount, Amazon, Apple Or HBO Max: Who's Winning?"
+2022-07-22,S&P 500 Trims Weekly Gain Following Better-Than-Feared Earnings Reports
+2022-07-23,"Snap, Twitter Lead Social Media Stocks Lower Following Disappointing Q2 Earnings: What Does Near-Term Hold For This Space"
+2022-07-24,"Top Wall Street Bets Mentions This Weekend: GME, TSLA, SNAP, SIGA, MSFT, AAPL, AMZN, META, AMC, GOOG"
+2022-07-25,"Ten Stocks Trending on Discord for for Monday July 25, 2022: AMZN, TSLA, UBS, GOVX, WMT, AAPL, RBC, META, MOD, SIVB"
+2022-07-26,Apple And Microsoft's Strengths And Weaknesses Ahead Of Their Earnings - Analyst's Take
+2022-07-27,"Qualcomm Exclusive: CFO On How Samsung License Extension Offers New Revenue Opportunities, Cloud Growth And iPhone 2023 Rumors"
+2022-07-28,Apple CEO Says Lost Primary Source Of Mac Units In China During Shanghai Lockdowns For Most Of Quarter
+2022-07-29,Will Smith Finally Apologizes To Chris Rock (And His Mother): 'This Is Probably Irreparable'
+2022-07-30,"Week's Biggest EV Stories: Manchin-Schumer Lift To Industry, Apple Brisk With Car Patent Filings, Ford Delivers In Q2, GM's Green Bond Sales, Rivian's Struggles And More"
+2022-07-31,"AMD, Alibaba, Starbucks Earnings On Deck As Q2 Reporting Season Passes Half-Way Mark"
+2022-08-01,Winners and Losers From US Chip Restrictions On China
+2022-08-02,10 Information Technology Stocks Whale Activity In Today's Session
+2022-08-03,"Will Meta Platforms, Amazon, Apple, Netflix Or Google Stock Grow The Most By 2023?"
+2022-08-04,"This Market Bear Just Bought Apple, Amazon And Alphabet Shares: Why The Tech Investor Sees 'Clear Sailing' Ahead"
+2022-08-05,A Look At Amazon As The Stock Prepares To Tackle Market Bull Cycle Indicator
+2022-08-06,"A $1,000 Invested In SPY Now Will Be Worth This Much If It Hits Year-End Price Target: How Returns Compare Vs. Big Techs"
+2022-08-07,"Apple's iPadOS Delay: Gurman Discusses Reasons For Holding Back Release, Why It Makes Sense"
+2022-08-08,Key Takeaways From Rosenblatt's View On Chipmakers' Earnings
+2022-08-09,10 Information Technology Stocks With Whale Alerts In Today's Session
+2022-08-10,2022 Returns For Investor And Pandemic Darlings: You Won't Believe This Stock That Is Positive On The Year
+2022-08-11,Gene Munster's Q2 Earnings Review With Benzinga Is Friday: What Are His Favorite Tech Stocks For 2023?
+2022-08-12,"EXCLUSIVE: Gene Munster Shares Top 2023 Tech Picks With Benzinga, Why Loup Ventures Sold Netflix Stock"
+2022-08-13,How Much China Exposure Does Apple Have? Is Cupertino Serious About Diversifying Supply Chain? Munster Offers His Insights
+2022-08-14,Too Busy For Facebook Marketplace Pick-Up? There's A DoorDasher For That
+2022-08-15,"Top 15 Trending Stocks On WallStreetBets As Of Monday, August 15, 2022 (Via Swaggy Stocks)"
+2022-08-16,"Hearing Credit Suisse Upgrades Apple To Outperform, Sets Street High Price Target Of $201/Share"
+2022-08-17,Michael Burry Puts His Money Where His Mouth Is For Market Crash Prediction: But Did He Sell Too Soon?
+2022-08-18,"Top Wall Street Bets Mentions for Thursday August 18, 2022 After-Hours: BBBY, GME, WEBR, MNMD, AMC, PRTY, BBY, TSLA, FUBO, AAPL"
+2022-08-19,S&P 500 Snaps 4-Week Winning Streak As Investors Anticipate Higher Interest Rates
+2022-08-20,"Bulls and Bears Of The Week: Tesla, Apple, Marathon Oil And Why Coinbase May End Ethereum Staking"
+2022-08-21,"Ten Stocks Trending on Discord This Weekend: AMC, TSLA, AAPL, BBBY, GBNH, DNAA, NVDA, AFRM, UPRO, ENDP"
+2022-08-22,"Top 15 Trending Stocks On WallStreetBets As Of Monday, August 22, 2022 (Via Swaggy Stocks)"
+2022-08-23,"These Investment Wines Have Outperformed Apple, Ford And Tesla Over The Past Year"
+2022-08-24,"Qualcomm Has Upside From Opportunities In Mobile, Non-Handsets, Analysts Say"
+2022-08-25,The Heat Is On — And So Is The Creation Of New ESG Funds
+2022-08-26,"Top 15 Trending Stocks On WallStreetBets As Of Friday, August 26, 2022 (Via Swaggy Stocks)"
+2022-08-27,'#Tim Apple' Trends on Twitter As Representative Greene Takes A Jibe At Biden For Failing To Recall Her Name
+2022-08-28,S&P 500 Bracing For More Pain In September? Here's What History Tells Us
+2022-08-29,"Top 15 Trending Stocks On WallStreetBets As Of Monday, August 29, 2022 (Via Swaggy Stocks)"
+2022-08-30,"Warren Buffett Turns 93: A Highlight For Each Decade Of His Life, Including First Stock, Acquiring Berkshire Hathaway And Investing In Apple"
+2022-08-31,"Top Wall Street Bets Mentions for Wednesday August 31, 2022 After-Hours: BBBY, NVDA, GME, AMD, SNAP, AMC, AAPL, BBY, TSLA, OKTA"
+2022-09-01,"Top Wall Street Bets Mentions for Thursday September 1, 2022 After-Hours: BBBY, GME, NVDA, LULU, AMC, AMD, AAPL, TSLA, ASTS, AVGO"
+2022-09-02,"Apple Surpasses Android In US, iPhone Now Accounts For 50% Of Smartphone Market Share: Analysis Firm"
+2022-09-03,"Weekend Stock Spotlight: Citigroup, CVS Health, And A Self-Driving Company Hopes To Sell Itself To Apple Or Microsoft"
+2022-09-04,Will iPhone 14 Enhancements Be 'Mind-Blowing' Or 'Modest'? Gurman Weighs In Ahead Of Sept. 7 'Far Out' Event
+2022-09-05,This New Apple Watch Could Conquer High-End Smartwatch Segment: Gurman
+2022-09-06,"Stock Splits Led To Big Gains In Tesla And Apple, But Amazon Stock Has Underperformed: Will The E-Commerce Giant Try A Spinoff Next?"
+2022-09-07,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, September 7, 2022 (Via Swaggy Stocks)"
+2022-09-08,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, September 8, 2022 (Via Swaggy Stocks)"
+2022-09-09,"Top 15 Trending Stocks On WallStreetBets As Of Friday, September 9, 2022 (Via Swaggy Stocks)"
+2022-09-10,"Weekend Stock Spotlight: Meta, Apple, Amazon And El Salvador Feeling Brunt Of Bitcoin Downturn"
+2022-09-11,"Top Wall Street Bets Mentions This Weekend: BBBY, GME, TSLA, AMC, ASTS, AMD, GSAT, AAPL, WISH, PLTR"
+2022-09-12,"23 Things That Didn't Exist When Tom Brady Entered The NFL: Tesla, Bitcoin, iPhones, Social Media And More"
+2022-09-13,10 Information Technology Stocks Whale Activity In Today's Session
+2022-09-14,These 5 Experts See A Market Crash Ahead: What Do BZ Readers Think?
+2022-09-15,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, September 15, 2022 (Via Swaggy Stocks)"
+2022-09-16,Apple Overtakes Tesla As The Most Shorted Stock: Here's Why It Matters — And Why It Doesn't
+2022-09-17,"Bulls And Bears Of The Week: Tesla, Apple, Meta, Bitcoin And An Investor Darling Down 70%"
+2022-09-18,"Is Your New iPhone 14 Pro, Pro Max Unresponsive After Data Transfer? Apple's Investigating The Issue"
+2022-09-19,Some iPhone 14 Users Are Getting This 'Shaking' Glitch While Using TikTok Or Snapchat
+2022-09-20,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, September 20, 2022 (Via Swaggy Stocks)"
+2022-09-21,Why Apple Shares Are Falling Wednesday
+2022-09-22,"Apple App Store Analysis: Amazon's Prime Video Claims The Crown, Boosted By Exclusive Thursday Night Football Rights"
+2022-09-23,"Ten Stocks Trending on Discord for Friday September 23, 2022: AVCT, ATHX, SPRO, AAPL, AMD, SAVA, TELL, ATXI, CSCW, CANO"
+2022-09-24,"Bulls And Bears Of The Week: Apple, Tesla, Amazon And Why Jim Cramer Turned Bearish On This Chipmaker"
+2022-09-25,Will Google's Pixel Watch End Apple Watch's Dominance?
+2022-09-26,"Top 15 Trending Stocks On WallStreetBets As Of Monday, September 26, 2022 (Via Swaggy Stocks)"
+2022-09-27,Aaron Judge Home Run Chase Could Benefit Several Media Companies
+2022-09-28,10 Information Technology Stocks With Whale Alerts In Today's Session
+2022-09-29,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, September 29, 2022 (Via Swaggy Stocks)"
+2022-09-30,S&P 500 Closes Out The Third Quarter At New Lows: Can It Bounce Back?
+2022-10-01,"Bulls and Bears Of The Week: Tesla, Apple, Meta And Why Michael Burry Says This Could Be Worse Than 2008"
+2022-10-02,"Weekend Stock Spotlight: Apple, Tesla, Coinbase And Why Investors Don't Expect A Midterm Election Market Rally"
+2022-10-03,"Over 20% Of The S&P 500 Is Made Up Of 5 Stocks, Let's Talk About Them! Apple, Microsoft, Google, Amazon And Tesla!"
+2022-10-04,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, October 4, 2022 (Via Swaggy Stocks)"
+2022-10-05,"Here's How Much You'd Have Right Now If You Invested $1,000 In Apple Stock When Steve Jobs Left As CEO In 2011"
+2022-10-06,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, October 6, 2022 (Via Swaggy Stocks)"
+2022-10-07,"This Most 'Attractive' Media Acquisition Target Worth 'Well Above' MGM's $8.5B Sale To Amazon In A Deal, Analysts Speculate"
+2022-10-08,"Facebook Warns 1M Users About Usernames, Passwords Stolen Via Malicious Apps"
+2022-10-09,Apple Quietly Prepping To Transition To USB-C Chargers For Its Entire Product Lineup Before 2024: Report
+2022-10-10,These 4 Blue Chip Recession-Proof Stocks Can Hedge Your Portfolio As Global Recession Imminent
+2022-10-11,"Why This Entertainment Company Could Be An Acquisition Target For Streaming Giants Amazon, Apple Or Netflix"
+2022-10-12,SEC Chair Gensler Says Payment For Order Flow Is Conflict Of Interest: 'It's Not A Level Playing Field' For Retail Traders
+2022-10-13,Here's How Much Netflix's Ad-Supported Plan Costs And How It Compares To Rivals
+2022-10-14,"Top 15 Trending Stocks On WallStreetBets As Of Friday, October 14, 2022 (Via Swaggy Stocks)"
+2022-10-15,"Bulls And Bears Of The Week: Amazon, Tesla, Apple, Meta And Why An Analyst Is Turning Less Positive On 2 Legacy Automakers"
+2022-10-16,"Apple M2 iPad Pro Launch Soon, New Macs Coming Later This Year: Report"
+2022-10-17,"Top 15 Trending Stocks On WallStreetBets As Of Monday, October 17, 2022 (Via Swaggy Stocks)"
+2022-10-18,"Top Wall Street Bets Mentions for Tuesday October 18, 2022:  NFLX, AAPL, TSLA, GME, AMD, BBBY, LMT, UAL, DIS, MSFT"
+2022-10-19,Tesla CEO Musk Says We Can Far Exceed Apple's Current Market Cap
+2022-10-20,"Top Wall Street Bets Mentions for Thursday October 20, 2022:  SNAP, TSLA, GME, META, AAPL, AMD, TLT, NFLX, NVDA, BBBY"
+2022-10-21,"Top 15 Trending Stocks On WallStreetBets As Of Friday, October 21, 2022 (Via Swaggy Stocks)"
+2022-10-22,"Bulls And Bears Of The Week: Tesla, Microsoft, Netflix, Roblox And Why El Salvador Citizens Say Bitcoin Is A Bust"
+2022-10-23,"Apple TV Is Getting Closer To Becoming Living Room Winner, Gurman Says: How Does It Compare To Amazon, Google?"
+2022-10-24,"Top 15 Trending Stocks On WallStreetBets As Of Monday, October 24, 2022 (Via Swaggy Stocks)"
+2022-10-25,Spotify CEO Daniel Ek Says Apple 'Keeps Putting Up Roadblocks' For Services On Its Platform
+2022-10-26,"Texas Permanent School Fund Increases Bets On Tesla, Apple And Amazon Stocks In Q3"
+2022-10-27,Tesla Stake More Than Quadrupled — This Fund Also Trimmed Bets On Apple
+2022-10-28,"Top 15 Trending Stocks On WallStreetBets As Of Friday, October 28, 2022 (Via Swaggy Stocks)"
+2022-10-29,"Barron's Top Weekend Stock Picks: Tesla, Apple, Visa And What Zuckerberg Can Do To Help Meta Stock Recover"
+2022-10-30,"Top 10 Wall Street Bets Mentions This Weekend: GME, META, SDC, AAPL, AMD, AMZN, ABNB, TSLA, TWTR, MCD"
+2022-10-31,"Top 15 Trending Stocks On WallStreetBets As Of Monday, October 31, 2022 (Via Swaggy Stocks)"
+2022-11-01,Video Game Market Sees Another Unexpected Entry As TikTok Follows Netflix's Steps: What Are The Chinese Giant's First Moves?
+2022-11-02,"EXCLUSIVE: Meta Bear, Meta Bull Go Head-To-Head Over Social Media Stock"
+2022-11-03,Apple Pauses Hiring For Roles Outside Research And Development; Apple Pause Affects Corporate Functions And Some Engineering; Co Is Taking 'Deliberate Approach' To Some Parts Of Business
+2022-11-04,"'So Goes Apple, So Goes The Market'? What Apple's Move Lower Means For The S&P 500"
+2022-11-05,"10 Things You Can Buy With Powerball Jackpot After Taxes: SPY, Crypto, Teslas, Real Estate, Sports Teams And More"
+2022-11-06,Tired Of Saying 'Hey Siri'? Apple Working To Shorten Wake Word For Personal Assistant
+2022-11-07,What 17 Analyst Ratings Have To Say About Apple
+2022-11-08,"EXCLUSIVE: Gene Munster Says Apple, Tesla Are Standouts Among Mega-Cap Tech — Why 'Optionality' Will Drive Future Growth"
+2022-11-09,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Nov. 9, 2022 (Via Swaggy Stocks)"
+2022-11-10,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Nov. 10, 2022 (Via Swaggy Stocks)"
+2022-11-11,"Ten Stocks Trending on Discord for Friday November 11, 2022: COMS, HUDI, TSLA, AAPL, OLPX, MSFT, NVDA, AMD, AGBA, COIN"
+2022-11-12,"Bulls And Bears Of The Week: Tesla, Meta, Carvana To 10 Cents And Will Coinbase End Up Like FTX?"
+2022-11-13,Appleverse In The Works: Gurman Shares New Details On Cupertino's MR Headset Rumored To Drop By 2023
+2022-11-14,Want To Invest Like Warren Buffett? All The Moves The Billionaire Made Last Quarter
+2022-11-15,"After A Tumultuous Q3, Warren Buffett Holds Onto 2 High Yielding Defensive Stocks"
+2022-11-16,'St. Louis Apple Store Employees File for Election to Join Machinists Union' -Report
+2022-11-17,Foxconn's Zhengzhou iPhone Plant Needs 100K More Workers
+2022-11-18,The Sam Bankman-Fried Movie Is Coming — And These Two Streaming Companies Are Considering Buying The Rights
+2022-11-20,"EXCLUSIVE: Darren Rovell Says ESPN Should Be Worried About Streaming Companies Entering Sports, Especially This Tech Giant"
+2022-11-21,"Top 15 Trending Stocks On WallStreetBets As Of Monday, Nov. 21, 2022 (Via Swaggy Stocks)"
+2022-11-22,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Nov. 22, 2022 (Via Swaggy Stocks)"
+2022-11-23,"Apple, Google 'Duopoly' On Mobile Browsers And Cloud Gaming Faces UK Probe"
+2022-11-24,Facing Trouble Streaming HBO Max Content On Apple TV 4K? Don't Worry — A Fix Is On The Way
+2022-11-25,"Louis Armstrong Loved Cannabis And Didn't Care Who Knew It, New Documentary Looks At Jazz Legend's Life And Art"
+2022-11-26,Manchester United Stock Spikes Higher On Report Of Apple's Interest In Buying Soccer Club
+2022-11-27,"Shanghai Hit By COVID Protests: Demonstrators Chant 'Xi Jinping Step Down, CCP Step Down'"
+2022-11-28,Lionel Messi Linked To MLS Team: Here's The Details And Who Could Benefit
+2022-11-29,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Nov. 29, 2022 (Via Swaggy Stocks)"
+2022-11-30,Meta CEO Mark Zuckerberg Says Apple's App Store Is A 'Conflict Of Interest'; Says Only Apple Tries To Limit Apps That Enter Its Store
+2022-12-01,Tech Tasty Or Tech Risky? My Take On Tech Stocks
+2022-12-02,What's Next For Stocks After Fed Chair Powell Says Smaller Interest Rate Hikes Could Start In December?
+2022-12-03,"Bulls And Bears Of The Week: Apple, Amazon, Microsoft, And Why Dogecoin Is Showing Resilience Amid FTX Aftershock"
+2022-12-04,How Elon Musk Can Sidestep Apple's 30% App Store Fee And Still Keep The Platform On App Store
+2022-12-05,"Top 15 Trending Stocks On WallStreetBets As Of Monday, Dec. 5, 2022 (Via Swaggy Stocks)"
+2022-12-06,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Dec. 6, 2022 (Via Swaggy Stocks)"
+2022-12-07,"Top Wall Street Bets Mentions for Wednesday December 7, 2022: CVNA, TSLA, AAPL, GME, AMD, TLT, AMZN, ZIM, MDB, NVDA"
+2022-12-08,Apple AR/VR Headset Might Include Both 'realityOS' And 'xrOS:' Here's What We Know
+2022-12-09,"Top 15 Trending Stocks On WallStreetBets As Of Friday, Dec. 9, 2022 (Via Swaggy Stocks)"
+2022-12-10,"Barron's Top Weekend Stock Picks: CVS, Chewy, Apple And Confusion On Tesla's China Plant Is Hurting Stock"
+2022-12-11,Why This Apple Analyst Sees Upside To iPhone Shipments In The Coming Months
+2022-12-12,"The Fastest-Growing Brands In 2022: How Crocs, Apple, Zelle And More Stack Up Across Boomers, Gen Z, Gen X, Millennials"
+2022-12-13,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Dec. 13, 2022 (Via Swaggy Stocks)"
+2022-12-14,One Of The Best Performing Traders In Congress Is Buying Big Tech Stocks: Here's What He Bought
+2022-12-15,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Dec. 15, 2022 (Via Swaggy Stocks)"
+2022-12-16,"Top 15 Trending Stocks On WallStreetBets As Of Friday, Dec. 16, 2022 (Via Swaggy Stocks)"
+2022-12-17,"If You Invested $1,000 In Bitcoin When Donald Trump Said He Wasn't A Fan, Here's How Much You'd Have Today"
+2022-12-19,Hold On To Your AirPods: Why Apple Stock Could Be Headed For 2021 Lows
+2022-12-20,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Dec. 20, 2022 (Via Swaggy Stocks)"
+2022-12-21,Check Out What Whales Are Doing With AAPL
+2022-12-22,U.S. International Trade Commission Says Apple Watches Violate AliveCor Patents But Import Ban On Hold
+2022-12-23,10 Information Technology Stocks With Whale Alerts In Today's Session
+2022-12-24,"Bulls And Bears Of The Week: Tesla, Apple, Disney, And Schiff Says MicroStrategy's Bitcoin Buys A Sign Of Desperation"
+2022-12-25,"China's Zhejiang Province Reporting 1M Daily Covid Cases, Raising Supply Chain Concerns"
+2022-12-26,"What Are The Returns From $1,000 Invested In Apple, Doge, SPY If The Assets Reclaim 2022 Highs?"
+2022-12-27,These Are The Most Popular Video Games Of 2022 (And How Much They Gave Out In Prizes For Esports Pro Players)
+2022-12-28,"Amazon Gets Deeper In Sports, Conceives Standalone Sports App"
+2022-12-29,"Apple Hits Fresh 52-Week Low, Here's A Look At Recent Price Target Cuts By The Most Accurate Analysts"
+2022-12-30,"Top Wall Street Bets Mentions for Friday December 30, 2022: TSLA, AAPL, JPM, NVDA, AMC, AMZN, NFLX, ASTS, NIO, GME"
+2022-12-31,"Bulls And Bears Of The Week: Apple, AMC, Meta, And How Elon Musk Is Reacting To Tesla Stock Plunge"
+2023-01-03,"EXCLUSIVE: Top 10 Searched Tickers On Benzinga Pro In December 2022: Where Do Tesla, Apple, AMC Rank?"
+2023-01-04,Is Apple Stock Headed To $250? Why Gene Munster Says 'One Of The World's Greatest Companies' Is Poised To Double
+2023-01-05,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Jan. 5, 2023 (Via Swaggy Stocks)"
+2023-01-06,"Top 15 Trending Stocks On WallStreetBets As Of Friday, Jan. 6, 2023 (Via Swaggy Stocks)"
+2023-01-07,Cathie Wood Sees Tesla Stock Hitting $500 By 2026 Even Without Autonomous Driving & Ride-Hailing Service
+2023-01-08,"Apple To Launch MR Headset After 7 Years In Development But Focus May Have Cost Innovation In Other Products, Gurman Says"
+2023-01-09,"Exclusive: Top 10 Most Searched Tickers On Benzinga Pro In 2022 — Where Do SPY, Tesla, Apple And AMC Rank?"
+2023-01-10,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-01-11,Apple Watch Faces Potential Import Ban As US Judge Rules Against Tech Giant In Patent Infringement Case
+2023-01-12,"Apple Says CEO Tim Cook's 2023 Target Total Compensation $49M, Reduction of Over 40% From 2022 Target Total Compensation"
+2023-01-13,"Top 15 Trending Stocks On WallStreetBets As Of Friday, Jan. 13, 2023 (Via Swaggy Stocks)"
+2023-01-14,"Bulls And Bears Of The Week: Tesla, Apple, Microsoft And Dogecoin Millionaire's Plan To Buy More Cardano"
+2023-01-16,Did Someone Say Dividends? Here's How Much Of These Tech Stocks You Need To Yield $100 Per Month
+2023-01-17,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Jan. 17, 2023 (Via Swaggy Stocks)"
+2023-01-18,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Jan. 18, 2023 (Via Swaggy Stocks)"
+2023-01-19,"Top Wall Street Bets Mentions for Thursday January 19. 2023: TSLA, BBBY, NFLX, GME, NVDA, AAPL, META, MSFT, CALM, AMZN"
+2023-01-20,"Top Wall Street Bets Mentions For Friday January 20, 2023: NFLX, TSLA, NVDA, GNS, BBBY, GOOGL, MSFT, AAPL, GME, AMZN"
+2023-01-21,Apple Defies Tech Industry-Wide Massive Layoffs: Here's How Cupertino Is Avoiding Job Cuts
+2023-01-22,Why Is Elon Musk So Impressed With Apple? The Tesla CEO Says 'Wow' To Remarkable Statistic
+2023-01-23,"World's First ETF Turns 30, Here's How Much Money You'd Have If You Invested $1,000 When It Launched"
+2023-01-24,"Top Wall Street Bets Mentions For Tuesday January 24, 2023: MSFT, TSLA, NVDA, NFLX, AMD, AMZN, PLTR, FFIE, AAPL, BBBY"
+2023-01-25,"'Apple is making changes to its Covid-19 policy, and will stop mandating employees test before coming into the office. It's also rolling back its special sick leave policy, which previously allowed for unlimited sick leave...' -Tweet"
+2023-01-26,FTX's Bankruptcy: A Who's Who of Institutional Creditors
+2023-01-27,Apple Takes The Cake Again In China As Top Smartphone Seller Amid Odds
+2023-01-29,"Can Market Sustain Upward Momentum In Tech-Heavy Earnings Week? Apple, Amazon, AMD, Alphabet, Ford Among Key Quarterly Reports To Watch"
+2023-01-30,"Meta Needs To Slash Another 7.5K Jobs To Accommodate Metaverse Ambitions, Analyst Says"
+2023-01-31,"Top Wall Street Bets Mentions For Tuesday January 31, 2023: AMD, SNAP, TSLA, META, CVNA, NVDA, CAT, AAPL, AMZN, XOM"
+2023-02-01,"AWS, Buy With Prime And More Key Catalysts For Amazon Investors To Watch Ahead Of Q4 Earnings"
+2023-02-02,Apple Shares Slide After Q1 Miss Amid Weak iPhone Sales; Installed Active Devices Cross 2B Mark
+2023-02-03,"The NFL Is Betting On The Metaverse Ahead Of The Super Bowl, Again: Here's The Company Helping The League 'Tap In'"
+2023-02-04,"Barron's Top Weekend Stock Picks: Apple, Disney, Pfizer And Tesla's Price Cuts Are Leading To Growth"
+2023-02-05,"If You Bought $1,000 In Apple Stock When The iPod Was Released, Here's How Much You'd Have Now"
+2023-02-06,Former Hedge Fund Manager Lists 3 Reasons Berkshire Hathaway Has 'Everything We Look For In A Stock'
+2023-02-07,"Top Wall Street Bets Mentions For Tuesday February 7, 2023: BBBY, TSLA, NVDA, MSFT, AMZN, GME, AAPL, META, GOOGL, AMC"
+2023-02-08,Apple Could Be Big Beneficiary Of Microsoft-Google AI Battle — Here's How
+2023-02-09,"AppLovin Analysts Like Near-Term Stability Post Q4 Performance; Remain Cautious Over Apple, Google's Privacy Covenants"
+2023-02-10,Apple Says Will Seek To Convince EU Antitrust Regulators That It Does Not Block Rivals' Access To Its Technology Used For Mobile Wallets
+2023-02-11,"Benzinga Bulls And Bears: Apple, Disney, Berkshire Hathaway And Why Kevin O'Leary Says 10,000 Cryptos Will Be Worthless"
+2023-02-12,"Apple Eyeing Bigger Role In Consumers' Financial Lives, Says Gurman; Why It's A Challenging And Long-Drawn Goal"
+2023-02-13,Millennial Diaspora: Where Did Young Retail Investors Go As The Markets Turned South?
+2023-02-14,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Feb. 14, 2023 (Via Swaggy Stocks)"
+2023-02-15,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Feb. 15, 2023 (Via Swaggy Stocks)"
+2023-02-16,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Feb. 16, 2023 (Via Swaggy Stocks)"
+2023-02-17,Tesla Disputes Firings Over Unionization Claims: Here's What The EV Giant Says Happened
+2023-02-18,Largest Proxy Firm Recommends Apple Shareholder Vote For CEO Tim Cook's Reduced Pay Plan: Report
+2023-02-19,"Apple's Mixed Reality Headset Debut Pushed Out To June, Gurman Says: Why It Works Out For The Best"
+2023-02-20,"Twitter's 2FA Shake-Up: Non-Blue Subscribers Out Of Luck, Google Authenticator To The Rescue"
+2023-02-21,"Benzinga Buzz: Latest On Marvel, Disney, Star Wars, Paramount, Nintendo World & More"
+2023-02-22,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Feb. 22, 2023 (Via Swaggy Stocks)"
+2023-02-23,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Feb. 23, 2023 (Via Swaggy Stocks)"
+2023-02-24,"Top Wall Street Bets Mentions For Friday February 24, 2023: NVDA, TSLA, GOOG, CVNA, BYND, BABA, BBBY, AAPL, AMD, GOOGL"
+2023-02-25,"Benzinga Bulls And Bears: Apple, Tesla, Meta, Gamestop And Why Nvidia's CEO Calls ChatGPT 'Wonderful'"
+2023-02-26,Inside Apple's Secretive XDG Project: Gurman Offers Glimpse Into The 'Startup' Within The Tech Giant
+2023-02-27,"Some Short Term Risk: The Next Move For AAPL, MSFT, AMZN, GOOG, TSLA, META, NVDA"
+2023-02-28,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Feb. 28, 2023 (Via Swaggy Stocks)"
+2023-03-01,"EXCLUSIVE: Top 10 Most Searched Tickers On Benzinga Pro In February — Including Tesla, Apple And A Surging AI Name"
+2023-03-02,"If You Invested $10,000 In Microsoft, Apple, Amazon And Tesla When The Companies Went Public, Here's How Much You'd Have Now"
+2023-03-03,Apple's Cloud Chief To Step Down
+2023-03-04,"If You Invested $1,000 In Apple When Warren Buffett Bought In, Here's How Much You'd Have Now"
+2023-03-05,"Apple In Final Stages Of Production Testing New iMacs, Says Gurman: What Investors Should Know"
+2023-03-06,"Top 15 Trending Stocks On WallStreetBets As Of Monday, Mar. 6, 2023 (Via Swaggy Stocks)"
+2023-03-07,"'Unvarnished Examination' Of Elon Musk, New Documentary From Oscar-Winner Coming: Here's What Tesla CEO Says"
+2023-03-08,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Mar. 8, 2023 (Via Swaggy Stocks)"
+2023-03-09,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Mar. 9, 2023 (Via Swaggy Stocks)"
+2023-03-10,The Bull And Bear Case For Apple: Expert Analysis
+2023-03-11,"Benzinga Buzz: Oscars, Trump Letters, Elon Musk, Leo Messi, MrBeast, Chris Rock, Jay-Z & More"
+2023-03-12,"Apple's Recent High-Profile Departures Just Beginning, Tim Cook May Not Go Anywhere Soon, Says Gurman"
+2023-03-13,EXCLUSIVE: Hashing Out The Trailblazing Journey Of Roger Volodarsky And Puffco
+2023-03-14,Samsung Is Allegedly Faking Zoom Photos Of The Moon: Wonder How Elon Musk Will React Now
+2023-03-15,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Mar. 15, 2023 (Via Swaggy Stocks)"
+2023-03-16,What Went Wrong With Google Glass Enterprise? Inside Look At The Discontinued AR Project
+2023-03-17,Apple Co-Founder Steve Jobs Quotes That Resonate Even In 2023
+2023-03-18,Jim Cramer Finds Outperformance Of This ETF 'Pretty Amazing' — Here's Why It's Happening
+2023-03-19,"Apple Pushed Back Projects, Paused Hiring, Micromanaged Teams Amid Efforts To Rein In Costs And Avoid Mass Layoffs: Gurman"
+2023-03-20,Wealthfront Launches 'Spotify For Stocks' Platform: What Investors Need To Know
+2023-03-21,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Mar. 21, 2023 (Via Swaggy Stocks)"
+2023-03-22,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Mar. 22, 2023 (Via Swaggy Stocks)"
+2023-03-23,Watching Meta Over One Year: This Was The Headline On Meta Employees One Year Ago; What Changed?
+2023-03-24,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-03-25,"Tim Cook Praises Apple's 'Symbiotic' Relationship With China, Despite Country's Increasing Tensions With The U.S."
+2023-03-26,Apple's Top Execs Converge At Steve Jobs Theater To Take Stock Of Progress On Mixed Reality Headset
+2023-03-27,Did Warren Buffett Miss Tesla Train At Bargain $200M Valuation? Elon Musk Reminds Investment Guru Of Lost Opportunity
+2023-03-28,Are US Sanctions On China Working? China Tech ETFs Paint A Picture
+2023-03-29,"Elon Musk's Iron Fist, 'It's Complete Terror' Says Expert Vs. Tim Cook's Consistent, More Tempered Approach"
+2023-03-30,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Mar. 30, 2023 (Via Swaggy Stocks)"
+2023-03-31,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-04-01,Benzinga Buzz: Will Bezos Buy AMC? Could Disney Acquire Apple? Joker Helps Ukraine?
+2023-04-02,"Apple Stock Presents Opportunity For 25% Upside, Says Analyst: 'Golden Installed Base ... Linchpin To Our Bullish Thesis In A Shaky Macro'"
+2023-04-03,Bloomberg Repotted Earlier: Apple Is Eliminating A Small Number Of Roles Within Its Corporate Retail Teams
+2023-04-04,"EXCLUSIVE: Gene Munster Sees Growth Stocks Rising With Lower Rates, Warns Of AI Hype"
+2023-04-05,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Apr. 5, 2023 (Via Swaggy Stocks)"
+2023-04-06,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Apr. 6, 2023 (Via Swaggy Stocks)"
+2023-04-07,Was Steve Jobs A Genius Or Jerk? Retired Apple Engineer Tells The Tale
+2023-04-08,Tim Cook Shares The One Thing He's Copied From Steve Jobs As Apple's CEO: 'He Expected It Everywhere In The Company'
+2023-04-09,Apple Issues New Warnings To Store Employees Over Unionization — Here's What You Should Know
+2023-04-10,"Top 15 Trending Stocks On WallStreetBets As Of Monday, Apr. 10, 2023 (Via Swaggy Stocks)"
+2023-04-11,"NFL Sunday Ticket On YouTube Has Arrived, But It Comes With A Price Increase: Here Are The Details And How You Can Save"
+2023-04-12,"Warren Buffett Says If Someone Paid You $10K For Your Apple iPhone, You Wouldn't Sell: Here's Why"
+2023-04-13,"Top 15 Trending Stocks On WallStreetBets As Of Thursday, Apr. 13, 2023 (Via Swaggy Stocks)"
+2023-04-14,"Analyst Expects Qualcomm to Make Bank, Thanks to Apple and Samsung's Love Affair"
+2023-04-15,"Benzinga Bulls And Bears: Apple, Meta, Rivian, And Crypto Expert Predicts When Bitcoin Returns To All-Time High"
+2023-04-16,Apple's MR Headset Will Have Slow Start But Could Eventually Replace iPhone As Flagship Product: Gurman
+2023-04-17,Zuckerberg Enters The Ring With Apple Vision: Meta VR Developer Annual Salary More Than Average American Makes In A Decade
+2023-04-18,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Apr. 18, 2023 (Via Swaggy Stocks)"
+2023-04-19,LinkedIn Reveals Top Workplace: Where Amazon and Netflix Rank For Happy Employees
+2023-04-20,Hedge Funds Fall Short: Underperforming Low-Cost S&P 500 ETF By 6% In 2023. Here's Why.
+2023-04-21,Video Game CEO Who Challenged Apple Gives His Best Advice
+2023-04-22,"Cannabis Does Not Make You More Creative, Concludes Study...More Cheerful Yes"
+2023-04-23,"If You Invested $1000 In Apple Stock When Steve Ballmer Criticized The $500 iPhone, Here's How Much You'd Have Now"
+2023-04-24,Grimes Rhymes? Musk's Ex Wants YOU To Share Her Profits In AI-Music Project
+2023-04-25,"Top 15 Trending Stocks On WallStreetBets As Of Tuesday, Apr. 25, 2023 (Via Swaggy Stocks)"
+2023-04-26,"Top 15 Trending Stocks On WallStreetBets As Of Wednesday, Apr. 26, 2023 (Via Swaggy Stocks)"
+2023-04-27,'Apple Engineers Aim to Launch AI Improvements to Siri Next Year' -The Information
+2023-04-28,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-04-29,"Benzinga Bulls And Bears: Apple, Tesla, First Republic Bank, And Why Meta May Be Heading To $300"
+2023-04-30,Attention Apple Users! Your Watch Will Likely Get A Radical Software Overhaul
+2023-05-01,"If You Invested $100 In Tesla, AMD, Nvidia, Apple, Microsoft And Plug Power Stock 5 Years Ago, Here's How Much You'd Have Now"
+2023-05-02,Building A Stock Portfolio? Here's Your Competition
+2023-05-03,Taiwan Semiconductor Eyes €10B Chip Plant Debut In Germany
+2023-05-04,"Cook Says Does Not Expect Apple To Participate Directly In Us Chip Subsidy Program, May See Indirect Benefits Through Suppliers - Conf Call"
+2023-05-05,"If You Invested $1,000 In Apple Stock When Donald Trump Sold, Here's The 'YUGE' Return You Would Have Today"
+2023-05-06,"Benzinga Buzz: Hollywood Flourishes Sans Writers, AI's Red Carpet Moment, Elon Musk — Bond Villain?"
+2023-05-07,Apple Drums Up Emerging Market Focus On Earnings Call; Gurman Weighs In On One Strategy That Could Help Cupertino Win Big In This Frontier
+2023-05-08,"If You Invested $10,000 In Exxon Mobil When Oil Prices Went Negative In March 2020, Here's How Much You'd Have Now"
+2023-05-09,"S&P 500, Nasdaq Dabble in Bull-Market Territory: What Are 'The Big 5 Stocks' Pulling The US Stock Market Out of The Woods?"
+2023-05-10,"Robinhood Q1 Earnings Highlights: Revenue And EPS Beat, 24-Hour Trading Launch Featuring Select Stocks Such As Tesla"
+2023-05-11,Is Your iPhone Secretly Eavesdropping? Exploring Privacy Concerns And Data Points
+2023-05-12,Apple Races Against Time: High-Stakes Launch of $3000 Mixed-Reality Headset Amid Intense Competition
+2023-05-13,"If You Bought Your Mom $100 In Apple, Microsoft And Tesla Stocks For Mother's Day Last Year, Here's How Much She'd Have Now"
+2023-05-15,"Top Wall Street Bets Mentions For Monday May 15, 2023: SPY, NVDA, TSLA, QQQ, AAPL, PACW, AMD, SOFI, FRC, META"
+2023-05-16,"Apple Consolidates As The Stock Market Readies For A Big Move In One Direction: The Bull, Bear Case"
+2023-05-17,OptionsSwing Founder's Top Stock Picks: Jason Lee Reveals Key Tech Companies To Watch In The Remote Work Era
+2023-05-18,"Apple Restricts Use Of ChatGPT, Other Outside AI Tools Over Privacy Concerns"
+2023-05-19,10 Information Technology Stocks Whale Activity In Today's Session
+2023-05-20,"Benzinga Bulls And Bears: Palantir, Icahn Enterprises, Alphabet And Why Elon Musk Will 'Focus More Of His Energy' on Tesla"
+2023-05-21,Investor Behind Top Global ETF Sees Bearish Trend In Big Tech Rally: 'Not A High Conviction'
+2023-05-22,iPhones or iFrowns? Analyst Predicts Dwindling Shipments Despite Potent iPhone ASPs
+2023-05-23,Why Are Shares Of Broadcom Up Today?
+2023-05-24,"Top Wall Street Bets Mentions For Wednesday May 24, 2023: SPY, NVDA, PLTR, QQQ, TSLA, AMD, AAPL, MVIS, SPCE, PANW"
+2023-05-25,Value Stocks Hit 15-Month Low Against Growth As AI Fuels Tech's Vengeance Over 2022's Rate-Hike-Induced Market Fall
+2023-05-26,"Did Cathie Wood's Innovation ARKK ETF Whiff On AI? How It Compares To FAANG, Nvidia In 2023"
+2023-05-27,"Nvidia Is Poised To Join The $1 Trillion Club, Thanks To The AI Revolution"
+2023-05-28,"Apple's Mixed-Reality Headset Clash With Meta To Play Out Same Way As Former's 15-Year Fight With Google's Android, Says Gurman"
+2023-05-29,A Look At Apple Stock Heading Into The Week
+2023-05-30,S&P 500 Records Gains; Market Volatility Falls
+2023-05-31,Bill Miller IV Isn't Chasing Nvidia In Its $1-Trillion Days: 2 Stock Ideas From The Money Manager
+2023-06-01,Apple Inc Says It Has 'Never Worked With Any Government To Insert A Backdoor Into Any Apple Product And Never Will'
+2023-06-02,"The Silicon Valley Wage War: Unveiling The Salaries Of Top Talent At Apple, Microsoft And Google"
+2023-06-03,Nvidia Recently Hit A $1 Trillion Market Cap. Which Stock Is Next To Join Club? Here's What Benzinga Users Said.
+2023-06-04,"Apple's Next 'Industry-Shifting Product' Arrives Monday, Says Gurman Ahead Of WWDC's Unveiling Of MR Headset: 'It's Hard To Bet Against The Company'"
+2023-06-05,"Beyond Apple's Keynote, Here's How To Yield $500 Per Month From Its Stock"
+2023-06-06,Is Apple's Vision Pro Headset Worth It? Top Tech Reviewer Gives Honest Review
+2023-06-07,A Boxed Original iPhone Or S&P 500: Which Investment Triumphed In The Long Run?
+2023-06-08,"Steve Jobs Would Have Loved 'Vision Pro,' His Biographer Says"
+2023-06-09,"Blackrock Rolls Out Climate Conscious ETF, Paralleling NYC's Smoky Skies From Canadian Fires"
+2023-06-10,"Barron's Weekend Stock Picks: Molson Coors, Tesla And Apple's Place In The AI Space"
+2023-06-11,Apple Developing Budget-Friendly Vision Pro Sibling: Gurman Weighs In On How Cupertino Can Roll Out Affordable Product
+2023-06-12,"Lionel Messi Impact: Inter Miami Dominating Social Media, Jersey Sales, Tickets And More"
+2023-06-13,Apple's Flagship Headphones Are Now $99 Off On Amazon At $450
+2023-06-14,"If You Invested $1,000 In Berkshire Hathaway When Warren Buffett Became The World's Richest Person, Here's How Much You'd Have Today"
+2023-06-15,Microsoft CEO Satya Nadella Wants 'Real Competition' With Google As Company's Stock Reaches All-Time High
+2023-06-16,10 Information Technology Stocks Whale Activity In Today's Session
+2023-06-17,"Top Apple Stories Of The Week: M2-Powered Mac Lineup Launch And Clash With Elon Musk, Jack Dorsey Take Spotlight"
+2023-06-19,"iPhone Exports From India Hit Record, Bolster Hopes Of China's Asian Rival In US Tech Supply Chain Race"
+2023-06-20,Xbox Stays Clear Of VR: Is the Market Too Small To Gamble On?
+2023-06-21,Developer Tools To Create Spatial Experiences For Apple Vision Pro Now Available
+2023-06-22,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-06-23,Bargain Alert: Grab The Apple iPad 10.2-Inch At Its Lowest-Ever Price Of $250
+2023-06-24,"Benzinga Buzz: San Diego Comic-Con In Trouble, Bud Light Is Desperate, MrBeast Hits 160M"
+2023-06-26,Downside Targets For S&P 500 Pullback As Key Market Breadth Indicators Rotate From Bullish To Bearish
+2023-06-27,"Roku Joins The Live Sports Streaming Race, Grabs Rights To This Sport"
+2023-06-28,"If You Invested $1,000 In Apple Stock When Tim Cook Became The CEO, Here's How Much You'd Have Now"
+2023-06-29,Supreme Court Ruling Casts Shadow On The Future Of College — And Corporate — Diversity
+2023-06-30,Apple Options Traders See Stock Hitting $3T Level
+2023-07-01,"Barron's Weekend Stock Picks: Eli Lilly, Activision And What's Next For Tesla"
+2023-07-03,"Best Of 4th Of July Sale: From MacBook To $99 4K TVs, Here Are The Gadget Deals"
+2023-07-04,Here's How Much Forrest Gump's Theoretical Stake In Apple Would Be Worth Today — And How Much You Could Have Made Since Movie Was Released
+2023-07-05,You Can Grab The AirPods Pro 2nd Gen With $50 Discount Ahead Of Prime Day Sale
+2023-07-06,Laser Eyes: Why Jim Cramer Says Everyone Will Have Apple Vision
+2023-07-07,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-07-08,"Benzinga Bulls And Bears: Apple, Rivian, Disney And Elon Musk Will Eat A McDonalds Happy Meal On Live TV If..."
+2023-07-09,"Apple's MR Headset Could Be A Hit Like iPhone, iPad With These 2 Two Things: Gurman"
+2023-07-10,What's Up With Apple Stock Heading Into The Week? A Technical Analysis
+2023-07-11,EXCLUSIVE: The 20 Most-Searched For Tickers On Benzinga Pro From The First Six Months Of 2023
+2023-07-12,"HBO, Netflix, Apple And Streaming Dominate Emmy Award Nominations: 'The Last of Us,' 'Succession,' 'Ted Lasso,' Michelle Obama And More"
+2023-07-13,Double Strike In Hollywood: Actors And Writers Unite In Work Stoppage
+2023-07-14,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-07-15,"Rollable iPhone Patent, Crash Detection, Amazon Prime Day Discounts And More: A Round-Up Of This Week's Apple News"
+2023-07-17,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-07-18,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-07-19,"10 Things You Can Buy With The Powerball Jackpot After Taxes: Teslas, Cryptocurrency, Stocks, Gold, Apple Stock And More"
+2023-07-20,"AI, Big Tech And Blue Chips: These 3 Charts Signal Shift In The Market"
+2023-07-21,"Dow Jones Leads Weekly Gains As Tesla, Netflix Sell-Offs Dent Nasdaq; Big Banks Show Resilience To Volatility"
+2023-07-22,"Benzinga Bulls And Bears: AMC, Apple, Philip Morris, Ford, And Elon Musk's 'Demon Mode'"
+2023-07-23,Bloomberg's Mark Gurman Said Apple Retail Stores Will Be Able To Ship Products To Customers Through EasyPay Point-Of-Sale Machines
+2023-07-24,Russia Is Seizing European Company Assets — What US Businesses Are Still At Risk?
+2023-07-25,Goldman Sachs Says Apple Is Primed For Q3 Earnings Beat Fueled By 2 Business Lines
+2023-07-26,Don't Let Your Portfolio Feel Like A Roller Coaster Ride: Use This Simple Strategy Instead
+2023-07-27,"FTC v. Amazon: All You Need To Know About The Upcoming, High-Profile Antitrust Lawsuit"
+2023-07-28,"The Dow Breaks 13-Day Winning Streak, Fed Raises Interest Rates To 2001 Levels And AI Is The Buzzword For Big Tech Earnings: The Week In The Markets"
+2023-07-29,"Benzinga Bulls And Bears: Tesla, Apple, AMC, Alibaba And Dogecoin's Global Payment Role On Musk's X Predicted"
+2023-07-30,"Apple's iPhone 15 To Have Biggest Upgrade In 3 Years, Says Gurman: Light Bezel, USB-C Port, Camera Upgrades And More"
+2023-07-31,"Apple's iPhone Share in China Shows Positive Momentum, India Emerges as Rapidly Growing Market: Analyst Says Ahead Of Q3"
+2023-08-01,"If You Bet $100 On Lionel Messi To Score In His First 2 MLS Games, Here's How Much You Made"
+2023-08-02,"Top 10 Trending Stocks On WallStreetBets As Of August 1, 2023 (Via Swaggy Stocks)"
+2023-08-03,"Apple, Amazon And 3 Stocks To Watch Heading Into Thursday"
+2023-08-04,"Amazon, Owens & Minor And 3 Stocks To Watch Heading Into Friday"
+2023-08-05,"Berkshire's Cash Hoard Swells To $147B As Warren Buffett-Led Company's Q2 Operating Earnings Rise 6.6%, Stock Bets Boost Investment Income"
+2023-08-06,"Meta's AudioCraft, Apple's Investment, Cortana's Demise And More: AI Round-Up This Week"
+2023-08-07,"Largest Ever Chinese Russian Warship Group Approached Alaska, Earnings Drop, Meme Stocks Resurgent"
+2023-08-08,AppLovin Analyst Maintains Bearish View on Stock Ahead Of Q2 Amid Concerns Over Apple's Impact
+2023-08-09,CPI Inflation Data Hits Thursday: 5 ETFs With Potential For Wild Market Moves
+2023-08-10,Elon Musk Is Getting A Charge Out Of Cheech And Chong's Hilarious Cannabis Ads On Twitter/X
+2023-08-11,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-08-12,WeWork Shares Rocket And Get The Meme-Stock Treatment: Did Streaming Networks Attacking Company Inspire A Rally Cry?
+2023-08-13,Leaked Info About Apple iPhone Hints At Surprising Changes
+2023-08-14,"Berkshire Hathaway Is Betting On US Housing Market: Buffett Bought These Stocks, Should You?"
+2023-08-15,"If You Invested $1,000 In Apple Stock When Warren Buffett Bought Shares, Here's How Much You'd Have Now"
+2023-08-16,Apple's Stock Top Legal News Today: US iPhone Settlement and UK Encryption Controversies
+2023-08-17,Apple's Strategic Dive Into Live Sports and The Buzz Around iPhone 15: Analyst Insights
+2023-08-18,"Apple's Stock Hits Oversold RSI, Traders Eye Critical Fibonacci Levels: Key Support Levels To Watch"
+2023-08-19,"If You Bet $100 On Lionel Messi To Score In His First 6 MLS Games, Here's How Much You Could Have Made"
+2023-08-20,"Apple's Week: iPhone 15 Pro's Performance Leap, iPad Discounts And New iOS 17 Feature"
+2023-08-21,Are You Ready For A Huge Selloff For The QQQ? Investors Should Be Wary Of These Clear Warning Signs!
+2023-08-22,"High Quality Bond Funds Get Bigger, Junk And Growth Fund Shrink -  ETF Winners And Losers: Mid-Cap Fund Flows"
+2023-08-23,Nvidia's Q2 'Drop The Mic' Moment Potentially Igniting A Tech Rally That Will Continue Through Rest Of Year: Analyst
+2023-08-24,Which Dividend Payer Did Hedge Funds Flock To In The Second Quarter?
+2023-08-25,Broadcom's AI Contribution Surge and iPhone 15 Launch Impact: Oppenheimer Justifies Outperform
+2023-08-26,Why Apple's Top Security Officer Must Face Consequences Over Alleged iPad-Gun Permit Deal
+2023-08-27,"Apple Plots iPad Revival With Radically Revamped Pro Version Launch In 2024, Says Gurman: Next-Gen M3 Chip, OLED Display And More"
+2023-08-28,What's Going On With Nvidia Stock Monday?
+2023-08-29,"Dan Ives Calls August Slump Half-Time Of A 'Super Bowl' Rally In Tech, Targets Nvidia, Apple"
+2023-08-30,"Trump Mug Shot Inspires Rap, Tops iTunes Chart: Hear AI Donald Put Vivek To Shame"
+2023-08-31,"If You Invested $1,000 In Bitcoin When The First Bitcoin ETF Was Filed, Here Are Your Gains Vs. Tesla, Apple"
+2023-09-01,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-09-02,"Benzinga Bulls And Bears: Apple, Tesla, Nvidia, And Dogecoin May Spike 150% Contingent On Musk's Next Move"
+2023-09-03,"Gurman Says Apple's Adoption Of USB-C In iPhone 15 Comes With Some Costs, Flags One Headache That 'Seems Unavoidable'"
+2023-09-04,Financial Times Reported Apple And Microsoft Have Argued Some Of Their Flagship Services Are Insufficiently Popular To Be Designated Gatekeepers Under New EU Legislation
+2023-09-05,"If You Invested $1,000 In Coca Cola Stock When Donald Trump Said Company Had 'Garbage' Drinks, Here's How Much You'd Have Today"
+2023-09-06,10 Information Technology Stocks Whale Activity In Today's Session
+2023-09-07,Why ASML Stock Is Falling Today
+2023-09-08,"VOO And SPY Up, IVV And VGT Down -  ETF Winners And Losers: Large-Cap Fund Flows"
+2023-09-09,"Barron's Weekend Stock Picks: Coca-Cola, Groupon And DocuSign's Dilemma"
+2023-09-10,"Cathie Wood Banking On AI For Stock Picks, Defense Department's Autonomous Units And More: Top News This Week In AI"
+2023-09-11,10 Information Technology Stocks Whale Activity In Today's Session
+2023-09-12,"Apple Has 'Flex The Muscles Moment' With iPhone 15, Expects 'Mini Supercycle' To Propel Shares Forward"
+2023-09-13,"Apple Watch Series 9 Vs. Series 8: Here's An In-Depth Comparision Of Price, Power And Performance"
+2023-09-14,"Is ARM A Buy After Record IPO? CEO Insights, Ongoing Lawsuit, And Financials"
+2023-09-15,Apple Taps Seasoned Executive To Head 'Secret' Team Developing Glucose Monitoring Device - Stocks To Watch
+2023-09-16,Why Picking An iPhone 15 Pro Max Color Was 'A Hard Decision' For Tim Cook
+2023-09-17,"iPhone 15 Launch, New Macbook Pro, New Apple Accessories: Top Stories Of The Week From The Appleverse"
+2023-09-18,Apple Offering Apple Card Users Incentive For Electric Vehicle Charging: Here Are The Details
+2023-09-19,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-09-20,"Apple's New Challenges: USB-C Adoption, Samsung Tie in Customer Satisfaction, and Honor CEO's Criticism"
+2023-09-21,'The Apple-Disney Deal That Could Actually Happen' - Insider
+2023-09-22,"Despite Speculation of Google's Shift, Analyst Sees Strong Ties and Momentum in Broadcom's Decade-Long Partnership"
+2023-09-23,Did You Know About iPhone 15's Charger's 'Handshake' Trick? Marques Brownlee Reveals Something Interesting
+2023-09-24,"Crypto Analyst Says Bitcoin 'Bottom' Not In Yet, Predicts New Six-month Lows"
+2023-09-25,Tax Cuts From The Bush And Trump Eras Have Cost The Government $10 Trillion It Now Owes
+2023-09-26,What's Going On With Apple Shares
+2023-09-27,"If You Invested $1,000 in Dogecoin On Jan. 1, 2021, Here's How Much You'd Have Now"
+2023-09-28,"Media Companies Ready To Cash In On Taylor Swift, Travis Kelce Love Story: Comcast Up First With Sunday Night Football"
+2023-09-29,"Lex Fridman Just Interviewed Mark Zuckerberg In Metaverse, And MrBeast Is Confused: 'What The Hell Did I Miss'"
+2023-09-30,Unmasking AI: Pentagon Seeks Transparency From Top LLM Companies To Confront Ethical Challenges
+2023-10-01,"New iPhones Feeling The Heat? Apple Blames Software And Apps, Assures Solutions"
+2023-10-02,Google Pixel 8 Countdown: 8 Rumors And Upgrades Expected From The Upcoming Flagship
+2023-10-03,Layoffs Are Still In The Air
+2023-10-04,Google Pixel Watch 2 Vs. Apple Watch Series 9: Battle Of The Titans — Which Smartwatch Reigns Supreme?
+2023-10-05,How Much Titanium Is Really In Apple's New iPhone 15 Pro Models?
+2023-10-06,AI Advancements in Google's Pixel 8 Is A Catalyst for Apple's iPhone Innovations: Citi
+2023-10-07,EXCLUSIVE: Understanding Real Estate For Psychedelic Treatments Boosted By Geospatial Mapping
+2023-10-08,Meta In The 'Afraid Of Apple' Stage As Tech Giants Face Off In The Mixed-reality Headset Market: Gurman
+2023-10-09,"Fund Returns: iShares Tech Plays Up, Oil Falls - Mid-Cap Winners And Losers"
+2023-10-10,"Decoding The Cannabist Company's Brand Metamorphosis From Columbia Care, Panel At Benzinga Cannabis Conference"
+2023-10-11,"Beckham Scores For Netflix, Kelce For Amazon, Messi Up Next For Apple: Sports Documentaries Hit Big For Streamers"
+2023-10-12,Iran's Involvement In Israel-Hamas Conflict Is Key For The Future Of US Inflation
+2023-10-13,FC Tactical Is EA's New Turn-Based Soccer RPG Game For 2024
+2023-10-14,Next In Line: iPhone 16 Pro's Potential Features Revealed
+2023-10-15,"Apple's Right To Repair Becomes Law, Tesla Owners Use iPhone 15 Pro Button As Car Key Substitute And Other Top Tech Stories From This Week"
+2023-10-16,"ESG-Focused Fund SUSA Continues To Grow, Topping The Chart Two Weeks In A Row, Risky Bonds Fall - ETF Winners And Losers: Mid-Cap Flows"
+2023-10-17,How To Use iPad As A Second Monitor With Mac Or Any Computer
+2023-10-18,Disney And Warner Bros' NBA Setback Vs Apple And Amazon's Courtside Victory
+2023-10-19,Proshares' Short QQQ Play Tops The List This Week - ETF Winners And Losers: Leveraged Flows
+2023-10-20,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-10-21,Is It Time to Bet on Small Caps? Analysts Share Insights On The Valuation Gap Versus Large Caps
+2023-10-22,"Apple Caught Off Guard By Industry's Sudden AI Fever As Executives Fret Over 'Pretty Big Miss,' Says Gurman — Here's Where Tech Giant Is In Its Pursuit"
+2023-10-23,"Amazon Scores With NFL, Thursday Night Football: Is A Special NBA Broadcast Next?"
+2023-10-24,'Apple To Revamp TV App In Step Toward Simplifying Video Services; Company Envisions One Place For Customers To Find Video; Dedicated Apps For Buying Movies And Shows Will Be Phased Out' - Bloomberg News
+2023-10-25,Morgan Stanley Says  'Spotify The Business' Has Joined 'Spotify The Product' In Delivering For Shareholders
+2023-10-26,'U.S. Trade Tribunal Issues Potential Apple Watch Import Ban In Masimo Patent Fight; Apple Can Appeal Federal Trade Ruling; Federal Ruling Against Apple Bans Import Of Apple Watches' - Reuters News
+2023-10-27,"Bears Roam Wall Street As Middle East Conflict, Earnings Outlook Raise Concerns Despite Strong Q3 US Economic Growth: This Week In Markets"
+2023-10-28,"Sundar Pichai-Led Google Reportedly Paid Over $26B In 2021 To Apple, Others For Maintaining Its Default Status On Browsers And Phones"
+2023-10-29,"Some Big Tech Stocks Are Still Expensive, But This Analyst Says They're Worth It. Here's Why"
+2023-10-30,"Some Chinese Abandoning Apple, Stock Buying On No Response From Iran, All Eyes On Bank Of Japan"
+2023-10-31,"Apple Unveils M3 Chips, Analysts Expect It To Propel MacBook and iMac Performance and User Transition from Intel"
+2023-11-01,"AMD, Intel And Qualcomm Provided Hope That The Chip Industry Is Returning To Health"
+2023-11-02,Apple CEO Cook Said India Retail Stores Are Doing Better Than Anticipated - Conf Call
+2023-11-03,"Rosenblatt Maintains Neutral on Apple, Lowers Price Target to $189"
+2023-11-04,Berkshire Hathaway's Operating Earnings Soar Over 40% In Q3 — Did Buffett's Empire Defy Economic Headwinds This Season?
+2023-11-05,"This Week In Apple: iPhone 16 Expectations, Wall Street's Overreaction On Q4 Guidance And More"
+2023-11-06,Foreign Equity Funds See Big Movements - ETF Winners And Losers: Mid-Cap Flows
+2023-11-07,"EXCLUSIVE: Unicoin Offers Investors Opportunities In Real Estate, Pre-IPO Companies And 'Shark Tank' Themes"
+2023-11-08,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-11-09,Justice Department Secures $25M Landmark Agreement With Apple To Resolve Employment Discrimination Allegations Based On Citizenship Status
+2023-11-10,Tech Giants Lead Market Surge As Dow Blue Chips Stall; Microsoft Hits New Highs While Bitcoin Rallies: The Week In The Markets
+2023-11-11,Are You Single? China's Singles' Day Could Propel These Major Stocks
+2023-11-12,Apple's Car Launch To AI Race And In-House Batteries: Weekend Tech Roundup
+2023-11-13,Analysts Predict New Bull Market For Tech Stocks In 2024
+2023-11-14,"Elon Musk, Satya Nadella Orbit Joe Biden's Summit With Xi Jinping As US Aims To Thaw Relations With China"
+2023-11-15,Buffett's Berkshire Trimmed Chevron Stake While Cashing Out Of GM And This COVID Stock: Here's How The Sage Of Omaha Adjusted His Portfolio In Q3
+2023-11-16,"Apple's In-House Chip Development Faces Delays, Extending Reliance On Qualcomm"
+2023-11-17,"Apple, Lions Gate Join IBM In Pushback Against Elon Musk, Twitter Over Antisemitic Content"
+2023-11-18,Elon Musk Claps Back At Advertisers For Pulling Ads Over Endorsement Of Antisemitic Post: 'Greatest Oppressors Of Free Speech'
+2023-11-20,"Black Friday Apple Deals Special: Grab The 15-inch MacBook Air With M2 Chip At Just $1,399"
+2023-11-21,"Epic Games Lawsuit With Google Reveals Spotify Pays Minimal Fees For App Store, Why It's Important In Commission Battle"
+2023-11-22,"Microsoft Surges To Record Highs, Stock Price Now At 33x Earnings: How Much Further Can It Climb?"
+2023-11-23,"Best Black Friday Streaming Deals: Max, Disney+, Paramount Premium And More"
+2023-11-24,20 Black Friday Deals: How Much Buying Power Do Shoppers Wield?
+2023-11-25,"Black Friday Sales Surge, Despite Economic Uncertainties — Here Are The Stocks That Stand To Benefit The Most"
+2023-11-27,Record Black Friday Splurge But Data From China Tempers Stock Market Bullishness
+2023-11-28,Taylor Swift's Concert Film Hits Streaming In December: Here's The Key Date And Which Platforms You Can Use
+2023-11-29,Fed's Favorite Inflation Gauge Arrives Thursday: 5 ETFs To Watch
+2023-11-30,"Beyonce's ""Renaissance Tour"" Sparks Skin-Deep Controversy, Tina Knowles Hits Back At 'Bozos' As Concert Film Debuts In AMC Theatres"
+2023-12-01,Dell Disappoints With Q3 Revenue As PC Market Slowly Gets Back To Its Feet
+2023-12-02,Mega Millionaire Kevin O'Leary Says He Spends $2 Million A Month Advertising Everywhere But X — And It's Not to 'Blackmail' Elon Musk
+2023-12-03,"Apple's Break With Goldman Sachs, iCloud Security Concerns, Vision Pro Cost Cuts And More: This Week In Appleverse"
+2023-12-04,Can Apple's iPhone 15 Spark a Tech Rally? Analyst Eyes China Growth
+2023-12-05,"Apple Stock's Surge Toward Blue-Skies Sparks Excitement for Santa Rally, Music (MUSQ) ETF Rides the Streaming Boom"
+2023-12-06,"If You Invested $1,000 In Dogecoin On Jan. 1, 2021, Here's How Much You'd Have Now"
+2023-12-07,Tesla's Dojo Shakeup! Ganesh Venkataramanan Reportedly Exits The EV Giant's Supercomputer Project On Autonomous-Driving Software
+2023-12-08,"Stock Market Inches Higher, AI Race Heats Up, Jamie Dimon Slams Bitcoin: The Week In The Markets"
+2023-12-09,Apple Pulls Plug On 'iMessage For Android' App Beeper Mini: It's Back To Green Bubbles Now For Android Users
+2023-12-11,"Apple Unveils 'Journal' App In Latest iOS Update, Revolutionizing Digital Diary Keeping"
+2023-12-12,Is Apple's Concession to Rivals In EU a Strategy in EU Tax Battle?
+2023-12-13,Apple Faces Hefty Antitrust Fine From EU Regulators Thanks To Beef With Spotify
+2023-12-14,"Will Apple Beat the Odds? Citi Says Yes, KeyBanc Raises Eyebrows"
+2023-12-15,"Chinese Ban On Apple Devices Expands, Apple Shares Fall"
+2023-12-17,"Apple's Weekend Roundup: Class Action Settlement, New Anti-Theft Feature And More"
+2023-12-18,"Amazon To The Rescue? Potential Diamond Sports Deal May Bring 30 MLB, NBA, NHL Teams To Prime Video"
+2023-12-19,Apple Music's Exclusive Holiday Deal: 3 Months Free Subscription
+2023-12-20,Apple To Hit $4 Trillion Market Cap In 2024? Why Analyst Calls Now The 'Golden Opportunity' To Own The Stock
+2023-12-21,"Serial iPhone Thief Details Operation, Describes How He Stole Hundreds Of Apple Devices"
+2023-12-22,'Apple Explores AI Deals With News Publishers; The Company Has Discussed Multiyear Deals Worth At Least $50M To Train Its Generative AI Systems On Publishers' News Articles' - NYT
+2023-12-23,"Benzinga Bulls And Bear: Apple, Tesla, Ethereum And Analyst Details Conditions For Dogecoin's 'Gorgeous Pump' This Christmas"
+2023-12-24,Apple Executives Spill The Beans: Here's Why The iPhone Maker's Chips Outshine Rivals
+2023-12-25,10 Information Technology Stocks With Whale Alerts In Today's Session
+2023-12-26,iPhone Passcode Thief Lays Out iOS Risks: Here's How Apple Is Responding
+2023-12-27,"Apple Watch Series 9, Apple Watch Ultra 2 Will Become Available For Purchase Again In US And From Apple.com Tomorrow By 12 PM PT - Bloomberg Reporter"
+2023-12-28,Congressman Buys 1 Share Of Nvidia: Smaller Size Than Pelosis But First Stock Buy In Months
+2023-12-29,"2023's Top Dogs: Nvidia, Meta Lead S&P 500 Charge In Tumultuous Year — But Which 'Magnificent Seven' Stock Will Be 2024's Runaway Winner?"
+2023-12-30,"Benzinga Bulls And Bears: Tesla, Apple, Microsoft, Plug Power And Analyst Sees Precursor To Dogecoin Rally"
+2025-10-09,10 Information Technology Stocks With Whale Alerts In Today's Session
+2025-10-10,"AMD, HOOD, IREN And More: 5 Stocks That Dominated Investor Buzz This Week"
+2025-10-11,Steve Jobs Taught Guy Kawasaki Don't Make Things 'Slightly Better' — Here Is What The Apple Co-Founder Thought About Big Changes And Big Money
+2025-10-12,"Consumer Tech News (Oct 6-10): China Hits Nvidia, Tesla Tests Cybercab, Sunak Joins Microsoft & More"
+2025-10-13,Apple's iPhone 17 Lead Times Remain High: Gene Munster Says 'Data Reinforces The Optimism'
+2025-10-14,"Taiwan Semiconductor Manufacturing Q3 Preview: With Stock Near 52-Week Highs, Here's What To Watch"
+2025-10-15,"Apple iPhone 17 Pro, Pro Max Ship Times Stay Stable Globally: Analyst"
+2025-10-16,High Stakes For VOO And SPY: The S&P 500's Lofty Valuations Put ETF Strategies To Test
+2025-10-17,10 Information Technology Stocks Whale Activity In Today's Session
+2025-10-18,Steve Wozniak's Favorite Steve Jobs Movie Was A 1999 Release That Never Made It To The Cinemas: Here's Why He Loved Watching It
+2025-10-19,"Weekend Round-Up: AI Takes Center Stage As Nvidia, Microsoft, Blackrock, Intel And Apple Make Big Moves"
+2025-10-20,Where Apple Stands With Analysts
+2025-10-21,'Apple's Fight With Epic Over Opening App Store Returns To Court' -Bloomberg
+2025-10-22,Warner Bros. Discovery Raises Streaming Prices A Month After CEO Said Plans Were 'Way Underpriced'
+2025-10-23,iPhone Air Has 'Fallen Short Of Expectations':  Apple Analyst Ming-Chi Kuo Flags Limited Market Potential
+2025-10-24,10 Information Technology Stocks Whale Activity In Today's Session
+2025-10-25,Trump's $300 Million White House Ballroom Could Soon Bear A Very Familiar Name
+2025-10-26,Apple Inc. To Boost iPad Pro Performance With Vapor Chamber Integration
+2025-10-27,'U.S. Judge Decertifies Class Action Accusing Apple Of Antitrust Violations By Monopolizing The Market For iPhone Apps' - Reuters
+2025-10-28,"'Apple Plans MacBook Air, iPad Air and iPad Mini With Overhauled Displays'- Bloomberg"
+2025-10-29,"If You Invested $100 In Apple Stock 15 Years Ago, You Would Have This Much Today"
+2025-10-30,Apple CEO Tim Cook Says 4% Revenue Dip In Greater China Was Due To Supply Constraints
+2025-10-31,"Wells Fargo Maintains Overweight on Apple, Raises Price Target to $300"
+2025-11-01,Berkshire's Big Q3 Fueled By Over 200% Underwriting Surge
+2025-11-02,Warren Buffett Opens Up About The Biggest Investing Blunders Of His Career — Here They Are
+2025-11-03,Apple Stock Is Trending Down: What's Going On?
+2025-11-04,A Closer Look at Apple's Options Market Dynamics
+2025-11-05,"MP Materials Q3 Preview: Rare Earth Stock Down 25% In One Month, Can Earnings Help Spark A Rebound?"
+2025-11-06,Gene Munster Says Apple Scored 'Deal Of The Year' With $1 Billion Google Gemini Partnership For Siri — While Still Pocketing $20 Billion From Search
+2025-11-07,Magnificent Seven Wiped Out Over $1 Trillion This Week: Is The AI Bubble Bursting?
+2025-11-08,"The Good, The Bad, And The Ugly Of The AI Capex Race"
+2025-11-09,Apple's Satellite-Powered Features for iPhones: A Journey Spanning Over A Decade
+2025-11-10,'Apple Delays Release of Next iPhone Air Amid Weak Sales' - The Information
+2025-11-11,'Apple caves to China demands to remove gay dating apps'- The Telegraph
+2025-11-12,15 Stocks To Consider Buying For The Supreme Court Ruling On Trump's Tariffs
+2025-11-13,'Apple Aims to Capitalize on Mini App Trend With New Program'- Bloomberg
+2025-11-14,"Warren Buffett Initiates Alphabet Position, Trims Apple In Q3 — Here Are Berkshire's Moves"
+2025-11-15,"Benzinga Bulls And Bears: Nvidia, CoreWeave, Oklo — And AI-Linked Stocks Keep Falling"
+2025-11-16,Apple Announces Major Changes: New iPhone Models and Altered Release Schedule
+2025-11-17,Senator Ditches Magnificent Seven Stocks Before End Of 2025: Here's What He Sold
+2025-11-18,"How To Trade SPY, Top Tech Stocks Using Technical Analysis"
+2025-11-19,"How To Trade SPY, Top Tech Stocks Using Technical Analysis"
+2025-11-20,"Nvidia Blackwell Sales Off The Chart, Walmart Earnings Powered By Value-Seeking Consumers"
+2025-11-21,Apple Breaks A Record And It Has Nothing To Do With The iPhone 17
+2025-11-22,Is The Market Now Just The Mag-7? Investors Call Tech Concentration A Major Risk
+2025-11-23,Mark Gurman Says Tim Cook Likely To Remain As Apple CEO Through At Least Mid-2026
+2025-11-24,"Traders Flood Fed Rate-Cut Bets After Dovish Talks: 'Wild Volatility,' El Erian Says"
+2025-11-25,"Marjorie Taylor Greene, Dan Ives Bet On The Same 16 Stocks – Some Might Surprise You"
+2025-11-26,Buffett's Big Bet Banks Billions: Here's How Much Berkshire Hathaway Is Up On Alphabet
+2025-11-27,Advocacy Group Claims Conflict Metals Still Flow Into Apple Products
+2025-11-28,Intel Stock Soars 7% On Report It Could Soon Build Chips For Apple's Macs
+2025-11-29,Steve Jobs Once Explained How He Invests Employees Into The Company And Gives Them A Sense Of Ownership: Finance Doesn't 'Drive' People At Apple
+2025-11-30,"Consumer Tech News (Nov 24-28): Lawmakers Target Meta Over Alleged Fraudulent Ads, U.S. Pushes Taiwan To Boost Chipmaking Investment In America & More"
+2025-12-01,Apple AI Chief John Giannandrea To Step Down; Amar Subramanya Named VP Of AI
+2025-12-02,Intel Stock Just Hit A 52-Week High On Apple Buzz: What's Going On?
+2025-12-03,'Apple Design Executive Alan Dye Poached by Meta in Major Coup' - Bloomberg
+2025-12-04,Why Netflix And Apple Dominated Google's Top Entertainment Searches In 2025
+2025-12-05,"Apple Names Jennifer Newstead As Next General Counsel On March 1, 2026, Transitioning From Kate Adams"
+2025-12-06,"META, NFLX, CRM, And More: 5 Stocks That Dominated Investor Buzz This Week"
+2025-12-07,Executive Exodus Hits Apple As Fears Grow Over Possible Chip Chief Departure
+2025-12-08,Gene Munster Backs Apple As Top Magnificent 7 Stock For Next Six Months: Here's 2 Reasons Why
+2025-12-09,"Citigroup Maintains Buy on Apple, Raises Price Target to $330"
+2025-12-10,Oracle Earnings Will Be A Tell On Debt-Fueled AI Trade; Global Yields At 16-Year High Ahead Of Fed Cut
+2025-12-11,Here's How Much You Would Have Made Owning Apple Stock In The Last 15 Years
+2025-12-12,3 Stocks Looking to Pay You in 2026
+2025-12-14,Here's Why 20 States Are Taking Donald Trump To Court Over A Little-Noticed H-1B Visa Fee Change
+2025-12-15,"Gene Munster's 11 Predictions For 2026: AI Trade Continues, Small‑Cap Tech Outperforms, This Magnificent Seven Stock Leads"
+2025-12-16,"Apple Faces 2026 iPhone Sales Slump, But Still Best Positioned Vs. Peers, Counterpoint Research Says"
+2025-12-17,Here's How Much You Would Have Made Owning Apple Stock In The Last 10 Years
+2025-12-18,"Inflation Cools, Micron Shines: Tech ETFs Catch Tailwind"
+2025-12-19,Bank of Japan Raises Interest Rate To Highest Since 1995; Flawed Inflation Data; Oracle-TikTok Deal
+2025-12-21,"Consumer Tech News (Dec 15-19): Meta Accelerates AI Wearables Push, Trump Unveils U.S. Air Taxi Strategy, US Halts Technology Agreement With UK & More"
+2025-12-22,8 Lessons For Investors From 2025
+2025-12-23,A Selective Santa Rally? ETFs May Reveal Where Conviction Still Exists in 2025
+2025-12-24,"Apple's $200 'iPhone Sock' Feels Pricey For A Christmas Gift, But The Tech Giant Has Made Some Even Stranger Stocking Stuffers Throughout The Years"
+2025-12-25,10 Information Technology Stocks With Whale Alerts In Today's Session
+2025-12-26,"Nike An Attractive Buy? Value Percentile Rises As Tim Cook Buys 50,000 Shares"
+2025-12-27,"AST SpaceMobile, Nike, Nvidia And More: 5 Stocks Investors Couldn't Stop Buzzing About This Week"
+2025-12-28,EXCLUSIVE: Warren Buffett Is 'The Ultimate Investor' – Market Expert Jay Woods Says Berkshire CEO 'The Stuff Of Legends'
+2025-12-29,Why Investors Need To Pay Attention To Silver Price Action
+2025-12-30,EXCLUSIVE: Benzinga Readers Picked This Magnificent 7 Stock To Be 2025's Winner — Were They Right?
+2025-12-31,"Winners, Losers, Wild Opinions: Benzinga Chat, Show Co-Host Look At 2025, 2026"
+2026-01-01,Here's How Much You Would Have Made Owning Apple Stock In The Last 5 Years
+2026-01-02,"Apple, Taiwan Semiconductor Manufacturing And 3 Stocks To Watch Heading Into Friday (CORRECTED)"
+2026-01-03,"Benzinga Bulls And Bears: Nike, SpaceX, Ultragenyx — And Chinese Tech Stocks Slide"
+2026-01-04,"Consumer Tech News (Dec 31-Jan 2): Wall Street Braces for Sluggish 2026 Start, AI Spending, and Chip Wars Define Market Pulse & More"
+2026-01-05,Why Are Apple Shares Trending Monday?
+2026-01-06,'Apple Designer Behind iPhone Air Is Joining the AI Startup Hark' - Bloomberg
+2026-01-07,'JPMorgan Chase Reaches a Deal to Take Over the Apple Credit Card' - WSJ Exclusive
+2026-01-08,"'The Man Who Could Be Apple's Next C.E.O.; John Ternus, A Low-profile But Influential Executive At Apple, Could Be Next In Line To Replace The Company's Longtime Chief Executive, Tim Cook, If He Steps Aside'- New York Times"
+2026-01-09,JPMorgan Gears Up For Q4 Print; Here Are The Recent Forecast Changes From Wall Street's Most Accurate Analysts
+2026-01-10,"GME, NVDA, MSTR And More: 5 Stocks Investors Couldn't Stop Buzzing About This Week"
+2026-01-11,Steve Jobs Once Revealed His 'Biggest Weakness' And Described It As A Trait That 'Knocks At The Door' Only When You're Successful
+2026-01-12,"Elon Musk Slams Google, Apple Deal: 'Unreasonable Concentration Of Power'"
+2026-01-13,"Taiwan Semiconductor Manufacturing Q4 Preview: Trump Tariff Plan, Factory Expansion Could Overshadow Earnings"
+2026-01-14,Why Are Magnificent 7 Losing Their Grip On The Market In Early 2026?
+2026-01-15,JPMorgan Forms New Quant Unit As Electronic Trading Rivalry Intensifies
+2026-01-16,Senator Ditches Magnificent 7 Stocks For Sector ETFs: Here's What He Bought
+2026-01-17,Steve Jobs' 1976 Paper Trail: Guess How Much the First-Ever Apple Check and His Boyhood Desk Are Fetching at 50 Years
+2026-01-18,"Consumer Tech News (Jan 12-16): Trump Imposes 25% Tariff on Nvidia, Eyes Starlink, Pushes $1.5T Military Budget & More"
+2026-01-20,"Magnificent 7 Stocks Suffer $700 Billion Value Wipeout On Trump's Greenland Tariff Threat, Gold Hits Fresh Records"
+2026-01-21,Markets Rally As Trump Drops Greenland's Tariff Threat: These 10 Stocks Are Soaring
+2026-01-22,Senator Makes Big Bet On Magnificent 7 Stocks: Here's The Company He Ignored And His Top Pick
+2026-01-23,"When Silver Hits $100 And Gold Nears $5,000, Something Bigger Is Happening — This Week On Wall Street"
+2026-01-25,"Consumer Tech News (Jan 19-23): Netflix & Warner Bros. Deal Sparks Trump Investment Criticism, OpenAI Revenue Surges Past $20B & More"
+2026-01-26,Trump Makes Rare Post On X To Promote Wife's Amazon Documentary: President May Not Like Box Office Results
+2026-01-27,"SPY At Record Highs: Still A Core Holding, Or A Crowded Trade?"
+2026-01-28,"Apple Q1 Preview: Company Goes For 12th Straight Double Beat, Analyst Calls 2026 'Pivotal Year'"
+2026-01-29,Apple Sees Revenue for Q2 is expected to grow by 13% to 16% YOY
+2026-01-30,"Jefferies Maintains Hold on Apple, Raises Price Target to $286.54"
+2026-01-31,"SanDisk, UnitedHealth, Meta Platforms And More: 5 Stocks Investors Couldn't Stop Buzzing About This Week"
+2026-02-01,"Consumer Tech News (Jan 26-30): Meta Faces Lawsuits Over Youth Addiction Claims, IMF Warns AI Could Eliminate Millions Of Jobs & More"
+2026-02-02,Senator Donates Profits From Late Stock Filing To Charity After Public Attention: 'No Longer Owns That Stock'
+2026-02-03,"EXCLUSIVE | Top 12 Most-Searched Tickers On Benzinga Pro In January: Where Do Tesla, Nvidia, Apple Stocks Rank?"
+2026-02-04,What's Happening With The Jump In Apple Stock?
+2026-02-05,15 Physical AI Stocks To Watch In 2026 As Robots And Autonomy Scale Globally
+2026-02-06,"Amazon Beats Google's Capex; Negative Sentiment Is Good; Tradable Low Points For Stocks, Gold, Silver, And Bitcoin"
+2026-02-07,"Musk Says Apple Once 'Carpet Bombed' Tesla Engineers With Recruiting Calls, Offering Double Pay During Now-Scrapped EV Program"
+2026-02-08,Steve Jobs Once Cold Called HP CEO Bill Hewlett For Spare Parts Only To Land A Job Months Later
+2026-02-09,China Warning Hampers Budding Stock Market Rally But Helps Gold; Pay Attention To Historic Takaichi Win
+2026-02-10,"FOBO (Not FOMO) Hits Tech Heavy Portfolios Hard; Tech Stocks Adobe, Salesforce Beaten By Walmart, Hershey"
+2026-02-11,"Vatican Bank Is Picking Stocks — And It Likes Meta, Amazon The Most"
+2026-02-12,Apple Goes Full Netflix: The 'Severance' Deal Reveals Its Next Big Bet
+2026-02-13,Tame CPI Brings Buyers After Margin Shakeout; Bitcoin-To-Zero Chorus Grows Louder
+2026-02-15,"Consumer Tech News (Feb 9-13): AI Energy Push, And Mixed Tech Earnings Dominate Headlines & More"
+2026-02-16,10 Information Technology Stocks With Whale Alerts In Today's Session
+2026-02-17,"Buffett's Final Filing: Berkshire Initiates New York Times Stake, Slashes Amazon Position Before CEO Transition"
+2026-02-18,10 Information Technology Stocks With Whale Alerts In Today's Session
+2026-02-19,How Smart Money Is Positioning To Win In 2026
+2026-02-20,Here's How Much You Would Have Made Owning Apple Stock In The Last 5 Years
+2026-02-21,Steve Jobs Was Notoriously Demanding But Pixar's Ed Catmull Never Had A Loud Disagreement With The Apple Co-Founder: This Is His Secret
+2026-02-22,"Consumer Tech News (Feb 16-20): Big Techs To Boost AI in India, EV Policy Shifts & More"
+2026-02-23,"Apple Navigated Around Tariffs, Now It Faces 'Confusion Zone' From Supreme Court Ruling"
+2026-02-24,"Tim Cook 'Sleeps With One Eye Open' After CIA Taiwan Warning, But Do Prediction Markets Agree He Should Be Worried?"
+2026-02-25,Nvidia Trigger Ahead For Coiled-Spring Market; Workday CEO Defiant On AI And Investors Punish The Message
+2026-02-26,The Apple Catalyst Investors Could Be Missing And Why It Might Mean More iPhones Sold
+2026-02-27,Why Nvidia's Record Profits Weren't Enough: Chip Stocks Tumble As AI Hype Hits A Wall
+2026-02-28,Greg Abel as Berkshire Earnings Fall: 'Warren Is Obviously a Very Hard Act To Follow'
+2026-03-01,"Consumer Tech News (Feb 23-27): US–Taiwan Trade Tensions Escalates, Amazon Invests $12B In US & More"
+2026-03-02,The Market's Iran Blind Spot And Positioning Risk
+2026-03-03,"Nvidia Has 'Never Been So Cheap,' Bernstein Analyst Says"
+2026-03-04,"Dan Crenshaw Loses House Seat, But His Stock Picks Keep Winning"
+2026-03-05,Warren Buffett's Final Top 10 Stock Holdings: Which Ones Will Greg Abel Likely Sell?
+2026-03-06,Tech Sell-Off Intensifies: Drone Strikes Hit Amazon Data Centers And New Export Bans Threaten The Global AI Boom
+2026-03-08,"Consumer Tech News (March 2-6): Major Chip Earnings, Trump Refuted Negotiations With Anthropic AI & More"
+2026-03-09,Apple Postpones Smart Home Display Launch As It Awaits New AI
+2026-03-10,"Nvidia, Apple 'Too Big, Too Soon'? Relax — This Same Thing Happened In The 1930s"
+2026-03-11,"BYD Wants To Own A Formula 1 Team: Is EV Giant Eyeing Team That Counts Patrick Mahomes, Travis Kelce, Ryan Reynolds As Investors"
+2026-03-12,"Apple Neo Gets A+ Rating For Students, A For Grandma: MKBHD Says 'Most Disruptive Product' From Company In 10+ Years"
+2026-03-13,Tim Cook Quit A Safe IBM Job For A Struggling Apple After Asking Himself One Question— 'I Was Warned...'
+2026-03-15,"Consumer Tech News (Mar 9-13): Trump Administration Sues California Over Emissions Targets, Nvidia Announces $26B AI Investment & More"
+2026-03-16,"Wall Street Positioned Positively – Nvidia GTC, FOMC, And Opex Add Crosscurrents"
+2026-03-17,Elon Musk Has One Word for This Apple Problem: 'Ridiculous'
+2026-03-18,Memory Supercycle Propels Micron And Market; Hot PPI And Attack On South Pars Dampen Positive Sentiment
+2026-03-19,'Google Begins Testing Gemini Mac App to Match ChatGPT and Claude' - Bloomberg
+2026-03-20,SEC Greenlights Nasdaq's Tokenized Settlement Pilot: What It Means For Investors
+2026-03-22,Steve Jobs Once Brushed Away The Where Do You See Yourself In 10-Years Question: 'My Headlights Are Not That Good'
+2026-03-23,"If You Invested $1000 In Apple Stock 10 Years Ago, You Would Have This Much Today"
+2026-03-24,"'Apple Plans AI Reboot With Siri App, New Look and 'Ask Siri' Button in iOS 27' - Bloomberg"
+2026-03-25,"Apple's Communications Andy Stone Posts On X ""Meta statement on LA verdict: ""We respectfully disagree with the verdict and will appeal. Teen mental health is profoundly complex and cannot be linked to a single app. We will continue to defend ourselves vigorously as every case is different, and we remain confident in our record of protecting teens online."""""
+2026-03-26,"Bloomberg News Reporter Mark Gurman Posts On X ""NEW: Apple has discontinued the Mac Pro and has removed it from its website. They had been planning to do so for a while now."""
+2026-03-27,Is Trump's Deadline Extension A Red Flag? China Strikes At A Preoccupied US; Turkey Sells Gold
+2026-03-29,"Consumer Tech News (March 23-27): Netflix & Sony Hikes Prices, OpenAI Flags Microsoft Dependency Risk & More"
+2026-03-30,Apple Celebrates 50 Years: iPhone Could Be Around For 50 More – 'Not Going Anywhere'
+2026-03-31,"Palantir, Tesla, Apple Top Iran Retaliation List: 'A US Company Will Be Destroyed'"
+2026-04-01,"Warren Buffett, Dan Ives Bet On The Same 3 Stocks — Some Might Surprise You"
+2026-04-02,"Nvidia, Apple Are Outgunning Defense Stocks During A War — That's Weird"
+2026-04-04,"Consumer Tech News (Mar 30-Apr 2): Tesla, Nio, XPeng Drive EV Growth, Apple iPhone 17, Meta Ray-Ban Launches & More"
+2026-04-05,"Apple's Unusual Market Dominance, Iran Retaliation List And More: This Week In Appleverse"
+2026-04-06,From $10K To $20K: Nvidia-Fueled Tech ETFs That Crushed The Market Over The Decade
+2026-04-07,"Anthropic Teams With Apple, Microsoft And Nvidia To Test Latest Cybersecurity Tech"
+2026-04-08,Deploy Cash And Reduce Hedges; Spectacular Rally Leads Market To Resistance Zone; Inflation Data Ahead
+2026-04-09,$100 Invested In Apple 20 Years Ago Would Be Worth This Much Today
+2026-04-10,Microsoft's Copilot 'Feels Like Teams:' Why This Fund Manager Is Swapping It For Claude
+2026-04-11,"Anthropic, OpenAI And Big Tech's 'Number One Goal' Is To Kill OpenClaw, Says Venture Capitalist Jason Calacanis"
+2026-04-12,"Consumer Tech News (April 6-April 10): Tesla China Sales Drop, CoreWeave Grabs AI Deal With Meta and Anthropic & More"
+2026-04-13,'Boy Who Cried Wolf': David Sacks Questions Whether Anthropic's Mythos Scare Is Just A Sales Pitch
+2026-04-14,"Nike Shares Move Higher As Tim Cook, Elliott Hill Buy More Stock"
+2026-04-15,'Apple Sends Siri Staffers to Coding 'Bootcamp' in Latest Shakeup For Organization' - The Information

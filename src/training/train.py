@@ -23,12 +23,10 @@ def train_model(model, train_loader, val_loader, epochs=10, lr=1e-3, device='cud
     class_counts = np.bincount(all_labels)
     total_samples = sum(class_counts)
     
-    # Calculate weights: total / count
-    weights = [total_samples / c if c > 0 else 1.0 for c in class_counts]
-    weights_tensor = torch.tensor(weights, dtype=torch.float32).to(device)
+    print(f"Original class counts: {class_counts}. Skipping manual class weights to let features learn organically.")
 
-    # Loss functions
-    criterion_price  = nn.CrossEntropyLoss(weight=weights_tensor)   
+    # Loss functions (Standard CE, no manual trickery)
+    criterion_price  = nn.CrossEntropyLoss()   
     criterion_regime = nn.CrossEntropyLoss()                        
 
     optimizer = optim.Adam(model.parameters(), lr=lr)

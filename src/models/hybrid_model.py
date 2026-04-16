@@ -25,6 +25,11 @@ class RegimeAwareHybridModel(nn.Module):
                             output_size=tcn_output_size, kernel_size=tcn_kernel_size, dropout=dropout)
                             
         self.sentiment_encoder = SentimentEncoder(freeze_bert=freeze_bert)
+        self.sentiment_bottleneck = nn.Sequential(
+            nn.Linear(sentiment_output_size, 32),
+            nn.ReLU(),
+            nn.Dropout(dropout)
+        )
         
         self.fundamentals_encoder = FundamentalsMLP(num_numerical_features=num_num_feats,
                                                     categorical_embedding_dims=cat_dims,
@@ -39,7 +44,7 @@ class RegimeAwareHybridModel(nn.Module):
                                                    
         # 3. Dynamic Fusion
         self.fusion_layer = DynamicAttentionFusion(tcn_dim=tcn_output_size,
-                                                   sentiment_dim=sentiment_output_size,
+                                                   sentiment_dim=32, # Crushed from 768 to 32
                                                    fundamentals_dim=fund_output_dim,
                                                    regime_dim=num_regimes,
                                                    hidden_dim=fusion_hidden_dim)
@@ -68,7 +73,8 @@ class RegimeAwareHybridModel(nn.Module):
         """
         # Encode modalities
         tcn_embed = self.tcn(price_seq)
-        sent_embed = self.sentiment_encoder(sentiment_texts)
+        sent_embed_raw = self.sentiment_encoder(sentiment_texts)
+        sent_embed = self.sentiment_bottleneck(sent_embed_raw)
         fund_embed = self.fundamentals_encoder(fund_num, fund_cat)
         
         # Detect Regime

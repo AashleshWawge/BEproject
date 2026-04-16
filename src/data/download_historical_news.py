@@ -1,56 +1,96 @@
-"""
-A+ Enhancement: Historical News Downloader (Placeholder)
-
-Currently, the `download_real_data.py` script uses Yahoo Finance `ticker.news` 
-which only provides the latest ~50 headlines. This means FinBERT sits idle 
-for 95% of the 10-year dataset!
-
-To properly utilize FinBERT over 10 years, you need to download a bulk dataset 
-of historical financial news.
-
-Option 1: Alpaca News API (Free Tier exists)
-Option 2: MarketAux or EODHD APIs
-Option 3: Kaggle "Financial News Dataset" (Download CSV directly)
-
-How to use this script (if using an API like Alpaca):
-1. Sign up for a free API key at alpaca.markets
-2. pip install alpaca-trade-api
-3. Uncomment and modify the code below.
-"""
-
 import pandas as pd
+import requests
 import os
-import datetime
+import time
 
-# --- ALPACA EXAMPLE CODE ---
-# from alpaca_trade_api.rest import REST, TimeFrame
-# 
-# API_KEY = "YOUR_API_KEY"
-# SECRET_KEY = "YOUR_SECRET_KEY"
-# 
-# api = REST(API_KEY, SECRET_KEY, base_url="https://paper-api.alpaca.markets")
-# 
-# def fetch_historical_news(ticker="AAPL", start_date="2014-01-01", end_date="2024-01-01"):
-#     print(f"Fetching historical news for {ticker}...")
-#     news = api.get_news(symbol=ticker, start=start_date, end=end_date, limit=10000)
-#     
-#     headlines = []
-#     dates = []
-#     
-#     for n in news:
-#         headlines.append(n.headline)
-#         dates.append(n.created_at.date())
-#         
-#     df = pd.DataFrame({'date': dates, 'headline': headlines})
-#     
-#     # Keep only the first headline per day to avoid overloading FinBERT
-#     df = df.drop_duplicates(subset=['date'], keep='first')
-#     
-#     # Save to CSV
-#     os.makedirs('data/raw', exist_ok=True)
-#     df.to_csv(f'data/raw/{ticker}_sentiment.csv', index=False)
-#     print(f"Saved {len(df)} historical headlines to CSV.")
+API_KEY = "PKVLGQLC6XJ5HNOKIZQDMFZTD3"
+SECRET_KEY = "A17fryeJxcgg6krrxEd6mD2rH4qPnyiwNSHkPeQ6szjM"
+
+def fetch_historical_news(ticker="AAPL", start_date="2015-01-01", end_date="2024-01-01"):
+    print(f"Fetching historical news for {ticker} from Alpaca API...")
+    url = "https://data.alpaca.markets/v1beta1/news"
+    
+    headers = {
+        "accept": "application/json",
+        "APCA-API-KEY-ID": API_KEY,
+        "APCA-API-SECRET-KEY": SECRET_KEY
+    }
+    
+    articles = []
+    page_token = None
+    
+    while True:
+        params = {
+            "start": f"{start_date}T00:00:00Z",
+            "end": f"{end_date}T00:00:00Z",
+            "symbols": ticker,
+            "limit": 50,
+            "sort": "DESC"
+        }
+        if page_token:
+            params["page_token"] = page_token
+            
+        try:
+            response = requests.get(url, headers=headers, params=params)
+            response.raise_for_status()
+            data = response.json()
+        except requests.exceptions.HTTPError as err:
+            print(f"\nHTTP error: {err}")
+            print(f"Response: {response.text}")
+            break
+        except Exception as e:
+            print(f"\nError fetching data: {e}")
+            break
+            
+        news_items = data.get("news", [])
+        if not news_items:
+            break
+            
+        for item in news_items:
+            # Extract only the YYYY-MM-DD part from '2024-01-03T12:00:00Z'
+            date_str = item.get("created_at", "").split("T")[0]
+            headline = item.get("headline", "")
+            if date_str and headline:
+                articles.append({"date": date_str, "headline": headline})
+                
+        page_token = data.get("next_page_token")
+        print(f"Fetched {len(articles)} articles so far...", end="\r")
+        
+        if len(articles) >= 10000:
+            print("\nReached 10000 articles. Stopping early as requested.")
+            break
+            
+        if not page_token:
+            break
+            
+        # Adding a small delay to comply with Alpaca free tier rate limits
+        time.sleep(0.2)
+        
+    print(f"\nFinished fetching. Total articles: {len(articles)}")
+    
+    if articles:
+        df = pd.DataFrame(articles)
+        # Drop duplicates for the same day (keep the latest since we sorted by DESC)
+        df = df.drop_duplicates(subset=["date"], keep="first")
+        
+        os.makedirs("data/raw", exist_ok=True)
+        out_path = f"data/raw/{ticker}_sentiment.csv"
+        
+        # If we already have older data, append it and sort
+        if os.path.exists(out_path):
+            print("Found existing sentiment dataset. Appending new data...")
+            old_df = pd.read_csv(out_path)
+            df = pd.concat([old_df, df])
+            
+        # Sort chronologically and drop overall duplicates
+        df = df.drop_duplicates(subset=["date"], keep="last")
+        df = df.sort_values("date").reset_index(drop=True)
+        
+        df.to_csv(out_path, index=False)
+        print(f"Dataset now contains {len(df)} contiguous daily headlines in {out_path}")
+    else:
+        print("No articles found.")
 
 if __name__ == "__main__":
-    print("This is a placeholder script. Please see the comments inside to set up historical news downloading!")
-    print("Once you download a massive news dataset and save it to data/raw/AAPL_sentiment.csv, FinBERT will awaken!")
+    # Fetching the newer temporal block for 2024-2026 predictions
+    fetch_historical_news("AAPL", "2024-01-01", "2026-04-16")

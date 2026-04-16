@@ -42,7 +42,7 @@ def calculate_technical_indicators(df):
     
     return df
 
-def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date="2024-01-01"):
+def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date="2026-04-16"):
     print(f"Fetching data for {ticker_symbol} from {start_date} to {end_date}...")
     
     # 1. Fetch OHLCV Data
@@ -101,4 +101,5 @@ def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date=
     return df
 
 if __name__ == "__main__":
-    fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date="2024-01-01")
+    # Fetching up to current day so inference matches the latest news dataset
+    fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date="2026-04-16")

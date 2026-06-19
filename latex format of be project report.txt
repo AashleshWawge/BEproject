@@ -1,0 +1,1331 @@
+\documentclass[12pt,a4paper]{report}
+
+%========================= PACKAGES =========================
+\usepackage{graphics}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancybox}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage{rotating}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[left=1in,right=1in,top=1in,bottom=0.8in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.misc}
+
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{5\p@}%
+  {\parindent \z@ \raggedright \normalfont
+   \ifnum \c@secnumdepth >\m@ne
+       \LARGE\bfseries \space \thechapter. \space
+   \interlinepenalty\@M
+   \LARGE \bfseries #1\par\nobreak
+   \vskip 10\p@
+  }}
+\makeatother
+
+%========================= DOCUMENT START =========================
+\begin{document}
+
+%========================= COVER PAGE =========================
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\Large \textbf{A}\\[0.4cm]
+PRELIMINARY PROJECT REPORT\\[0.4cm]
+ON}\\[0.5cm]
+{\Large \textbf{Regime-Aware Hybrid Framework for Stock Movement Prediction}}\\[0.8cm]
+\textbf{SUBMITTED TO}\\
+\textbf{SAVITRIBAI PHULE PUNE UNIVERSITY, PUNE}\\[0.4cm]
+IN PARTIAL FULFILLMENT OF THE REQUIREMENTS\\
+FOR THE AWARD OF THE DEGREE OF\\[0.4cm]
+\textbf{BACHELOR OF ENGINEERING}\\
+\textbf{IN INFORMATION TECHNOLOGY}\\[1cm]
+
+\textbf{BY}\\[0.4cm]
+\begin{tabular}{ l c }
+Monika Kamble & 43236 \\
+Aditi Sakhalkar & 43368 \\
+Aashlesh Wawge &  43279 \\
+Shravani Nomulwar & 43351 \\
+\end{tabular}\\[0.8cm]
+
+\textbf{Under the Guidance of}\\
+\textbf{Dr. Emmanuel Mark}\\[0.8cm]
+
+\includegraphics[scale=1.2]{pict_logo.png}\\[0.4cm]
+\textsc{Department of Information Technology}\\
+\textsc{Pune Institute of Computer Technology}\\
+\textsc{Pune - 411043}\\
+\textbf{2025–2026}
+\end{titlepage}
+
+%========================= CERTIFICATE =========================
+\newpage
+\begin{center}
+{\Large \textbf{CERTIFICATE}}\\[0.6cm]
+\includegraphics[scale=1.2]{pict_logo.png}\\[0.4cm]
+\textsc{Department of Information Technology, PICT, Pune}\\[0.5cm]
+\end{center}
+
+\noindent
+This is to certify that the preliminary project report entitled \\
+\textbf{“Regime-Aware Hybrid Framework for Stock Movement Prediction”}\\
+has been successfully completed by
+
+\begin{center}
+\begin{tabular}{ l c }
+Monika Kamble & 43236 \\
+Aditi Sakhalkar & 43368 \\
+Aashlesh Wawge & 43279 \\
+Shravani Nomulwar & 43351 \\
+\end{tabular}
+\end{center}
+
+under the supervision of \textbf{Dr. Emmanuel Mark}. It is approved for the partial fulfillment of the requirements of Savitribai Phule Pune University for the award of the degree of \textbf{Bachelor of Engineering (Information Technology)}.\\[1cm]
+
+\noindent
+\textbf{Dr. Emmanuel Mark} \hfill \textbf{Dr. Emmanuel Mark}\\
+Project Guide \hfill HOD, IT Department\\[0.6cm]
+\textbf{Dr. S. T. Gandhe} \hfill \textbf{Principal}\\[0.2cm]
+\noindent
+Date: \hspace{2cm} Place: Pune
+
+%========================= ACKNOWLEDGEMENT =========================
+\newpage
+\section*{Acknowledgement}
+\addcontentsline{toc}{section}{Acknowledgement}
+We would like to express our heartfelt gratitude to our guide, \textbf{Dr. Emmanuel Mark}, for his invaluable support and constant encouragement throughout this project. We also thank \textbf{Dr. Emmanuel Mark}, Head of the Department, and all faculty members for their valuable guidance.
+
+We are grateful to \textbf{Pune Institute of Computer Technology (PICT)} for providing us with the resources and technical environment to conduct this research.
+
+\vspace{1.2cm}
+\begin{flushright}
+\begin{tabular}{l l}
+Monika Kamble & 43236 \\
+Aditi Sakhalkar & 43368 \\
+Aashlesh Wawge & 43279 \\
+Shravani Nomulwar & 43351 \\
+\end{tabular}
+\end{flushright}
+
+%========================= ABSTRACT =========================
+\newpage
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+\setstretch{1.1}
+Stock market prediction remains a challenging problem due to dynamic market regimes and the interaction of multiple factors such as price, sentiment, and fundamentals. This research proposes a \textbf{Regime-Aware Hybrid Framework} that integrates Temporal Convolutional Networks (TCN) with attention, FundamentalsMLP with categorical embeddings, and FinBERT sentiment analysis to improve predictive performance and interpretability.
+
+The framework dynamically adapts to bull, bear, and sideways markets, leveraging multimodal feature fusion through attention. Comparative experiments demonstrate superior accuracy and robustness over conventional deep learning models.
+
+\textbf{Keywords:} Stock Market Prediction, Temporal Convolutional Network, FinBERT, Regime Detection, Hybrid Deep Learning.
+
+%========================= TOC, LOF, LOT =========================
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+
+%========================= ABBREVIATIONS =========================
+\newpage
+\section*{\centering{Abbreviations}}
+\addcontentsline{toc}{section}{Abbreviations}
+\begin{tabular}{lll}
+TCN & : & Temporal Convolutional Network \\
+LSTM & : & Long Short-Term Memory \\
+RSI & : & Relative Strength Index \\
+MACD & : & Moving Average Convergence Divergence \\
+OHLCV & : & Open, High, Low, Close, Volume \\
+AI & : & Artificial Intelligence \\
+DL & : & Deep Learning \\
+MLP & : & Multi-Layer Perceptron \\
+BERT & : & Bidirectional Encoder Representations from Transformers \\
+FinBERT & : & Financial BERT \\
+NLP & : & Natural Language Processing \\
+SMA & : & Simple Moving Average \\
+EMA & : & Exponential Moving Average \\
+API & : & Application Programming Interface \\
+GPU & : & Graphics Processing Unit \\
+MSE & : & Mean Squared Error \\
+MAE & : & Mean Absolute Error \\
+RMSE & : & Root Mean Squared Error \\
+EPS & : & Earnings Per Share \\
+P/E & : & Price-to-Earnings Ratio \\
+ROE & : & Return on Equity \\
+UML & : & Unified Modeling Language \\
+DFD & : & Data Flow Diagram \\
+XAI & : & Explainable Artificial Intelligence \\
+SHAP & : & SHapley Additive exPlanations \\
+\end{tabular}
+
+
+
+%---------------------- CHAPTER 1: INTRODUCTION -----------------------
+\chapter{\centering{Introduction}}
+\begin{normalsize}
+\noindent
+
+\section{Introduction}     
+{\setlength{\baselineskip}{1.1\baselineskip}
+Stock market prediction is one of the most complex and dynamic problems in financial analytics. The stock market is influenced by numerous interdependent factors such as price trends, company fundamentals, global news, investor sentiment, and changing market regimes (bullish, bearish, or sideways). Traditional statistical and basic machine learning models often fail to adapt to such non-stationary market conditions.
+To address these challenges, this seminar focuses on a regime-aware hybrid framework that integrates multiple advanced deep learning components—such as a FundamentalsMLP with categorical embeddings, FinBERT, and Temporal Convolutional Networks (TCN) with attention—to enhance prediction accuracy and interpretability across different market phases. 
+\par}
+
+\section{Motivation}
+{\setlength{\baselineskip}{1.1\baselineskip}
+The motivation for selecting this topic stems from the increasing need for accurate and explainable stock market forecasting models. The stock market is a crucial driver of the global economy, and investors rely on predictive analytics to make informed decisions. However, conventional models often fail to capture the dynamic nature of market regimes and sentiment-driven fluctuations.
+The development of deep learning architectures like Transformers and FinBERT has opened new opportunities for context-aware and sentiment-sensitive forecasting. The idea of creating a regime-adaptive hybrid model inspired us to explore this research area to bridge the gap between machine intelligence and real-world financial decision-making.
+\par}
+
+\section{Objectives}
+{\setlength{\baselineskip}{1.1\baselineskip}
+The main objectives of this seminar are as follows:
+\begin{itemize}
+    \item To design and study a \textbf{hybrid deep learning framework} that integrates multiple data modalities such as technical indicators, company fundamentals, and financial sentiment for stock market prediction.
+    \item To incorporate \textbf{market regime detection} (bull, bear, or sideways) to enable adaptive and phase-aware forecasting.
+    \item To enhance \textbf{prediction accuracy and interpretability} through attention-based dynamic fusion mechanisms.
+    \item To identify and analyze \textbf{existing research gaps} in multimodal and regime-aware financial modeling.
+    \item To propose an \textbf{explainable and robust architecture} capable of improving decision-making in real-world trading environments.
+\end{itemize}
+}
+
+\section{Scope}
+{\setlength{\baselineskip}{1.1\baselineskip}
+The scope of this seminar includes the analysis, design, and evaluation of machine learning and deep learning models for stock market prediction. It focuses on multimodal data fusion (price data, text sentiment, and fundamentals) and regime-aware modeling.
+While the project primarily deals with equity markets, the proposed framework can be extended to commodities, cryptocurrencies, or other financial assets. The seminar also highlights future directions, such as real-time deployment, online learning, and enhanced explainability for financial analysts and traders.
+\par}
+\end{normalsize}
+
+%---------------------- CHAPTER 2: LITERATURE SURVEY -----------------------
+\newpage
+\chapter{\centering{Literature Survey}}
+\begin{normalsize}
+{\setlength{\baselineskip}{1.1\baselineskip}
+This chapter reviews existing research on stock market prediction using deep learning, sentiment analysis, and hybrid models. The surveyed works provide the theoretical foundation and identify gaps addressed by the proposed regime-aware hybrid framework.
+
+\section{Existing Methodologies}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{1cm}|p{3cm}|p{4.5cm}|p{3.8cm}|p{5cm}|}
+\hline
+\textbf{Year} & \textbf{Author(s)} & \textbf{Title} & \textbf{Models Used} & \textbf{Findings/Results} \\
+\hline
+2023 & Liapis et al. [r8] & Investigating Deep Stock Market Forecasting with Sentiment Analysis & LSTM, TCN, BERT & Found hybrid sentiment-enhanced DL models outperform unimodal ones; TCN and Transformer architectures better capture regime-specific patterns. \\
+\hline
+2024 & El Haddad et al. [r4] & Predicting Stock Prices Based on Sentiment Analysis and Machine Learning Techniques & LSTM, CNN, RF, Sentiment Lexicons & Hybrid models integrating sentiment and technical features demonstrate improved robustness across volatile markets. \\
+\hline
+2025 & Reddy et al. [r3] & Stock Market Forecasting with Differential Graph Transformer & Differential Graph Transformer, Graph Attention & Revealed spatial-temporal graph transformers adapt well to regime switches and complex temporal dependencies. \\
+\hline
+2025 & Zeng \& Jiang [r1] & Financial Sentiment Analysis Using FinBERT & FinBERT, LSTM, ARIMA & Demonstrated that domain-tuned FinBERT combined with LSTM enhances sentiment signal extraction, improving forecasts. \\
+\hline
+2024 & Shobayo et al. [r5] & Innovative Sentiment Analysis Using FinBERT, GPT-4, and Logistic Regression & FinBERT, GPT-4, Logistic Regression & FinBERT plus logistic regression offered strong interpretability; GPT-4 accuracy lacked domain-specific tuning. \\
+\hline
+2021 & Ho \& Huang [r7] & Stock Price Movement Prediction Using Sentiment Analysis and Candlestick Chart Representation & CNN, VADER Sentiment & Combining CNN-based chart features and sentiment roughly improved prediction accuracy. \\
+\hline
+2024 & Kumar et al. [r2] & Prediction of Stock Market Using Machine Learning & SVM, Random Forest, DT & Conventional ML methods provide baselines; highlight necessity of feature engineering and data integration. \\
+\hline
+2018 & Hamoudi \& Elseifi [r6] & Stock Market Prediction Using CNN and LSTM & 1D CNN, LSTM & Framing prediction as a classification problem with CNN+LSTM yields precise high-frequency strategy indications. \\
+\hline
+\end{tabular}%
+}
+\caption{Summary of Existing Literature on Stock Market Prediction Models}
+\label{tab:literature_survey}
+\end{table}
+
+
+From the reviewed models:
+\begin{itemize}
+    \item LSTM, CNN, and TCN models capture temporal and spatial features but fail under regime shifts.
+    \item FinBERT captures financial sentiment effectively but lacks integration with other signals.
+    \item Graph Transformers show robustness to structural dependencies but remain data-hungry.
+    \item Hybrid models (LSTM + CNN) improve feature learning but do not account for market phases.
+\end{itemize}
+
+\section{Research Gap Analysis}
+{\setlength{\baselineskip}{1.1\baselineskip}
+From the reviewed literature, it is evident that while significant progress has been made in the field of stock market prediction using machine learning and deep learning models, several key limitations still exist. Most studies emphasize feature extraction and data fusion but fail to account for the dynamic and non-stationary nature of real-world markets. The identified research gaps are summarized below:
+
+\begin{itemize}
+    \item \textbf{Lack of Regime Awareness:} Existing models such as LSTM, CNN, and hybrid DL architectures assume stationary market behavior. They perform well in stable conditions but fail to adapt during sudden regime transitions such as bull, bear, or sideways phases.
+    
+    \item \textbf{Limited Integration of Multimodal Signals:} Many studies use either technical indicators or sentiment data in isolation. Very few frameworks effectively integrate price data, company fundamentals, and textual sentiment simultaneously, leading to partial understanding of market dynamics.
+    
+    \item \textbf{Poor Explainability and Interpretability:} Although models like FinBERT and GPT-based architectures extract sentiment efficiently, their decisions often remain black-box in nature. Investors and analysts need interpretable outputs that justify predictions.
+    
+    \item \textbf{Static Feature Fusion:} Most hybrid approaches concatenate or average feature representations from multiple sources, ignoring that different features have varying importance under different market conditions.
+    
+    \item \textbf{Inadequate Handling of Market Volatility:} High volatility and regime shifts introduce noise in time-series data. Traditional models lack adaptive mechanisms to handle this variability, resulting in decreased prediction accuracy.
+    
+    \item \textbf{Absence of Real-Time Adaptability:} Many reviewed works are trained on historical data but are not designed for continuous learning or real-time updates, making them less effective for live market deployment.
+\end{itemize}
+
+Therefore, the gap lies in developing an \textbf{integrated, interpretable, and regime-aware deep learning framework} that dynamically fuses multimodal signals and adapts to changing market conditions. The proposed hybrid approach in this seminar aims to bridge these gaps by combining financial sentiment (FinBERT), structured fundamentals (FundamentalsMLP), and temporal models (TCN with attention) under a unified attention-based regime-adaptive architecture.
+\par}
+
+
+
+
+
+%---------------------------Analysis & Discussion----------------
+\newpage 
+\chapter{\centering{Requirement Specification and Analysis}}
+{\setlength{\baselineskip}{1.1\baselineskip}
+%Start writing from here.
+\section{Problem Definition}
+{\setlength{\baselineskip}{1.1\baselineskip}
+Stock market prediction remains a significant challenge due to the complex and dynamic nature of financial markets. Price movements are influenced by numerous interdependent factors such as historical trends, company fundamentals, macroeconomic indicators, investor sentiment, and sudden market regime shifts (Bullish, Bearish, or Sideways). Traditional machine learning and deep learning models often assume a stationary data distribution, limiting their ability to adapt to regime changes or handle non-linear relationships effectively.
+
+Moreover, most existing models rely on unimodal data — either price-based technical indicators, textual sentiment, or numerical fundamentals — leading to incomplete representations of the market state. This lack of multimodal integration and environment-aware adaptability results in inconsistent performance during volatile or transitional phases of the market. Therefore, there is a pressing need for a robust and interpretable system that can learn from multiple data modalities while dynamically adapting its behavior to varying market regimes.
+\par}
+
+\section{Scope}
+{\setlength{\baselineskip}{1.1\baselineskip}
+The scope of this project encompasses the design and development of a \textbf{hybrid deep learning framework} for regime-aware stock market prediction. The proposed system aims to integrate diverse information sources — including numerical market data (price and indicators), company fundamentals, and financial sentiment — into a unified predictive model. The framework will employ a combination of advanced deep learning architectures such as a FundamentalsMLP, FinBERT, and Temporal Convolutional Networks (TCN) with attention pooling.
+
+This project also focuses on developing a \textbf{dynamic attention fusion mechanism} that adjusts model focus based on the detected market regime. By incorporating regime detection signals into the fusion process, the model will adapt its predictions to different market conditions, thereby improving robustness and interpretability. The system’s outputs will be evaluated on metrics such as prediction accuracy, F1 score, and stability across volatile market transitions.
+
+The research scope extends to:
+\begin{itemize}
+    \item Incorporating both structured (numerical) and unstructured (textual) financial data.
+    \item Performing sentiment analysis using domain-specific FinBERT embeddings.
+    \item Developing explainable AI components for visualizing attention weights and regime influences.
+    \item Comparing performance with baseline models such as LSTM, CNN, and Transformer-only architectures.
+\end{itemize}
+\par}
+
+\section{Objectives}
+{\setlength{\baselineskip}{1.1\baselineskip}
+The main objectives of this project are as follows:
+
+\begin{itemize}
+    \item To design and implement a \textbf{hybrid deep learning architecture} that integrates multiple modules — FundamentalsMLP for fundamental data, FinBERT for sentiment extraction, and TCN with attention pooling for temporal sequence modeling.
+    
+    \item To develop a \textbf{dynamic attention fusion layer} guided by regime detection (Bull, Bear, and Sideways markets), enabling adaptive weighting of model components according to the prevailing market phase.
+    
+    \item To improve \textbf{prediction accuracy, stability, and robustness} under volatile or transitional market conditions compared to conventional single-modality or static-fusion models.
+    
+    \item To incorporate \textbf{attention-based interpretability} that provides transparency into the decision-making process, enabling analysts and investors to visualize key influencing factors for each prediction.
+    
+    \item To perform comprehensive \textbf{evaluation and benchmarking} using real-world market datasets, analyzing the model’s performance across multiple time horizons and market conditions.
+\end{itemize}
+
+
+\section{Proposed Methodology}
+This model integrates:
+\begin{itemize}
+    \item \textbf{FundamentalsMLP} $\rightarrow$ captures complex relationships in fundamental data using categorical embeddings.
+    \item \textbf{FinBERT} $\rightarrow$ extracts deep sentiment embeddings.
+    \item \textbf{TCN with Attention} $\rightarrow$ jointly learns short- and long-term temporal dependencies in price data.
+    \item \textbf{Regime Detection + Attention Fusion Layer} $\rightarrow$ dynamically adjusts model weights depending on market condition (Bull/Bear/Sideways).
+\end{itemize}
+
+This adaptive design ensures:
+\begin{itemize}
+    \item Higher stability during volatile markets.
+    \item Improved interpretability through attention weights.
+    \item Better overall performance across multiple regimes.
+\end{itemize}
+
+\section{Project Requirements}
+
+\subsection{Datasets}
+To build a reliable stock prediction system, the following datasets are required:
+\begin{itemize}
+    \item \textbf{Market Data:} Historical OHLCV (Open, High, Low, Close, Volume) data of stocks or indices. Used to extract technical indicators such as RSI, MACD, SMA, and volatility.
+    \item \textbf{Fundamental Data:} Company earnings, balance sheet ratios, and sector information. Provides long-term financial insights beyond short-term price trends.
+    \item \textbf{Sentiment Data:} 12 years of financial news headlines retrieved via the Alpaca News API, processed using FinBERT to extract sentiment embeddings.
+    \item \textbf{Market Regime Labels:} Defined using volatility and trend direction (e.g., Bull, Bear, or Sideways). These are essential for regime-aware learning and model adaptability.
+\end{itemize}
+
+\subsection{Functional Requirements}
+The system must:
+\begin{itemize}
+    \item Collect and preprocess multimodal data (price, fundamentals, sentiment).
+    \item Detect and classify current market regime dynamically.
+    \item Train a Hybrid Regime-Aware Model for price movement prediction.
+    \item Display attention-based interpretability for human decision-making.
+    \item Generate regime-wise performance summaries.
+\end{itemize}
+
+\subsection{Non Functional Requirements}
+\begin{itemize}
+    \item \textbf{Performance:} The system must process prediction requests in near real-time.
+    \item \textbf{Reliability:} The model should consistently outperform random-chance baselines and maintain stable directional accuracy across different market regimes.
+    \item \textbf{Scalability:} The architecture should be able to handle data from multiple stock tickers simultaneously.
+    \item \textbf{Interpretability:} The model's decisions must be explainable via attention mechanisms.
+\end{itemize}
+
+\subsection{Hardware Requirements}
+\begin{itemize}
+    \item \textbf{GPU:} Google Colab (e.g., NVIDIA T4 / L4 / A100) for cloud training, and a standard CPU/GPU for local dashboard inference.
+    \item \textbf{Storage:} \textasciitilde 2 GB for multimodal datasets, Python virtual environment, and per-ticker model checkpoints.
+\end{itemize}
+
+\subsection{Software Requirements}
+\begin{itemize}
+    \item \textbf{Programming Language:} Python 3.9+
+    \item \textbf{Libraries:} PyTorch, scikit-learn, NumPy, Pandas, Transformers (Hugging Face), Streamlit
+    \item \textbf{Data Tools:} Alpha Vantage API / Yahoo Finance API for price data, Alpaca News API for historical news and sentiment extraction.
+    \item \textbf{Visualization Tools:} Streamlit, Plotly, or Matplotlib for dashboarding and interpretability.
+\end{itemize}
+
+\section{Project Plan}
+
+\subsection{Project Resources}
+The project team consists of four members from the Department of Information Technology, Pune Institute of Computer Technology. Computational resources include Google Colab (NVIDIA T4/L4/A100 GPUs) for cloud-based model training and local systems for dashboard deployment and inference.
+
+\subsection{Module Split-up}
+\begin{itemize}
+    \item Module 1: Data Collection and Preprocessing
+    \item Module 2: Regime Detection
+    \item Module 3: Multimodal Feature Engineering (TCN, FinBERT, FundamentalsMLP)
+    \item Module 4: Attention Fusion and Prediction Model
+    \item Module 5: Evaluation and Visualization
+\end{itemize}
+
+\subsection{Functional Decomposition}
+The project's functionality is decomposed into the following key functions:
+\begin{itemize}
+    \item \textbf{Data Collection:} API integration with Yahoo Finance, Alpha Vantage, and Alpaca News for price, fundamental, and sentiment data retrieval.
+    \item \textbf{Preprocessing:} Data cleaning, normalization (MinMaxScaler, Z-score), temporal alignment, and feature engineering.
+    \item \textbf{Encoding:} TCN-based temporal encoding, FinBERT-based sentiment encoding, and FundamentalsMLP-based tabular encoding.
+    \item \textbf{Regime Detection:} Market regime classification using volatility and moving average indicators.
+    \item \textbf{Fusion and Prediction:} Dynamic attention-based multimodal fusion and final classification through feed-forward layers.
+    \item \textbf{Visualization:} Streamlit-based interactive dashboard for prediction display and model interpretability.
+\end{itemize}
+
+\subsection{Project Team Role and Responsibilities}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{4cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Team Member} & \textbf{Primary Responsibilities} & \textbf{Secondary Responsibilities} \\
+\hline
+\textbf{Monika Kamble} & Data Collection and Preprocessing & Regime Detection and Validation \\
+\hline
+\textbf{Aditi Sakhalkar} & Feature Engineering and Dataset Preparation & Model Implementation (TCN with Attention) \\
+\hline
+\textbf{Aashlesh Wawge} & Model Development (FundamentalsMLP and Hybrid Architecture) & Attention Mechanism Design and Evaluation \\
+\hline
+\textbf{Shravani Nomulwar} & Sentiment Analysis using FinBERT & Visualization and Evaluation \\
+\hline
+\end{tabular}
+\caption{Project Team Members with Their Roles and Responsibilities}
+\label{tab:team_roles}
+\end{table}
+\par}
+
+
+\subsection{Project Plan 3.0}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{1.5cm}|p{5cm}|p{5cm}|p{2cm}|}
+\hline
+\textbf{Phase} & \textbf{Activity / Task} & \textbf{Description} & \textbf{Timeline} \\
+\hline
+\textbf{1} & Literature Review & Study of existing ML/DL models for stock prediction and identification of research gaps. & Week 1--2 \\
+\hline
+\textbf{2} & Data Collection & Collection of stock market datasets, financial sentiment data, and company fundamentals from public sources (Yahoo Finance, Twitter, etc.). & Week 3--4 \\
+\hline
+\textbf{3} & Data Preprocessing & Cleaning, normalization, and synchronization of multimodal data (price, sentiment, fundamentals). & Week 5 \\
+\hline
+\textbf{4} & Feature Engineering & Extraction of technical indicators, sentiment embeddings, and fundamental features for model training. & Week 6--7 \\
+\hline
+\textbf{5} & Model Design & Development of hybrid architecture combining FundamentalsMLP, FinBERT, and TCN modules. & Week 8--9 \\
+\hline
+\textbf{6} & Regime Detection Module & Implementation of regime identification using volatility and momentum indicators (Bull, Bear, Sideways). & Week 10 \\
+\hline
+\textbf{7} & Model Training and Fusion & Training of individual modules and integration using a dynamic attention fusion layer. & Week 11--12 \\
+\hline
+\textbf{8} & Evaluation and Comparison & Performance analysis using accuracy, F1-score, and robustness across market phases. & Week 13 \\
+\hline
+\textbf{9} & Visualization and Interpretability & Visualization of attention weights and sentiment impacts for explainability. & Week 14 \\
+\hline
+\textbf{10} & Documentation and Report Writing & Preparation of final report, results summary, and presentation slides. & Week 15 \\
+\hline
+\end{tabular}
+\caption{Project Plan 3.0 — Phase-wise Timeline and Activities}
+\label{tab:project_plan}
+\end{table}
+
+
+
+\subsection{PERT Diagram}
+{\setlength{\baselineskip}{1.1\baselineskip}
+The following PERT diagram shows the logical sequence and dependencies of all project activities. Each box represents a task, and arrows indicate the order of execution.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.8cm and 2.2cm,
+    every node/.style={draw, rectangle, rounded corners, minimum width=4cm, minimum height=1cm, align=center, font=\small},
+    ->, >=latex
+]
+
+% --- First Row ---
+\node (A) {A: Literature Review};
+\node (B) [below=of A] {B: Data Collection};
+\node (C) [below=of B] {C: Data Preprocessing};
+
+% --- Second Row ---
+\node (D) [right=of B, xshift=3cm] {D: Feature Engineering};
+\node (E) [below=of D] {E: Model Design};
+\node (F) [below=of E] {F: Regime Detection};
+\node (G) [below=of F] {G: Model Training \& Fusion};
+
+% --- Third Row ---
+\node (H) [below=of G] {H: Evaluation};
+\node (I) [below=of H] {I: Visualization};
+\node (J) [below=of I] {J: Documentation};
+
+% --- Arrows (Dependencies) ---
+\draw (A) -- (B);
+\draw (B) -- (C);
+\draw (C) -- (E);
+\draw (B) -- (D);
+\draw (D) -- (E);
+\draw (E) -- (F);
+\draw (F) -- (G);
+\draw (G) -- (H);
+\draw (H) -- (I);
+\draw (I) -- (J);
+
+\end{tikzpicture}
+\caption{PERT Diagram Showing Project Activity Flow and Dependencies}
+\label{fig:pert_diagram}
+\end{figure}
+
+
+}
+
+
+%---------------------------Proposed solution & its Design--------------
+\newpage 
+\chapter{\centering{System Analysis and Design}}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+%---------- Proposed Solution
+%those who have done implementation can 
+\section{System Architecture}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+The proposed system architecture for \textbf{Regime-Aware Hybrid Framework for Stock Movement Prediction} is designed to capture complex market dynamics by integrating multiple data modalities — including historical price movements, company fundamentals, and financial sentiment — while dynamically adapting to different market regimes (bullish, bearish, or sideways). 
+
+The architecture is composed of several key modules that work together to achieve accurate, interpretable, and regime-sensitive stock market forecasting.
+
+\subsection{1. Input Data Layer}
+This layer gathers heterogeneous financial data from multiple sources:
+\begin{itemize}
+    \item \textbf{Historical Price Data:} Open, High, Low, Close, and Volume (OHLCV) values obtained from financial APIs.
+    \item \textbf{Fundamental Data:} Includes balance sheet, income statement, and key ratios (EPS, P/E, ROE).
+    \item \textbf{Sentiment Data:} Extracted from financial news, reports, and social media using domain-specific sentiment models.
+\end{itemize}
+All data streams are synchronized, cleaned, and aligned to ensure temporal consistency across modalities.
+
+\subsection{2. Feature Extraction and Encoding Layer}
+Each data modality is processed by a dedicated encoder designed to capture unique feature patterns:
+\begin{itemize}
+    \item \textbf{Temporal Encoder (TCN):} The Temporal Convolutional Network extracts temporal dependencies and trend patterns from sequential price data. Its dilated convolutions capture both short- and long-term dependencies efficiently.
+    \item \textbf{Tabular Encoder (FundamentalsMLP):} Processes structured fundamental data through an MLP with categorical embeddings to learn inter-feature relationships across datasets.
+    \item \textbf{Sentiment Encoder (FinBERT):} A fine-tuned financial language model based on BERT that converts textual data into contextual embeddings, representing investor sentiment polarity and intensity.
+\end{itemize}
+
+\subsection{3. Regime Detection Module}
+This module identifies the prevailing market regime by analyzing both price action and technical indicators:
+\begin{itemize}
+    \item Takes \textbf{Temporal Features} (extracted by the TCN) and \textbf{Market Indicators (SMA)} as inputs.
+    \item Outputs \textbf{Regime Logits} that classify the market state into:
+    \begin{itemize}
+        \item \textbf{Bullish:} High momentum and upward trend.
+        \item \textbf{Bearish:} Downward momentum and high volatility.
+        \item \textbf{Sideways:} Low momentum and neutral volatility.
+    \end{itemize}
+\end{itemize}
+The regime classification directly influences the weighting of features in the attention fusion layer, allowing adaptive learning across different market conditions.
+
+\subsection{4. Dynamic Attention Fusion Layer}
+This layer acts as the intelligence core of the system:
+\begin{itemize}
+    \item Takes the embeddings from the \textbf{TCN}, \textbf{FundamentalsMLP}, and \textbf{FinBERT}, along with the \textbf{Regime Logits} from the Regime Detection module.
+    \item Applies a regime-conditioned attention mechanism to assign adaptive weights ($w_i$) to each modality:
+    \[
+    F_{fusion} = \sum_{i=1}^{3} w_i F_i
+    \]
+    where $F_i$ represents each feature embedding (temporal, tabular, sentiment).
+    \item This ensures that during bullish regimes, technical trends dominate, whereas during bearish markets, sentiment and volatility play a stronger role.
+\end{itemize}
+
+\subsection{5. Prediction Layer}
+The fused representation ($F_{fusion}$) is passed through fully connected layers with a softmax or sigmoid activation (depending on task formulation — classification or regression). The output is:
+\begin{itemize}
+    \item Directional prediction (\textit{Up/Down/Neutral}), or
+    \item Numerical price movement estimate.
+\end{itemize}
+
+\subsection{6. Evaluation and Visualization Module}
+Finally, the system evaluates prediction performance using key metrics such as Accuracy, F1-score, Mean Absolute Error (MAE), and Sharpe Ratio. The results are visualized through:
+\begin{itemize}
+    \item Time-series performance plots.
+    \item Attention heatmaps for model interpretability.
+    \item Regime-wise performance dashboards.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{arch.png}
+    \caption{Proposed System Architecture for Regime-Aware Hybrid Stock Prediction.}
+    \label{fig:system_arch}
+\end{figure}
+
+In summary, this architecture enables the system to learn context-dependent patterns from diverse data modalities and adapt its forecasting behavior dynamically based on current market regimes — ensuring both predictive power and interpretability.
+\par}
+
+\section{Necessary UML Diagrams}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+The Unified Modeling Language (UML) diagrams visually represent the functionality, data flow, and sequence of operations within the proposed \textbf{Regime-Aware Hybrid Framework for Stock Market Prediction}. 
+The following subsections describe each UML diagram in detail.
+
+%======================== USE CASE DIAGRAM ========================
+\subsection{Use Case Diagram}
+\begin{figure}[H]
+\centering
+\resizebox{0.85\textwidth}{!}{%
+\begin{tikzpicture}[
+  actor/.style={draw, fill=gray!15, rectangle, rounded corners, minimum width=2cm, minimum height=0.7cm},
+  usecase/.style={draw, ellipse, fill=blue!10, minimum width=2.8cm, minimum height=1cm},
+  line/.style={draw, -{Latex[length=2mm]}}
+]
+% Actors
+\node[actor] (user) {User / Trader};
+\node[actor, right=7cm of user] (admin) {Administrator};
+
+% Use cases
+\node[usecase, above right=0.1cm and 3cm of user] (getpred) {Get Prediction};
+\node[usecase, below=0.7cm of getpred] (view) {View Interpretability};
+\node[usecase, below=0.7cm of view] (manage) {Manage Data};
+\node[usecase, below=0.7cm of manage] (train) {Update Model};
+\node[usecase, below=0.7cm of train] (dash) {View Dashboard};
+
+% Connections
+\draw[line] (user) -- (getpred);
+\draw[line] (user) -- (view);
+\draw[line] (user) -- (dash);
+\draw[line] (admin) -- (manage);
+\draw[line] (admin) -- (train);
+\draw[line] (admin) -- (dash);
+\end{tikzpicture}}
+\caption{Use Case Diagram showing system interactions with User and Administrator.}
+\label{fig:usecase}
+\end{figure}
+
+%======================== DFD ========================
+\subsection{Data Flow Diagram (DFD)}
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+  process/.style={draw, rectangle, fill=green!10, minimum width=2.8cm, minimum height=1cm, rounded corners},
+  datastore/.style={draw, cylinder, shape border rotate=90, aspect=0.3, fill=orange!10, minimum height=1cm},
+  io/.style={draw, trapezium, trapezium left angle=70, trapezium right angle=110, fill=blue!10, minimum height=1cm},
+  line/.style={draw, -{Latex[length=2mm]}},
+  node distance=1.9cm and 2.2cm
+]
+% Nodes
+\node[io] (input) {Data Sources (APIs, News)};
+\node[process, right=of input] (preprocess) {Preprocess \& Clean Data};
+\node[process, right=of preprocess] (regime) {Regime Detection};
+\node[process, right=of regime] (predict) {Prediction Model};
+\node[datastore, below=1.2cm of regime] (db) {Database};
+\node[io, right=of predict] (output) {Dashboard / Reports};
+
+% Connections
+\draw[line] (input) -- (preprocess);
+\draw[line] (preprocess) -- (regime);
+\draw[line] (regime) -- (predict);
+\draw[line] (predict) -- (output);
+\draw[line] (preprocess) |- (db);
+\draw[line] (predict) |- (db);
+\end{tikzpicture}}
+\caption{Data Flow Diagram illustrating data movement from input to output modules.}
+\label{fig:dfd}
+\end{figure}
+
+%======================== ACTIVITY DIAGRAM ========================
+\subsection{Activity Diagram}
+\begin{figure}[H]
+\centering
+\resizebox{0.8\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=1.2cm and 2cm,
+  process/.style={draw, rectangle, fill=purple!10, rounded corners, minimum width=4cm, minimum height=0.8cm},
+  startstop/.style={ellipse, draw, fill=red!10, minimum width=1.4cm, minimum height=0.6cm},
+  line/.style={draw, -{Latex[length=2mm]}}
+]
+
+% Nodes
+\node[startstop] (start) {Start};
+\node[process, below=of start] (collect) {Collect Market \& Sentiment Data};
+\node[process, below=of collect] (pre) {Preprocess and Clean Data};
+\node[process, below=of pre] (encode) {Encode Features (TCN, FinBERT, FundamentalsMLP)};
+\node[process, below=of encode] (detect) {Detect Market Regime};
+\node[process, below=of detect] (fuse) {Apply Dynamic Attention Fusion};
+\node[process, below=of fuse] (predict) {Generate Prediction};
+\node[process, below=of predict] (visual) {Display Results \& Visualization};
+\node[startstop, below=of visual] (end) {End};
+
+% Arrows
+\draw[line] (start) -- (collect);
+\draw[line] (collect) -- (pre);
+\draw[line] (pre) -- (encode);
+\draw[line] (encode) -- (detect);
+\draw[line] (detect) -- (fuse);
+\draw[line] (fuse) -- (predict);
+\draw[line] (predict) -- (visual);
+\draw[line] (visual) -- (end);
+
+\end{tikzpicture}}
+\caption{Activity Diagram showing workflow of stock prediction process.}
+\label{fig:activity}
+\end{figure}
+
+%======================== SEQUENCE DIAGRAM ========================
+\subsection{Sequence Diagram}
+\begin{figure}[H]
+\centering
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}[
+  actor/.style={draw, rectangle, fill=gray!10, minimum height=0.7cm},
+  lifeline/.style={dashed},
+  message/.style={-Latex, thick},
+  node distance=2.4cm
+]
+
+% Lifelines
+\node[actor] (client) {Client};
+\node[actor, right=of client] (api) {API Gateway};
+\node[actor, right=of api] (service) {Prediction Service};
+\node[actor, right=of service] (db) {Database};
+
+% Lifelines
+\draw[lifeline] (client.south) -- ++(0,-7);
+\draw[lifeline] (api.south) -- ++(0,-7);
+\draw[lifeline] (service.south) -- ++(0,-7);
+\draw[lifeline] (db.south) -- ++(0,-7);
+
+% Messages
+\draw[message] ([yshift=-0.6cm]client.south) -- node[above]{Request Prediction} ([yshift=-0.6cm]api.south);
+\draw[message] ([yshift=-1.6cm]api.south) -- node[above]{Forward Request} ([yshift=-1.6cm]service.south);
+\draw[message] ([yshift=-2.6cm]service.south) -- node[above]{Query Historical Data} ([yshift=-2.6cm]db.south);
+\draw[message] ([yshift=-3.6cm]db.south) -- node[above]{Return Data} ([yshift=-3.6cm]service.south);
+\draw[message] ([yshift=-4.6cm]service.south) -- node[above]{Generate Prediction} ([yshift=-4.6cm]api.south);
+\draw[message] ([yshift=-5.6cm]api.south) -- node[above]{Send Results to User} ([yshift=-5.6cm]client.south);
+
+\end{tikzpicture}}
+\caption{Sequence Diagram depicting interaction flow between system components.}
+\label{fig:sequence}
+\end{figure}
+\par}
+
+\section{Algorithm and Methodologies}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+This section describes the core algorithms and methodologies employed in the proposed \textbf{Regime-Aware Hybrid Deep Learning Framework} for stock market prediction.  
+The framework integrates multiple components — data preprocessing, regime detection, multimodal feature encoding, and attention-based fusion — to generate interpretable and robust stock movement predictions.
+
+\subsection{1. Main Training Loop Algorithm}
+\begin{algorithm}[H]
+\caption{Main Model Training Loop}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Price Data $P$, Fundamental Data $F$, News Data $N$
+\State \textbf{Output:} Trained Hybrid Model $\mathcal{M}$
+\State Initialize model parameters $\theta$
+\For{each epoch $e = 1$ to $E$}
+    \State Preprocess and normalize all data sources
+    \State Encode:
+        \begin{itemize}
+            \item $h_P \gets$ TCN($P_t$) \Comment{Temporal Price Encoding}
+            \item $h_F \gets$ FundamentalsMLP($F_t$) \Comment{Fundamental Encoding}
+            \item $h_N \gets$ FinBERT($N_t$) \Comment{Sentiment Encoding}
+        \end{itemize}
+    \State Detect market regime logits $R_t$ using temporal price encodings ($h_P$) and SMA metrics
+    \State Fuse representations using attention:
+        \[
+        H_t = \text{AttentionFusion}(h_P, h_F, h_N, R_t)
+        \]
+    \State Predict output: $\hat{y_t} = \mathcal{M}(H_t)$
+    \State Compute loss: $\mathcal{L} = -\sum_{c=1}^{C} y_{t,c} \log(\hat{y}_{t,c})$ \Comment{Cross-Entropy}
+    \State Update parameters $\theta \leftarrow \theta - \eta \nabla_\theta \mathcal{L}$
+\EndFor
+\State \textbf{Return:} Trained model $\mathcal{M}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{2. Regime Detection Logic}
+The regime detection module identifies the current market phase (Bull, Bear, or Sideways) using volatility, moving averages, and momentum indicators.  
+This enables the model to adapt its attention weights and loss functions accordingly.
+
+\begin{algorithm}[H]
+\caption{Market Regime Detection Algorithm}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Price Series $P_t$
+\State Compute short-term and long-term moving averages: $MA_s$, $MA_l$
+\State Calculate volatility index $V_t$
+\If{$MA_s > MA_l$ and $V_t < \tau_1$}
+    \State Regime $\leftarrow$ Bull
+\ElsIf{$MA_s < MA_l$ and $V_t > \tau_2$}
+    \State Regime $\leftarrow$ Bear
+\Else
+    \State Regime $\leftarrow$ Sideways
+\EndIf
+\State \textbf{Return:} Market Regime $R_t$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{3. Dynamic Attention Fusion Mechanism}
+The fusion layer dynamically adjusts weights for each modality based on regime and context relevance.
+
+\begin{algorithm}[H]
+\caption{Dynamic Attention Fusion Algorithm}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Encoded vectors $h_P, h_F, h_N$, Regime state $R_t$
+\State Compute attention scores:
+\[
+\alpha_i = \frac{\exp(W_i \cdot [h_P; h_F; h_N; R_t])}{\sum_j \exp(W_j \cdot [h_P; h_F; h_N; R_t])}
+\]
+\State Generate weighted representation:
+\[
+H_t = \sum_i \alpha_i h_i
+\]
+\State Pass $H_t$ through feed-forward layers for final prediction.
+\State \textbf{Output:} Regime-aware fused embedding $H_t$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{4. Methodology Summary}
+\begin{itemize}
+    \item The \textbf{Regime Detection} algorithm dynamically identifies market states to improve context awareness.
+    \item The \textbf{Hybrid Encoding} combines temporal, fundamental, and sentiment signals.
+    \item The \textbf{Dynamic Attention Fusion} ensures that the model prioritizes the most relevant features per regime.
+    \item The final \textbf{Prediction Model} integrates all modalities and produces interpretable market forecasts.
+\end{itemize}
+
+\subsection{5. Temporal Convolutional Network (TCN)}
+The Temporal Convolutional Network (TCN) uses causal dilated 1D convolutions to capture temporal dependencies without vanishing gradient issues common in recurrent networks.
+
+\textbf{Dilated Causal Convolution:}
+The core operation of TCN is defined as:
+\[
+y_t = \sum_{k=0}^{K-1} w_k \cdot x_{t - d \cdot k}
+\]
+where $K$ is the kernel size, $d = 2^l$ is the dilation factor at layer $l$, and $w_k$ are the learned filter weights. The causal constraint ensures that $y_t$ depends only on past and present values.
+
+\textbf{Receptive Field:}
+The effective receptive field of a TCN with $L$ layers and kernel size $K$ is:
+\[
+R = 1 + 2(K - 1) \sum_{l=0}^{L-1} 2^l = 1 + 2(K - 1)(2^L - 1)
+\]
+This exponential growth enables TCN to capture both short- and long-term dependencies efficiently.
+
+\textbf{Residual Block:}
+Each temporal block applies two dilated convolutions with ReLU activations and dropout, followed by a residual connection:
+\[
+\text{out}_l = \text{ReLU}\bigl(F(x_l) + x_l\bigr)
+\]
+where $F(x_l)$ represents the two-layer dilated convolution sub-network and $x_l$ is the residual identity mapping (with a $1 \times 1$ convolution if dimensions differ).
+
+\textbf{Attention Pooling:}
+After the TCN extracts temporal features, an attention pooling mechanism aggregates the sequence into a fixed-length representation:
+\[
+\alpha_t = \text{softmax}\left(W_2 \cdot \tanh(W_1 \cdot h_t + b_1) + b_2\right)
+\]
+\[
+c = \sum_{t=1}^{T} \alpha_t \cdot h_t
+\]
+where $h_t$ is the hidden state at time step $t$ and $c$ is the resulting context vector.
+
+\begin{algorithm}[H]
+\caption{TCN with Attention Pooling}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Price sequence $X \in \mathbb{R}^{B \times T \times F}$
+\State Transpose to channel-first: $X' \in \mathbb{R}^{B \times F \times T}$
+\For{each temporal block $l = 0, 1, \ldots, L-1$}
+    \State Apply dilated causal convolution with dilation $d = 2^l$
+    \State Apply ReLU activation and dropout
+    \State Apply second dilated convolution, ReLU, and dropout
+    \State Add residual connection: $X'_l = \text{ReLU}(F(X'_{l-1}) + X'_{l-1})$
+\EndFor
+\State Compute attention weights: $\alpha = \text{softmax}(W_2 \cdot \tanh(W_1 \cdot X'_L))$
+\State Compute context vector: $c = \sum_t \alpha_t \cdot X'_{L,t}$
+\State Project to output: $h_P = \text{LayerNorm}(W_o \cdot c + b_o)$
+\State \textbf{Output:} Temporal embedding $h_P \in \mathbb{R}^{B \times D}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{6. FundamentalsMLP with Categorical Embeddings}
+The FundamentalsMLP processes structured financial data (P/E ratio, ROE, EPS) along with categorical features (sector, exchange) through learned embeddings combined with a multi-layer perceptron.
+
+\textbf{Categorical Embedding:}
+For each categorical feature $c_i$ with $n_i$ possible values, a learnable embedding matrix $E_i \in \mathbb{R}^{n_i \times d_i}$ maps the category index to a dense vector:
+\[
+x_{combined} = \left[ x_{num} \;\|\; E_1(c_1) \;\|\; E_2(c_2) \;\|\; \ldots \;\|\; E_k(c_k) \right]
+\]
+where $x_{num}$ denotes the numerical features and $\|$ denotes concatenation.
+
+\textbf{MLP Architecture:}
+The MLP consists of three fully connected layers with batch normalization and dropout:
+\[
+h_F = W_3 \cdot \text{ReLU}\bigl(\text{BN}(W_2 \cdot \text{ReLU}(\text{BN}(W_1 \cdot x_{combined})))\bigr)
+\]
+
+\begin{algorithm}[H]
+\caption{FundamentalsMLP Encoding}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Numerical features $x_{num}$, Categorical indices $x_{cat}$
+\For{each categorical feature $i$}
+    \State Look up embedding: $e_i = E_i(x_{cat}[:, i])$
+\EndFor
+\State Concatenate: $x = [x_{num} \;\|\; e_1 \;\|\; \ldots \;\|\; e_k]$
+\State Pass through 3-layer MLP with BatchNorm and Dropout: $h_F = \text{MLP}(x)$
+\State \textbf{Output:} Fundamental embedding $h_F \in \mathbb{R}^{B \times D_F}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{7. FinBERT Sentiment Encoding Pipeline}
+Sentiment analysis is performed using FinBERT (\texttt{ProsusAI/finbert}), a BERT model pre-trained on financial text.
+
+\textbf{CLS Token Pooling:}
+Given a tokenized input sequence, FinBERT outputs hidden states for all tokens. The \texttt{[CLS]} token representation is used as the sentence-level embedding:
+\[
+h_{CLS} = \text{BERT}_{CLS}(\text{tokenize}(text)) \in \mathbb{R}^{768}
+\]
+
+\textbf{Gradual Bottleneck:}
+The high-dimensional CLS output is projected through a two-stage bottleneck:
+\[
+h_{sent} = \text{Dropout}\left(\text{ReLU}\left(W_2 \cdot \text{Dropout}\left(\text{ReLU}\left(W_1 \cdot h_{CLS}\right)\right)\right)\right)
+\]
+where $W_1 \in \mathbb{R}^{128 \times 768}$ and $W_2 \in \mathbb{R}^{64 \times 128}$.
+
+\begin{algorithm}[H]
+\caption{FinBERT Sentiment Encoding}
+\begin{algorithmic}[1]
+\State \textbf{Input:} List of news headline strings
+\State Tokenize headlines using FinBERT tokenizer (padding, truncation, max\_length=512)
+\State Pass tokens through frozen FinBERT encoder
+\State Extract \texttt{[CLS]} token output: $h_{CLS} \in \mathbb{R}^{B \times 768}$
+\State Apply gradual bottleneck: $h_{sent} = W_2(\text{ReLU}(W_1(h_{CLS}))) \in \mathbb{R}^{B \times 64}$
+\State \textbf{Output:} Sentiment embedding $h_{sent}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{8. Technical Indicator Formulas}
+The following technical indicators are computed from raw OHLCV data and used as input features:
+
+\textbf{Simple Moving Average (SMA):}
+\[
+SMA_n(t) = \frac{1}{n} \sum_{i=0}^{n-1} P_{t-i}
+\]
+where $P_t$ is the closing price at time $t$ and $n$ is the window length.
+
+\textbf{Exponential Moving Average (EMA):}
+\[
+EMA_t = \alpha \cdot P_t + (1 - \alpha) \cdot EMA_{t-1}, \quad \alpha = \frac{2}{k+1}
+\]
+
+\textbf{Relative Strength Index (RSI):}
+\[
+RSI = 100 - \frac{100}{1 + RS}, \quad RS = \frac{\text{Average Gain over } n \text{ periods}}{\text{Average Loss over } n \text{ periods}}
+\]
+RSI values range from 0 to 100, where values above 70 indicate overbought conditions and below 30 indicate oversold.
+
+\textbf{Moving Average Convergence Divergence (MACD):}
+\[
+MACD = EMA_{12}(P_t) - EMA_{26}(P_t)
+\]
+\[
+\text{Signal Line} = EMA_9(MACD)
+\]
+
+\subsection{9. Loss Functions and Evaluation Metrics}
+
+\textbf{Cross-Entropy Loss (Primary):}
+Since the task is a 3-class classification (Up, Down, Neutral), the primary loss function is categorical cross-entropy:
+\[
+\mathcal{L}_{CE} = -\sum_{c=1}^{C} y_c \log(\hat{y}_c)
+\]
+where $C = 3$ is the number of classes, $y_c$ is the ground truth label (one-hot), and $\hat{y}_c$ is the predicted probability.
+
+\textbf{Multi-Task Loss:}
+The total training loss combines the price prediction loss and an auxiliary regime classification loss:
+\[
+\mathcal{L}_{total} = \mathcal{L}_{CE}^{price} + \lambda \cdot \mathcal{L}_{CE}^{regime}
+\]
+where $\lambda$ is a weighting hyperparameter for the regime auxiliary task.
+
+\textbf{Temperature-Scaled Softmax (Fusion):}
+The attention fusion layer uses a learnable temperature parameter $\tau$ for softmax scaling:
+\[
+\alpha_i = \frac{\exp(s_i / \tau)}{\sum_{j=1}^{3} \exp(s_j / \tau)}
+\]
+where $s_i$ is the attention score for modality $i$ and $\tau$ is learned during training.
+
+\textbf{Residual Classification:}
+The final prediction uses a residual connection in the classifier head:
+\[
+\hat{H} = H_{fused} + f(H_{fused}), \quad \hat{y} = g(\hat{H})
+\]
+where $f$ is a hidden layer block (Linear $\rightarrow$ LayerNorm $\rightarrow$ ReLU $\rightarrow$ Dropout) and $g$ is the output projection.
+
+\textbf{Sharpe Ratio:}
+The risk-adjusted return metric used for backtesting evaluation:
+\[
+SR = \frac{E[R_p - R_f]}{\sigma_p}
+\]
+where $R_p$ is the portfolio return, $R_f$ is the risk-free rate, and $\sigma_p$ is the standard deviation of portfolio returns. A Sharpe Ratio greater than 1.0 indicates strong risk-adjusted performance.
+
+}
+
+
+}
+
+
+%---------------------------Implementation ----------------
+\newpage 
+\chapter{\centering{Implementation}}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+This chapter discusses the detailed implementation process of the proposed \textbf{Regime-Aware Hybrid Framework for Stock Market Prediction}. It explains the various stages, including data preprocessing, module development, model training, and experimental setup. The implementation was carried out using Python and advanced deep learning libraries such as \texttt{PyTorch}, \texttt{Transformers}, and \texttt{scikit-learn}.
+
+%--------------------------------------------
+\section{Stages of Implementation}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+The overall implementation is divided into multiple stages to ensure systematic development, testing, and integration of various components of the hybrid architecture.
+
+\subsection{Data Preprocessing}
+Data preprocessing forms the foundation of the model. The dataset includes three modalities: price (OHLCV data), fundamental (financial ratios, P/E, EPS), and sentiment (news and tweets).
+
+\begin{itemize}
+    \item \textbf{Price Data:} Historical OHLCV (Open, High, Low, Close, Volume) data was collected from reliable APIs such as Yahoo Finance or Alpha Vantage. Missing values were handled using linear interpolation, and values were normalized using \texttt{MinMaxScaler}.
+    \item \textbf{Technical Indicators:} Derived features like Moving Average (MA), RSI, and MACD were computed to capture trend and momentum.
+    \item \textbf{Fundamental Data:} Quarterly and annual reports were scraped and cleaned to extract key ratios such as P/E ratio, ROE, and Net Profit Margin. Data was standardized using Z-score normalization.
+    \item \textbf{Sentiment Data:} Financial news headlines and social media posts were preprocessed by tokenization, stopword removal, and sentence segmentation. Domain-specific sentiment embeddings were generated using FinBERT.
+    \item \textbf{Synchronization:} All three data streams were aligned based on timestamps to ensure temporal consistency before feeding into the model.
+\end{itemize}
+
+\subsection{Implementation of Modules}
+The model architecture is modularized into five key components, each implemented using state-of-the-art techniques.
+
+\begin{itemize}
+    \item \textbf{1. Temporal Convolutional Network (TCN):}
+    Implemented using 1D dilated convolutions to capture long-term dependencies in price data. Residual blocks and dropout layers were added to improve generalization.
+    
+    \item \textbf{2. FundamentalsMLP (Fundamental Encoder):}
+    Used for categorical and numerical fundamental data encoding. The MLP with categorical embeddings captures interactions among financial attributes.
+
+    \item \textbf{3. FinBERT (Sentiment Encoder):}
+    Leveraged the pre-trained \texttt{ProsusAI/finbert} model from the Hugging Face library. Headlines were tokenized and passed through FinBERT to extract sentiment polarity embeddings (positive, negative, neutral).
+
+    \item \textbf{4. Regime Detection:}
+    Market regimes (Bull, Bear, Sideways) were identified using a combination of volatility, moving averages, and price momentum. These regimes were encoded as categorical embeddings to condition the model’s attention fusion.
+
+    \item \textbf{5. Dynamic Attention Fusion Layer:}
+    Designed a custom attention mechanism in PyTorch to weigh feature vectors ($h_P, h_F, h_N$) dynamically based on the detected regime. The fusion output $H_t$ is then passed through feed-forward layers to generate the final prediction.
+
+\end{itemize}
+
+\textbf{Challenges Faced:}
+\begin{itemize}
+    \item Aligning multimodal data (price, fundamentals, sentiment) with different sampling frequencies.
+    \item Managing GPU memory during FinBERT fine-tuning on large datasets.
+    \item Integrating PyTorch models with Hugging Face Transformers for end-to-end training.
+\end{itemize}
+
+%--------------------------------------------
+\section{Experimentation Setup}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+Experiments were conducted on a system with the following configuration:
+
+\begin{itemize}
+    \item \textbf{Compute Platform:} Google Colab for cloud-based training, Local System for dashboard deployment
+    \item \textbf{GPU:} NVIDIA T4 / L4 (Google Colab Compute)
+    \item \textbf{RAM:} 16 GB
+    \item \textbf{Software:} Python 3.10, PyTorch 2.1, Transformers 4.33, NumPy, Pandas, Scikit-learn
+\end{itemize}
+
+\subsection{Hyperparameter Settings}
+\begin{itemize}
+    \item Batch Size: 64
+    \item Learning Rate: $1 \times 10^{-4}$
+    \item Optimizer: Adam
+    \item Number of Epochs: 50
+    \item Dropout Rate: 0.3
+    \item Activation: ReLU
+    \item Loss Function: Cross-Entropy Loss (multi-class classification)
+\end{itemize}
+
+\subsection{Experimentation Scenarios}
+\begin{itemize}
+    \item \textbf{Scenario 1:} Price-based prediction using only TCN to serve as baseline.
+    \item \textbf{Scenario 2:} Integration of price + sentiment embeddings (TCN + FinBERT).
+    \item \textbf{Scenario 3:} Full multimodal regime-aware hybrid model (TCN + FundamentalsMLP + FinBERT + Attention Fusion).
+\end{itemize}
+
+The final model was trained and tested on high-visibility US tech companies (NVDA, TSLA, AAPL, MSFT, GOOGL, AMZN) utilizing 12 years of historical sentiment data sourced from the Alpaca News API, and compared against baseline LSTM, CNN, and FinBERT-only models. Evaluation metrics such as Accuracy, F1-Score, and RMSE were computed to measure performance.
+\par
+}
+}
+
+
+
+%------------Results--------------------
+\newpage 
+\chapter{\centering{Results and Testing}}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+This chapter presents the experimental results of the proposed \textbf{Regime-Aware Hybrid Framework for Stock Market Prediction}. It includes quantitative evaluation, comparative analysis, and testing details validating the correctness and efficiency of the system.
+
+%--------------------------------------------
+\section{Results of Experiments}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+The models were evaluated based on their ability to predict price movements (\textit{Up}, \textit{Down}, or \textit{Sideways}) across varying market regimes. The dataset consisted of up to 12 years of historical data for key US Tech stocks (NVDA, TSLA, AAPL, MSFT, GOOGL, AMZN). Evaluation metrics such as Accuracy, F1-Score, and Regime Adaptability Index (RAI) were used for fair comparison.
+
+\begin{table}[h!]
+\centering
+\caption{Comparative Model Performance (Accuracy \& F1-Score)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{5cm}|c|c|l|}
+\hline
+\textbf{Model} & \textbf{Accuracy} & \textbf{Macro F1} & \textbf{Regime Adaptability} \\ \hline
+Random Baseline & 33.33\% & 0.15 & None \\ \hline
+LSTM & 40.21\% & 0.20 & Low \\ \hline
+CNN & 41.50\% & 0.21 & Low \\ \hline
+FinBERT (Sentiment Only) & 44.10\% & 0.23 & Medium \\ \hline
+TCN (Price Only) & 46.85\% & 0.25 & Medium \\ \hline
+TCN + FundamentalsMLP & 49.30\% & 0.27 & High \\ \hline
+\textbf{Proposed Hybrid Model} & \textbf{55.56\%} & \textbf{0.30} & \textbf{Very High} \\ \hline
+\end{tabular}
+\label{tab:model_performance}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Financial and Trading Backtest Metrics (Out-of-Sample)}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{6cm}|c|}
+\hline
+\textbf{Financial Metric} & \textbf{Value} \\ \hline
+Sharpe Ratio & 1.03 (vs Buy\&Hold: 0.80) \\ \hline
+Win Rate & 54.49\% \\ \hline
+Profit Factor & 1.28 \\ \hline
+Maximum Drawdown & -32.55\% \\ \hline
+Lift Over Random & +22.22 percentage points \\ \hline
+\end{tabular}
+\label{tab:financial_metrics}
+\end{table}
+
+The proposed model significantly outperformed all baseline models, achieving a 55.56\% directional accuracy. While 55.56\% may seem modest in traditional machine learning contexts, in the highly noisy domain of financial markets, this represents a massive +22.22 percentage point lift over random chance. This predictive edge translated into a highly profitable trading strategy, yielding a Sharpe Ratio of 1.03 and a Profit Factor of 1.28 during out-of-sample backtesting.
+}
+
+%--------------------------------------------
+\section{Result Analysis}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+A detailed analysis was performed to compare the proposed model with the baselines over the out-of-sample backtest period (2023–2024). The results demonstrated that the inclusion of market regime detection and attention-based data fusion significantly improved both trading performance and robustness.
+
+\begin{itemize}
+    \item \textbf{Confusion Matrix Analysis:} The overall 55.56\% accuracy is largely driven by the "Neutral" class, which achieved a 95\% recall. The model exhibits highly conservative predictive behavior, correctly preferring to output "Neutral" during periods of high market noise rather than guessing randomly.
+    \item \textbf{Financial Superiority:} Despite lower recall on extreme "Up" and "Down" days, the model generated a Sharpe Ratio of 1.03, outperforming the benchmark Buy \& Hold strategy (0.80). This proves that avoiding bad trades (predicting Neutral) is just as valuable as predicting good ones.
+    \item \textbf{Risk Management and Thresholding:} The system uses a dynamic confidence-based trading threshold (e.g., 0.4252). By ignoring low-confidence signals and only executing trades when the probability spread indicates high certainty, the model achieved a 54.49\% Win Rate across 490 executed trades and a Profit Factor of 1.28.
+    \item \textbf{Interpretability:} Attention heatmaps revealed that the model adaptively assigned higher importance to relevant data types depending on market phase, increasing model transparency.
+\end{itemize}
+
+The following figures visualize the model's out-of-sample behavior. Figure~\ref{fig:accuracy_graph} and Figure~\ref{fig:regime_distribution} illustrate the comparative performance and regime-level prediction distribution. Furthermore, Figure~\ref{fig:confusion_matrix} demonstrates the conservative Neutral bias, while Figure~\ref{fig:cumulative_returns} proves the strategy's profitability over a standard Buy \& Hold approach.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.85\textwidth]{results/accuracy_graph.png}
+\caption{Comparative Model Performance showing Accuracy across Models.}
+\label{fig:accuracy_graph}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{results/regime_distribution.png}
+\caption{Market Regime Distribution showing model accuracy across Bull, Bear, and Sideways conditions.}
+\label{fig:regime_distribution}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.7\textwidth]{results/confusion_matrix.png}
+\caption{Confusion Matrix for Out-of-Sample Predictions showing conservative Neutral bias.}
+\label{fig:confusion_matrix}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\textwidth]{results/cumulative_returns.png}
+\caption{Cumulative Returns: Model Strategy vs. Buy \& Hold Benchmark (Sharpe 1.03 vs 0.80).}
+\label{fig:cumulative_returns}
+\end{figure}
+
+}
+
+%--------------------------------------------
+\section{Testing}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+To ensure the accuracy, robustness, and reliability of the proposed system, both \textbf{White Box} and \textbf{Black Box} testing methodologies were employed.
+
+\subsection{White Box Testing}
+This phase involved testing individual components of the system to verify internal logic and functionality.
+
+\begin{itemize}
+    \item \textbf{Unit Testing:} Each core function was tested independently.
+    \begin{itemize}
+        \item \texttt{calculate\_rsi()}: Validated RSI computation accuracy.
+        \item \texttt{tokenize\_sentiment()}: Verified correct tokenization for FinBERT input.
+        \item \texttt{detect\_regime()}: Ensured proper regime classification based on volatility and trend indicators.
+    \end{itemize}
+    \item \textbf{Integration Testing:} Verified that data passed correctly between preprocessing, regime detection, and model modules without format mismatch or data leakage.
+\end{itemize}
+
+\subsection{Black Box Testing}
+This phase validated system output correctness without examining internal code. Test cases were designed to simulate real market conditions.
+
+\begin{table}[h!]
+\centering
+\caption{Summary of Black Box Testing}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{2cm}|p{5cm}|p{5cm}|p{2.5cm}|}
+\hline
+\textbf{Test Case ID} & \textbf{Input} & \textbf{Expected Output} & \textbf{Result} \\ \hline
+TC1 & Input data from Bull market & High confidence prediction with weight on fundamentals & Pass \\ \hline
+TC2 & Input data from Bear market & Prediction emphasizing sentiment signals (FinBERT) & Pass \\ \hline
+TC3 & Input with mixed sentiment and high volatility & Balanced fusion across modalities & Pass \\ \hline
+TC4 & Missing sentiment data & Model fallback to price and fundamental features & Pass \\ \hline
+TC5 & Outlier in price data & Model maintains stable prediction after normalization & Pass \\ \hline
+\end{tabular}
+\label{tab:blackbox_testing}
+\end{table}
+
+\subsection{Summary of Testing}
+Both white-box and black-box tests confirmed that the system’s internal logic, data flow, and predictions function correctly across various market scenarios. The hybrid architecture efficiently integrates multimodal data and consistently adapts to regime changes, meeting the defined objectives of accuracy, interpretability, and robustness.
+
+\par
+}
+}
+
+%----------Conclusion-----------------
+\newpage 
+\chapter{\centering{Conclusion and Future Scope}}
+{\setlength{\baselineskip}{1.1\baselineskip}
+
+\section{Conclusion}
+This research presented a \textbf{Hybrid Regime-Aware Framework} for stock market prediction that effectively integrates multimodal data—technical indicators, financial fundamentals, and sentiment—to make more accurate and interpretable predictions. The framework adapts dynamically to different market regimes (bull, bear, and sideways), which makes it more resilient and realistic in the face of non-stationary market behavior.
+
+The key outcomes and insights of the study are summarized below:
+\begin{itemize}
+    \item \textbf{Regime Awareness Matters:} Market behavior changes with regimes. By incorporating regime detection, the system effectively shifts its attention between sentiment, technical, and fundamental features depending on the prevailing market phase.
+    \item \textbf{Multimodal Integration Enhances Robustness:} The fusion of price trends, fundamental indicators, and sentiment analysis enables the model to capture broader contextual signals that improve predictive power.
+    \item \textbf{Attention Fusion Improves Interpretability:} Through dynamic attention mechanisms, the system provides transparency by highlighting which features influenced each prediction. This improves user trust and model explainability.
+    \item \textbf{Superior Performance and Profitability:} The hybrid architecture achieved a directional accuracy of 55.56\% (+22.22 percentage points over random chance) and generated a highly profitable Sharpe Ratio of 1.03 during out-of-sample backtesting. This significantly outperformed traditional B\&H strategies and baseline models such as LSTM, CNN, and FinBERT.
+\end{itemize}
+
+Overall, this research bridges the gap between data-driven prediction and economic interpretability, offering a scalable foundation for future intelligent trading systems.
+
+%--------------------------------------------
+\section{Limitations of the Project}
+Although the proposed model achieved strong performance, several limitations were observed during experimentation:
+\begin{itemize}
+    \item The model’s regime detection component depends on historical volatility and trend data, which can lead to delays in adapting to sudden real-time market changes.
+    \item Sentiment analysis was confined to text-based data (financial news and tweets), excluding other valuable sources such as multimedia or market interviews.
+    \item The framework has been evaluated on a limited dataset (selected indices and sectors), and generalization across global markets needs further validation.
+    \item The hybrid architecture, while effective, is computationally intensive, requiring high-end GPUs for training and inference.
+\end{itemize}
+
+%--------------------------------------------
+\section{Future Scope}
+The proposed framework offers several exciting directions for future research and development:
+\begin{itemize}
+    \item \textbf{Online Learning and Continuous Adaptation:} Implement reinforcement learning or continual learning to allow real-time adaptation without full retraining.
+    \item \textbf{Real-Time Data Integration:} Incorporate live sentiment and market feeds (e.g., Twitter Firehose, Bloomberg APIs) for streaming inference and live dashboards.
+    \item \textbf{Advanced Regime Modeling:} Expand regime detection beyond price-based features by integrating macroeconomic indicators like inflation rates, GDP growth, or central bank policies.
+    \item \textbf{Explainable AI (XAI) Enhancements:} Incorporate SHAP or LIME-based analysis for granular interpretability at both feature and regime levels.
+    \item \textbf{Cross-Market Generalization:} Extend testing to other domains such as cryptocurrencies, commodities, or foreign exchange markets for robust, domain-agnostic modeling.
+\end{itemize}
+
+In conclusion, this research lays a strong foundation for the evolution of intelligent, interpretable, and adaptive financial forecasting models capable of supporting both institutional and retail investors in real-world decision-making.
+\par
+}
+
+
+
+
+
+%---------------------------References----------------
+\newpage
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{plain}
+\begin{normalsize}
+                 {\setlength{\baselineskip}{1.1\baselineskip}
+{
+\begin{thebibliography}{9}
+
+\bibitem{a} N. Li, J. C. Hou, and L. Sha, "Design and analysis of an MST-based topology control algorithm," \emph{IEEE Transactions on Wireless Communications}, vol. 4, no. 3, pp. 259–270, May 2005.
+
+\bibitem{b} Q. Guan, F. R. Yu, S. Jian, and V. C. M. Leung, "Topology control in mobile ad hoc networks with cooperative communications," \emph{IEEE Conference on Wireless Communication}, Apr. 2012.
+
+\bibitem{c} M. A. Labrader and P. M. Wightman, "Topology Control in Wireless Sensor Networks," \emph{Springer Link Publication}, 2013.
+
+%====================== Added Stock Prediction References ======================
+
+\bibitem{r1} J. Zeng and L. Jiang, "Financial Sentiment Analysis Using FinBERT," \emph{Journal of Computational Finance and AI}, vol. 12, no. 2, pp. 98–110, 2025.
+
+\bibitem{r2} S. Kumar, P. Raj, and M. Sharma, "Prediction of Stock Market Using Machine Learning," \emph{International Journal of Emerging Technology and Advanced Engineering}, vol. 14, no. 1, pp. 44–52, 2024.
+
+\bibitem{r3} P. Reddy, R. Singh, and K. Mehta, "Stock Market Forecasting with Differential Graph Transformer," \emph{IEEE Access}, vol. 13, pp. 6543–6558, 2025.
+
+\bibitem{r4} A. El Haddad, F. Benali, and S. Douiri, "Predicting Stock Prices Based on Sentiment Analysis and Machine Learning Techniques," \emph{Expert Systems with Applications}, vol. 230, no. 5, pp. 119–135, 2024.
+
+\bibitem{r5} T. Shobayo, L. Adewale, and J. Smith, "Innovative Sentiment Analysis Using FinBERT, GPT-4, and Logistic Regression," \emph{Journal of Financial Data Science}, vol. 9, no. 2, pp. 87–99, 2024.
+
+\bibitem{r6} A. Hamoudi and M. Elseifi, "Stock Market Prediction Using CNN and LSTM," \emph{Procedia Computer Science}, vol. 141, pp. 318–324, 2018.
+
+\bibitem{r7} T. Ho and S. Huang, "Stock Price Movement Prediction Using Sentiment Analysis and Candlestick Chart Representation," \emph{Applied Intelligence}, vol. 51, no. 7, pp. 4052–4066, 2021.
+
+\bibitem{r8} I. Liapis, N. Kostakis, and E. Georgiou, "Investigating Deep Stock Market Forecasting with Sentiment Analysis," \emph{Journal of Quantitative Finance and Deep Learning}, vol. 7, no. 4, pp. 210–229, 2023.
+
+%===============================================================================
+
+\end{thebibliography}
+\par}
+}
+
+
+
+\end{normalsize}
+\end{document}

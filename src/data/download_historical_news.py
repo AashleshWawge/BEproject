@@ -2,6 +2,7 @@ import pandas as pd
 import requests
 import os
 import time
+import sys
 
 API_KEY = "PKVLGQLC6XJ5HNOKIZQDMFZTD3"
 SECRET_KEY = "A17fryeJxcgg6krrxEd6mD2rH4qPnyiwNSHkPeQ6szjM"
@@ -55,11 +56,6 @@ def fetch_historical_news(ticker="AAPL", start_date="2015-01-01", end_date="2024
                 
         page_token = data.get("next_page_token")
         print(f"Fetched {len(articles)} articles so far...", end="\r")
-        
-        if len(articles) >= 10000:
-            print("\nReached 10000 articles. Stopping early as requested.")
-            break
-            
         if not page_token:
             break
             
@@ -93,4 +89,4 @@ def fetch_historical_news(ticker="AAPL", start_date="2015-01-01", end_date="2024
 
 if __name__ == "__main__":
     # Fetching the newer temporal block for 2024-2026 predictions
-    fetch_historical_news("AAPL", "2024-01-01", "2026-04-16")
+    fetch_historical_news("GOOGL", "2015-01-01", "2025-12-14")

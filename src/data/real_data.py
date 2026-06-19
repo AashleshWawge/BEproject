@@ -48,29 +48,70 @@ class RealFinancialDataset(Dataset):
     def __init__(
         self,
         csv_path: str = "data/raw/AAPL_historical.csv",
-        fundamentals_path: str = "data/raw/AAPL_fundamentals.json",
+        fundamentals_path: str = "data/raw/AAPL_fundamentals_historical.csv",
         sentiment_path: str = "data/raw/AAPL_sentiment.csv",
         seq_len: int = 30,
-        label_threshold: float = 0.003,
+        train_split: float = 0.8,
     ):
         super().__init__()
         self.seq_len = seq_len
 
-        # ── Phase 1: Load & clean price CSV ─────────────────────────────────
-        df = pd.read_csv(csv_path, index_col=0, parse_dates=True)
+        # ── Load Data ───────────────────────────────────────────────────────
+        df = pd.read_csv(csv_path, index_col=0)
+        # Convert index to datetime and remove timezone info to ensure compatibility
+        df.index = pd.to_datetime(df.index, utc=True).tz_localize(None)
         df.sort_index(inplace=True)
-
+        
+        # Load Fundamentals (Fix B1: Time-series alignment)
+        fund_df = pd.read_csv(fundamentals_path, index_col=0)
+        # Convert index to datetime and remove timezone info
+        fund_df.index = pd.to_datetime(fund_df.index, utc=True).tz_localize(None)
+        fund_df.sort_index(inplace=True)
+        
+        # Merge Fundamentals into Price DF using forward-fill (merge_asof)
+        # This ensures every day t uses the LATEST available quarterly report at that time.
+        df = pd.merge_asof(df, fund_df, left_index=True, right_index=True, direction='backward')
+        
         price_feature_cols = ['Open', 'High', 'Low', 'Close', 'Volume',
                                'SMA_50', 'RSI_14', 'MACD', 'Signal_Line',
-                               'BB_upper', 'BB_lower', 'ATR', 'SPY_Return']
+                               'BB_upper', 'BB_lower', 'ATR', 'SPY_Return',
+                               'VIX_Close', 'Log_Return']
         price_feature_cols = [c for c in price_feature_cols if c in df.columns]
+        
+        # Fundamental features from CSV (Flexible matching)
+        possible_fund_cols = ['net_income', 'equity', 'debt', 'shares', 'ROE', 'DebtToEquity']
+        fund_feature_cols = []
+        for pc in possible_fund_cols:
+            # Match case-insensitively
+            match = [c for c in df.columns if c.lower() == pc.lower()]
+            if match:
+                fund_feature_cols.append(match[0])
+        
+        # Ensure we have at least some features
+        if not price_feature_cols:
+            raise ValueError(f"No price features found in {csv_path}. Check column names.")
 
-        df[price_feature_cols] = df[price_feature_cols].ffill()
-        df.dropna(subset=price_feature_cols, inplace=True)
+        # Fill gaps and drop only truly empty rows
+        df[price_feature_cols + fund_feature_cols] = df[price_feature_cols + fund_feature_cols].ffill().bfill()
+        df.dropna(subset=price_feature_cols, inplace=True) # Price is mandatory
         df.reset_index(drop=True, inplace=True)
 
+        # ── Data Split (Fix B2/B3: Prevent leakage) ─────────────────────────
+        # We must fit the scaler and calculate thresholds ONLY on training data.
+        n = len(df)
+        train_end_idx = int(n * train_split)
+        
+        # ── Scaling (Fix B2) ────────────────────────────────────────────────
         scaler = StandardScaler()
-        price_array = scaler.fit_transform(df[price_feature_cols].values).astype(np.float32)
+        scaler.fit(df.loc[:train_end_idx, price_feature_cols].values)
+        price_array = scaler.transform(df[price_feature_cols].values).astype(np.float32)
+        self.price_scaler = scaler
+
+        # ── Fundamental Scaling ─────────────────────────────────────────────
+        fund_scaler = StandardScaler()
+        fund_scaler.fit(df.loc[:train_end_idx, fund_feature_cols].values)
+        fund_array = fund_scaler.transform(df[fund_feature_cols].values).astype(np.float32)
+        self.fund_scaler = fund_scaler
 
         sma_col_idx = price_feature_cols.index('SMA_50') if 'SMA_50' in price_feature_cols else 0
         sma_array = price_array[:, sma_col_idx: sma_col_idx + 1]
@@ -79,13 +120,22 @@ class RealFinancialDataset(Dataset):
         dates = df.index if hasattr(df.index, 'date') else pd.to_datetime(df.index)
         regime_labels = df['Regime'].values if 'Regime' in df.columns else np.ones(len(df), dtype=int)
 
-        # ── Phase 2: Load Fundamentals ────────────────────────────────────────
-        fund_tensor, sector_id = self._load_fundamentals(fundamentals_path)
+        # ── Sentiment ───────────────────────────────────────────────────────
+        self.date_to_headline = self._load_sentiment(sentiment_path)
+        self.sorted_sentiment_dates = sorted(self.date_to_headline.keys()) # For fast lookup (Fix B10)
 
-        # ── Phase 3: Load Date-Aligned Sentiment ─────────────────────────────
-        date_to_headline = self._load_sentiment(sentiment_path)
+        # ── Labels (Fix B3: Thresholds from training only) ──────────────────
+        all_rets = []
+        for i in range(seq_len, n - 1):
+            ret = (close_prices[i + 1] - close_prices[i]) / (close_prices[i] + 1e-8)
+            all_rets.append(ret)
+            
+        train_rets = all_rets[:train_end_idx - seq_len]
+        lower_bound = np.percentile(train_rets, 33.33)
+        upper_bound = np.percentile(train_rets, 66.66)
+        print(f"[RealFinancialDataset] Thresholds (from train): Down < {lower_bound:.4%}, Up > {upper_bound:.4%}")
 
-        # ── Build Sliding Windows ────────────────────────────────────────────
+        # ── Build Samples ───────────────────────────────────────────────────
         self.price_seqs      = []
         self.sma_feats       = []
         self.fund_nums       = []
@@ -94,35 +144,27 @@ class RealFinancialDataset(Dataset):
         self.labels          = []
         self.regimes         = []
 
-        n = len(df)
-        
-        all_rets = []
-        for i in range(seq_len, n - 1):
-            ret = (close_prices[i + 1] - close_prices[i]) / (close_prices[i] + 1e-8)
-            all_rets.append(ret)
-            
-        lower_bound = np.percentile(all_rets, 33.33)
-        upper_bound = np.percentile(all_rets, 66.66)
-        print(f"[RealFinancialDataset] Balanced Dynamic Thresholds: Down < {lower_bound:.4%}, Up > {upper_bound:.4%}")
-        for i in range(seq_len, n - 1):
-            window = price_array[i - seq_len: i]
-            sma_at_t = sma_array[i]
+        # Dummy sector ID (remains constant for this ticker)
+        sector_id = 0 # Technology for AAPL
 
-            # Next-day return → label
+        for i in range(seq_len, n - 1):
+            self.price_seqs.append(price_array[i - seq_len + 1: i + 1])
+            self.sma_feats.append(sma_array[i])
+            self.fund_nums.append(fund_array[i]) # Fix B1: Now time-varying
+            self.fund_cats.append(sector_id)
+            
+            # Fast sentiment lookup (Fix B10)
+            current_date = dates[i]
+            if hasattr(current_date, 'date'): current_date = current_date.date()
+            
+            # Safe headline lookup
+            headline = self._get_closest_headline(current_date)
+            if not headline or str(headline) == 'nan':
+                headline = "Market remains stable with standard trading activity." # Neutral placeholder
+            self.sentiment_texts.append(headline)
+            
             ret = (close_prices[i + 1] - close_prices[i]) / (close_prices[i] + 1e-8)
             lbl = 2 if ret > upper_bound else (0 if ret <= lower_bound else 1)
-
-            # Sentiment: find most recent headline on or before date i
-            current_date = dates[i]
-            if hasattr(current_date, 'date'):
-                current_date = current_date.date()
-            headline = self._get_closest_headline(date_to_headline, current_date)
-
-            self.price_seqs.append(window)
-            self.sma_feats.append(sma_at_t)
-            self.fund_nums.append(fund_tensor)
-            self.fund_cats.append(sector_id)
-            self.sentiment_texts.append(headline)
             self.labels.append(lbl)
             self.regimes.append(int(regime_labels[i]))
 
@@ -133,64 +175,19 @@ class RealFinancialDataset(Dataset):
         self.regimes    = np.array(self.regimes, dtype=np.int64)
         self.sector_id  = sector_id
 
-        print(f"[RealFinancialDataset] {len(self.labels)} samples | "
-              f"price_feats={len(price_feature_cols)} | seq_len={seq_len} | "
-              f"fund_num_dim={fund_tensor.shape[0]} | sector_id={sector_id}")
-
-    # ── Private helpers ──────────────────────────────────────────────────────
-
-    def _load_fundamentals(self, path: str):
-        """Loads fundamentals from the JSON snapshot saved by download_real_data.py."""
-        defaults = [0.0, 0.0, 0.0, 0.0, 0.0]
-        sector_id = 11  # "Unknown" fallback
-
-        if not os.path.exists(path):
-            print(f"[Fundamentals] WARNING: {path} not found. Using zeros.")
-            return np.array(defaults, dtype=np.float32), sector_id
-
-        with open(path, 'r') as f:
-            info = json.load(f)
-
-        def safe(key, fallback=0.0):
-            v = info.get(key, fallback)
-            return float(v) if v is not None and v != 'N/A' else fallback
-
-        market_cap   = safe('marketCap', 0.0) / 1e12   # Normalise to trillions
-        trailing_pe  = safe('trailingPE', 20.0)
-        forward_pe   = safe('forwardPE', 20.0)
-        debt_equity  = safe('debtToEquity', 50.0)
-        roe          = safe('returnOnEquity', 0.15)
-
-        fund_vec = np.array([market_cap, trailing_pe, forward_pe, debt_equity, roe], dtype=np.float32)
-
-        sector_name = info.get('sector', 'Unknown')
-        sector_id   = self.SECTOR_MAP.get(sector_name, 11)
-
-        return fund_vec, sector_id
+        print(f"[RealFinancialDataset] {len(self.labels)} samples | price_dim={len(price_feature_cols)} | fund_dim={len(fund_feature_cols)}")
 
     def _load_sentiment(self, path: str) -> dict:
-        """Returns {date: headline_str} dict from sentiment CSV."""
-        if not os.path.exists(path):
-            print(f"[Sentiment] WARNING: {path} not found. All samples will use a neutral placeholder.")
-            return {}
-
+        if not os.path.exists(path): return {}
         df = pd.read_csv(path, parse_dates=['date'])
-        date_to_headline = {}
-        for _, row in df.iterrows():
-            d = row['date'].date() if hasattr(row['date'], 'date') else row['date']
-            date_to_headline[d] = str(row['headline'])
-        return date_to_headline
+        return {row['date'].date() if hasattr(row['date'], 'date') else row['date']: str(row['headline']) for _, row in df.iterrows()}
 
-    def _get_closest_headline(self, date_to_headline: dict, target_date) -> str:
-        if not date_to_headline:
-            return "No financial news available."
-        past_dates = [d for d in date_to_headline if d <= target_date]
-        if not past_dates:
-            return "No financial news available."
-        closest = max(past_dates)
-        return date_to_headline[closest]
-
-    # ── PyTorch Dataset interface ─────────────────────────────────────────────
+    def _get_closest_headline(self, target_date) -> str:
+        if not self.date_to_headline: return "No financial news available."
+        from bisect import bisect_right
+        idx = bisect_right(self.sorted_sentiment_dates, target_date) - 1
+        if idx < 0: return "No financial news available."
+        return self.date_to_headline[self.sorted_sentiment_dates[idx]]
 
     def __len__(self):
         return len(self.labels)
@@ -206,9 +203,7 @@ class RealFinancialDataset(Dataset):
             'regime':         torch.tensor(self.regimes[idx],    dtype=torch.long),
         }
 
-
 def real_collate_fn(batch):
-    """Custom collate to handle the list of sentiment headline strings."""
     return {
         'price_seq':       torch.stack([b['price_seq']  for b in batch]),
         'sma_feat':        torch.stack([b['sma_feat']   for b in batch]),
@@ -219,39 +214,25 @@ def real_collate_fn(batch):
         'sentiment_texts': [b['sentiment_text']         for b in batch],
     }
 
-
 def get_real_dataloaders(
     csv_path: str = "data/raw/AAPL_historical.csv",
-    fundamentals_path: str = "data/raw/AAPL_fundamentals.json",
+    fundamentals_path: str = "data/raw/AAPL_fundamentals_historical.csv",
     sentiment_path: str = "data/raw/AAPL_sentiment.csv",
     seq_len: int = 30,
     batch_size: int = 16,
     train_split: float = 0.8,
 ):
-    """Returns (train_loader, val_loader) backed by real Phase 1+2+3 data."""
-    dataset = RealFinancialDataset(
-        csv_path=csv_path,
-        fundamentals_path=fundamentals_path,
-        sentiment_path=sentiment_path,
-        seq_len=seq_len,
-    )
-
+    dataset = RealFinancialDataset(csv_path, fundamentals_path, sentiment_path, seq_len, train_split)
     n = len(dataset)
     train_size = int(n * train_split)
-    val_size   = n - train_size
-
-    # Time-series split (no look-ahead bias)
-    train_ds = torch.utils.data.Subset(dataset, range(0, train_size))
-    val_ds   = torch.utils.data.Subset(dataset, range(train_size, n))
-
-    # Calculate weights for training dataset to address class imbalance
-    train_labels = [dataset.labels[i] for i in train_ds.indices]
-    class_counts = np.bincount(train_labels, minlength=3)
     train_dataset = torch.utils.data.Subset(dataset, range(0, train_size))
     val_dataset   = torch.utils.data.Subset(dataset, range(train_size, n))
 
-    # Create DataLoaders (Standard robust shuffle instead of WeightedSampler)
+    train_labels = [dataset.labels[i] for i in train_dataset.indices]
+    counts = np.bincount(train_labels, minlength=3)
+    print(f"[DataLoader] Train classes: Down={counts[0]}, Neutral={counts[1]}, Up={counts[2]}")
+
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, drop_last=True, collate_fn=real_collate_fn)
-    val_loader   = DataLoader(val_dataset,   batch_size=batch_size, shuffle=False, drop_last=True, collate_fn=real_collate_fn)
+    val_loader   = DataLoader(val_dataset,   batch_size=batch_size, shuffle=False, drop_last=False, collate_fn=real_collate_fn) # Fix B11
 
     return train_loader, val_loader

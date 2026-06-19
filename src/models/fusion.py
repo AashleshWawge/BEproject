@@ -15,12 +15,15 @@ class DynamicAttentionFusion(nn.Module):
         self.proj_fundamentals = nn.Linear(fundamentals_dim, hidden_dim)
         
         self.hidden_dim = hidden_dim
+        self.temperature = nn.Parameter(torch.ones(1)) # Learnable temperature
         
         # Attention scoring layers conditioned on regime
         # To compute alpha_i = softmax(W_i * [h_i, h_regime])
         self.attn_tcn = nn.Linear(hidden_dim + regime_dim, 1)
         self.attn_sentiment = nn.Linear(hidden_dim + regime_dim, 1)
         self.attn_fundamentals = nn.Linear(hidden_dim + regime_dim, 1)
+        
+        self.layer_norm = nn.LayerNorm(hidden_dim)
 
     def forward(self, tcn_embed, sentiment_embed, fundamentals_embed, regime_logits):
         """
@@ -54,8 +57,8 @@ class DynamicAttentionFusion(nn.Module):
         # Stack scores: (B, 3)
         scores = torch.cat([score_tcn, score_sent, score_fund], dim=1)
         
-        # Softmax over modalities
-        attn_weights = F.softmax(scores, dim=1) # (B, 3)
+        # Softmax over modalities with temperature scaling
+        attn_weights = F.softmax(scores / self.temperature, dim=1) # (B, 3)
         
         # Extract individual weights: (B, 1)
         alpha_tcn = attn_weights[:, 0:1]
@@ -65,7 +68,7 @@ class DynamicAttentionFusion(nn.Module):
         # 4. Compute weighted sum
         fused_vector = (alpha_tcn * h_tcn) + (alpha_sent * h_sent) + (alpha_fund * h_fund) # (B, H)
         
-        return fused_vector, {
+        return self.layer_norm(fused_vector), {
             'tcn': alpha_tcn,
             'sentiment': alpha_sent,
             'fundamentals': alpha_fund

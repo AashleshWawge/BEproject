@@ -18,7 +18,9 @@ class RegimeDetectionModule(nn.Module):
         
         self.classifier = nn.Sequential(
             nn.Linear(self.input_dim, hidden_dim),
+            nn.BatchNorm1d(hidden_dim), # Fix B7
             nn.ReLU(),
+            nn.Dropout(0.2),            # Fix B7
             nn.Linear(hidden_dim, num_regimes)
         )
         

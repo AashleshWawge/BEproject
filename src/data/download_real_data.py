@@ -54,17 +54,34 @@ def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date=
         return None
         
     df = df[['Open', 'High', 'Low', 'Close', 'Volume']]
+    df.index = pd.to_datetime(df.index.date)
     
     # 1.5 Fetch SPY (Macro Market Data)
     print("Fetching SPY (S&P 500) data for macro market awareness...")
     spy_ticker = yf.Ticker("SPY")
     spy_df = spy_ticker.history(start=start_date, end=end_date)
     if not spy_df.empty:
+        spy_df.index = pd.to_datetime(spy_df.index.date)
         df['SPY_Return'] = spy_df['Close'].pct_change()
         # Fill the first NaN row with 0
         df['SPY_Return'] = df['SPY_Return'].fillna(0)
     else:
         df['SPY_Return'] = 0.0
+        
+    # 1.6 Fetch VIX (Volatility Index)
+    print("Fetching VIX (Volatility Index) data...")
+    vix_ticker = yf.Ticker("^VIX")
+    vix_df = vix_ticker.history(start=start_date, end=end_date)
+    if not vix_df.empty:
+        vix_df.index = pd.to_datetime(vix_df.index.date)
+        df['VIX_Close'] = vix_df['Close']
+    else:
+        df['VIX_Close'] = 15.0 # default fallback
+        
+    # 1.7 Calculate Log Returns
+    print("Calculating Log Returns...")
+    df['Log_Return'] = np.log(df['Close'] / df['Close'].shift(1))
+    df['Log_Return'] = df['Log_Return'].fillna(0)
     
     # 2. Add Technical Indicators
     print("Calculating technical indicators...")
@@ -73,13 +90,20 @@ def fetch_yfinance_data(ticker_symbol="AAPL", start_date="2014-01-01", end_date=
     # Drop rows with NaN values created by rolling windows (e.g. first 50 days for SMA)
     df.dropna(inplace=True)
     
-    # 3. Create dummy regime labels for demonstration (since real regime needs a pre-trained labeler)
-    # Simple rule-based regime: Bull if Close > SMA_50, Bear if < SMA_50
-    df['Regime'] = np.where(df['Close'] > df['SMA_50'], 2, 0) # 2=Bull, 0=Bear, missing sideways for simplicity
+    # 3. Rule-based regime labels: Bear(0) / Sideways(1) / Bull(2)
+    # Uses a ±2% band around SMA_50 to define the Sideways zone so all 3 classes appear in training.
+    band = df['SMA_50'] * 0.02
+    df['Regime'] = np.where(
+        df['Close'] > df['SMA_50'] + band, 2,          # Bull
+        np.where(df['Close'] < df['SMA_50'] - band, 0,  # Bear
+                 1)                                      # Sideways (within ±2% of SMA_50)
+    )
     
     # 4. Save to CSV
-    os.makedirs('data/raw', exist_ok=True)
-    filepath = f"data/raw/{ticker_symbol}_historical.csv"
+    BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+    data_dir = os.path.join(BASE_DIR, 'data/raw')
+    os.makedirs(data_dir, exist_ok=True)
+    filepath = os.path.join(data_dir, f"{ticker_symbol}_historical.csv")
     df.to_csv(filepath)
     print(f"Saved {len(df)} days of historical price data to {filepath}")
     

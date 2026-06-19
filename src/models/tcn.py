@@ -64,14 +64,31 @@ class PriceTCN(nn.Module):
     def __init__(self, input_size, num_channels, output_size, kernel_size=2, dropout=0.2):
         super(PriceTCN, self).__init__()
         self.tcn = TemporalConvNet(input_size, num_channels, kernel_size=kernel_size, dropout=dropout)
-        # We pool the temporal dimension to get a fixed size feature vector
+        
+        # Attention Pooling over sequence
+        self.attention = nn.Sequential(
+            nn.Linear(num_channels[-1], num_channels[-1] // 2),
+            nn.Tanh(),
+            nn.Linear(num_channels[-1] // 2, 1)
+        )
+        
         self.linear = nn.Linear(num_channels[-1], output_size)
+        self.norm = nn.LayerNorm(output_size) # Fix B5
 
     def forward(self, x):
         # x shape: (batch_size, seq_len, num_features)
-        # TCN expects (batch_size, num_channels, seq_len)
         x = x.transpose(1, 2)
+        # y1 shape: (batch_size, num_channels[-1], seq_len)
         y1 = self.tcn(x)
-        # take the last time step output to represent the entire sequence
-        o = self.linear(y1[:, :, -1])
+        
+        # Transpose to (batch_size, seq_len, num_channels[-1]) for attention
+        y1_t = y1.transpose(1, 2)
+        
+        # Attention weights: (batch_size, seq_len, 1)
+        attn_weights = torch.softmax(self.attention(y1_t), dim=1)
+        
+        # Weighted sum over sequence: (batch_size, num_channels[-1])
+        context_vector = torch.sum(y1_t * attn_weights, dim=1)
+        
+        o = self.norm(self.linear(context_vector))
         return o

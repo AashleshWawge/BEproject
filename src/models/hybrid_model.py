@@ -26,7 +26,10 @@ class RegimeAwareHybridModel(nn.Module):
                             
         self.sentiment_encoder = SentimentEncoder(freeze_bert=freeze_bert)
         self.sentiment_bottleneck = nn.Sequential(
-            nn.Linear(sentiment_output_size, 32),
+            nn.Linear(sentiment_output_size, 128), # Fix B6: Gradual bottleneck
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(128, 64),
             nn.ReLU(),
             nn.Dropout(dropout)
         )
@@ -44,13 +47,19 @@ class RegimeAwareHybridModel(nn.Module):
                                                    
         # 3. Dynamic Fusion
         self.fusion_layer = DynamicAttentionFusion(tcn_dim=tcn_output_size,
-                                                   sentiment_dim=32, # Crushed from 768 to 32
+                                                   sentiment_dim=64, # Increased to match bottleneck
                                                    fundamentals_dim=fund_output_dim,
                                                    regime_dim=num_regimes,
                                                    hidden_dim=fusion_hidden_dim)
                                                    
         # 4. Classification Head
-        self.classifier = nn.Sequential(
+        self.classifier_hidden = nn.Sequential(
+            nn.Linear(fusion_hidden_dim, fusion_hidden_dim),
+            nn.LayerNorm(fusion_hidden_dim),
+            nn.ReLU(),
+            nn.Dropout(dropout)
+        )
+        self.classifier_out = nn.Sequential(
             nn.Linear(fusion_hidden_dim, fusion_hidden_dim // 2),
             nn.ReLU(),
             nn.Dropout(dropout),
@@ -88,7 +97,8 @@ class RegimeAwareHybridModel(nn.Module):
             regime_logits=regime_logits
         )
         
-        # Final classification
-        price_logits = self.classifier(fused_vector)
+        # Final classification with residual connection
+        fused_res = fused_vector + self.classifier_hidden(fused_vector)
+        price_logits = self.classifier_out(fused_res)
         
         return price_logits, regime_logits, attention_weights

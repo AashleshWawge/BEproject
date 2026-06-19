@@ -124,11 +124,22 @@ nb = {
         "\n",
         "device = 'cuda' if torch.cuda.is_available() else 'cpu'\n",
         "\n",
+        "_, val_loader = get_real_dataloaders(\n",
+        "    csv_path='data/raw/AAPL_historical.csv',\n",
+        "    fundamentals_path='data/raw/AAPL_fundamentals_historical.csv',\n",
+        "    sentiment_path='data/raw/AAPL_sentiment.csv',\n",
+        "    seq_len=60, batch_size=5\n",
+        ")\n",
+        "batch = next(iter(val_loader))\n",
+        "price_dim = batch['price_seq'].shape[-1]\n",
+        "fund_dim = batch['fund_num'].shape[-1]\n",
+        "\n",
         "# Must match the config in train.py\n",
         "model = RegimeAwareHybridModel(\n",
-        "    tcn_input_size=9, tcn_channels=[16, 32, 64], tcn_output_size=64,\n",
-        "    num_num_feats=5, cat_dims=[(12, 4)],\n",
-        "    fund_hidden_dim=32, fund_output_dim=32,\n",
+        "    tcn_input_size=price_dim, tcn_channels=[32, 64, 128], tcn_output_size=128,\n",
+        "    num_num_feats=fund_dim, cat_dims=[(12, 4)],\n",
+        "    fund_hidden_dim=64, fund_output_dim=64,\n",
+        "    fusion_hidden_dim=128,\n",
         "    freeze_bert=True\n",
         ").to(device)\n",
         "\n",
@@ -138,14 +149,6 @@ nb = {
         "    print('Loaded trained weights.')\n",
         "else:\n",
         "    print('No checkpoint found — using random weights.')\n",
-        "\n",
-        "_, val_loader = get_real_dataloaders(\n",
-        "    csv_path='data/raw/AAPL_historical.csv',\n",
-        "    fundamentals_path='data/raw/AAPL_fundamentals.json',\n",
-        "    sentiment_path='data/raw/AAPL_sentiment.csv',\n",
-        "    seq_len=30, batch_size=5\n",
-        ")\n",
-        "batch = next(iter(val_loader))\n",
         "\n",
         "model.eval()\n",
         "with torch.no_grad():\n",
@@ -223,6 +226,35 @@ nb = {
       "outputs": [],
       "source": [
         "!PYTHONPATH=. python src/training/backtest.py"
+      ]
+    },
+    # ── Cell 7 – Export Model Checkpoints ────────────────────────────────────
+    {
+      "cell_type": "markdown",
+      "metadata": {"id": "export-md"},
+      "source": [
+        "## Step 6 — Download Model Checkpoints\n",
+        "\n",
+        "Zip the trained model weights so you can download them to your local machine.\n",
+        "Your Streamlit dashboard now performs LIVE PyTorch inference locally, so it only needs these weights!"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": None,
+      "metadata": {"id": "export-run"},
+      "outputs": [],
+      "source": [
+        "import shutil\n",
+        "shutil.make_archive('checkpoints', 'zip', '.', 'checkpoints')\n",
+        "print('\\n✅ Export complete! Downloading checkpoints.zip...')\n",
+        "print('Extract its contents directly into C:\\\\\\\\BE project\\\\\\\\checkpoints\\\\\\\\ on your local machine.')\n",
+        "\n",
+        "from google.colab import files\n",
+        "try:\n",
+        "    files.download('checkpoints.zip')\n",
+        "except:\n",
+        "    print('Right click checkpoints.zip in the files pane to download manually.')"
       ]
     }
   ]
